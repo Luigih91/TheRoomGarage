@@ -92,6 +92,12 @@ export const UI = {
   authorEyebrow: { it: "Redazione", en: "Newsroom" },
   authorStories: { it: "Tutti gli articoli", en: "All stories" },
   authorNotFound: { it: "Autore non trovato", en: "Author not found" },
+  newsroom: { it: "La Redazione", en: "The Newsroom" },
+  newsroomEyebrow: { it: "Le firme di The Room Garage", en: "The voices of The Room Garage" },
+  newsroomDesc: {
+    it: "Ingegneri, inviati e cronisti: le persone che ogni settimana portano il paddock sulle vostre pagine.",
+    en: "Engineers, correspondents and reporters: the people who bring the paddock to your pages every week.",
+  },
 };
 
 export function LanguageProvider({ children }) {

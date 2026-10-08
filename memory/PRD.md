@@ -50,6 +50,10 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - P2: CMS/admin for editorial team to publish articles without code changes
 - P2 (future platform layer, DO NOT build before review): auth, profiles, private club area, Fanta F1 fantasy game, credits/rankings
 
+## Implemented (2026-10-08, batch 3)
+- "La Redazione" newsroom index page `/redazione`: all six authors with monogram avatar, role, bio and live article count, each card linking to the author profile; linked from the footer and added to sitemap.xml; `/api/authors` list endpoint
+- Reading Time Sync: article read time is now computed server-side from the actual body word count (200 wpm) on every article endpoint; video entries derive read time from their duration. Cards, article meta and the "Giro" lap meter all consume the computed value. NOTE: sample bodies are ~130 words, so articles honestly read "1 min" — values will scale automatically when full-length pieces are published
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema

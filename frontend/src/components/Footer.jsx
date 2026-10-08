@@ -41,6 +41,7 @@ export function Footer() {
         <div>
           <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">{t("footerLegal")}</h3>
           <ul className="mt-5 space-y-3 text-sm text-zinc-400">
+            <li><Link to="/redazione" data-testid="footer-newsroom-link" className="hover:text-red-400 transition-colors">{t("newsroom")}</Link></li>
             <li><a href="#top" data-testid="footer-privacy-link" className="hover:text-red-400 transition-colors">{t("footerPrivacy")}</a></li>
             <li><a href="#top" data-testid="footer-contacts-link" className="hover:text-red-400 transition-colors">{t("footerContacts")}</a></li>
             <li>

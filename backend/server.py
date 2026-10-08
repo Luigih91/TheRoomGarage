@@ -21,6 +21,20 @@ db = client[os.environ["DB_NAME"]]
 app = FastAPI(title="The Room Garage API")
 api_router = APIRouter(prefix="/api")
 
+WORDS_PER_MINUTE = 200
+
+
+def with_read_time(doc):
+    if doc.get("kind") == "video" and doc.get("duration"):
+        minutes, seconds = doc["duration"].split(":")
+        doc["read_time"] = f"{int(minutes) + (1 if int(seconds) >= 30 else 0)} min"
+        return doc
+    body = doc.get("body") or {}
+    words = len(" ".join(body.get("it", [])).split())
+    if words:
+        doc["read_time"] = f"{max(1, round(words / WORDS_PER_MINUTE))} min"
+    return doc
+
 
 class NewsletterSubscribe(BaseModel):
     email: EmailStr
@@ -54,7 +68,7 @@ async def list_articles(
     if featured is not None:
         query["featured"] = featured
     docs = await db.articles.find(query, {"_id": 0}).sort("published_at", -1).to_list(limit)
-    return {"articles": docs}
+    return {"articles": [with_read_time(d) for d in docs]}
 
 
 @api_router.get("/articles/{slug}")
@@ -62,7 +76,7 @@ async def get_article(slug: str):
     doc = await db.articles.find_one({"slug": slug}, {"_id": 0})
     if not doc:
         raise HTTPException(status_code=404, detail="Article not found")
-    return doc
+    return with_read_time(doc)
 
 
 @api_router.get("/authors")
@@ -76,7 +90,7 @@ async def get_author(slug: str):
     if not author:
         raise HTTPException(status_code=404, detail="Author not found")
     articles = await db.articles.find({"author": author["name"]}, {"_id": 0}).sort("published_at", -1).to_list(50)
-    return {"author": author, "articles": articles}
+    return {"author": author, "articles": [with_read_time(a) for a in articles]}
 
 
 @api_router.get("/categories")

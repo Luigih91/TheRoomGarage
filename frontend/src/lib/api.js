@@ -22,3 +22,6 @@ export const fetchCalendar = () =>
 
 export const fetchAuthor = (slug) =>
   axios.get(`${API}/authors/${slug}`).then((r) => r.data);
+
+export const fetchAuthors = () =>
+  axios.get(`${API}/authors`).then((r) => r.data.authors);

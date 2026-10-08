@@ -8,6 +8,7 @@ import HomePage from "@/pages/HomePage";
 import ArticlePage from "@/pages/ArticlePage";
 import CategoryPage from "@/pages/CategoryPage";
 import AuthorPage from "@/pages/AuthorPage";
+import NewsroomPage from "@/pages/NewsroomPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -43,7 +44,8 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/articolo/:slug" element={<ArticlePage />} />
           <Route path="/categoria/:slug" element={<CategoryPage />} />
-            <Route path="/autore/:slug" element={<AuthorPage />} />
+          <Route path="/autore/:slug" element={<AuthorPage />} />
+          <Route path="/redazione" element={<NewsroomPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </BrowserRouter>
