@@ -19,7 +19,7 @@ export const UI = {
     it: "«Il giro perfetto non esiste. Esiste solo quello che nessun altro ha ancora osato.»",
     en: "'The perfect lap does not exist. Only the one nobody else has dared yet.'",
   },
-  pitWallSource: { it: "Muretto box · Suzuka, giro 44", en: "Pit wall · Suzuka, lap 44" },
+  pitWallSource: { it: "The Room Garage · Nota editoriale", en: "The Room Garage · Editorial note" },
   motoEyebrow: { it: "Due ruote e marathon racing", en: "Two wheels & marathon racing" },
   motoTitle: { it: "Motorsport", en: "Motorsport" },
   tabAll: { it: "Tutti", en: "All" },
@@ -42,8 +42,8 @@ export const UI = {
     en: "Exclusive telemetry analysis, behind-the-scenes from the pit lane and archive stories. Every week, straight to your inbox.",
   },
   newsProof: {
-    it: "Oltre 18.400 appassionati e ingegneri di pista già iscritti",
-    en: "Over 18,400 enthusiasts and track engineers already subscribed",
+    it: "Iscrizione gratuita · cancellazione in un clic",
+    en: "Free subscription · one-click unsubscribe",
   },
   newsPlaceholder: { it: "La tua email", en: "Your email" },
   newsButton: { it: "Iscriviti", en: "Subscribe" },
@@ -76,6 +76,7 @@ export const UI = {
   calMin: { it: "Min", en: "Min" },
   calSec: { it: "Sec", en: "Sec" },
   calRound: { it: "Round", en: "Round" },
+  calNote: { it: "Date indicative · calendario dimostrativo", en: "Indicative dates · demo calendar" },
   readMeter: { it: "Tempo di lettura", en: "Read time" },
   relatedTitle: { it: "Correlati", en: "Related stories" },
   backHome: { it: "Torna alla home", en: "Back to home" },
@@ -95,9 +96,14 @@ export const UI = {
   newsroom: { it: "La Redazione", en: "The Newsroom" },
   newsroomEyebrow: { it: "Le firme di The Room Garage", en: "The voices of The Room Garage" },
   newsroomDesc: {
-    it: "Ingegneri, inviati e cronisti: le persone che ogni settimana portano il paddock sulle vostre pagine.",
-    en: "Engineers, correspondents and reporters: the people who bring the paddock to your pages every week.",
+    it: "The Room Garage è una verticale editoriale indipendente pubblicata da CLDIVULGO, dedicata a Formula 1, motorsport e cultura automotive.",
+    en: "The Room Garage is an independent editorial vertical published by CLDIVULGO, covering Formula 1, motorsport and automotive culture.",
   },
+  newsroomTeamNote: {
+    it: "In questa fase i contenuti sono firmati collettivamente dalla Redazione. I singoli autori, con ruoli, biografie e pagine personali, saranno presentati progressivamente man mano che il progetto editoriale cresce.",
+    en: "At this stage, content is collectively bylined by the editorial team. Individual authors, with roles, biographies and personal pages, will be introduced progressively as the editorial project grows.",
+  },
+  newsroomArchiveCta: { it: "Archivio completo degli articoli", en: "Full story archive" },
 };
 
 export function LanguageProvider({ children }) {

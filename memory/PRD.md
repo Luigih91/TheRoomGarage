@@ -54,6 +54,13 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - "La Redazione" newsroom index page `/redazione`: all six authors with monogram avatar, role, bio and live article count, each card linking to the author profile; linked from the footer and added to sitemap.xml; `/api/authors` list endpoint
 - Reading Time Sync: article read time is now computed server-side from the actual body word count (200 wpm) on every article endpoint; video entries derive read time from their duration. Cards, article meta and the "Giro" lap meter all consume the computed value. NOTE: sample bodies are ~130 words, so articles honestly read "1 min" — values will scale automatically when full-length pieces are published
 
+## Implemented (2026-10-08, batch 4 — CONTENT INTEGRITY CORRECTION)
+- Removed all six fictional author personas (names, roles, bios, credentials) from seed data, fallback data, article bylines, cards, pages, sitemap and APIs; MongoDB migrated: every article now bylined "La Redazione" with role "The Room Garage" (migration guarded by RETIRED_DEMO_BYLINES list, idempotent)
+- /redazione redesigned as institutional page: TRG = independent CLDIVULGO editorial vertical; note that individual authors/roles/bios/pages will be introduced progressively; single institutional "La Redazione" profile card links to /autore/la-redazione archive (12 articles)
+- Author architecture preserved for future real contributors: AUTHORS model supports name/photo/role/bio/slug, /api/authors endpoints and /autore/:slug pages remain functional (currently serving only the institutional profile)
+- Also neutralized other fabricated claims: removed invented Bagnaia quote and Verstappen lap-time from ticker (now editorial/self-referential items), pit-wall quote relabeled "Nota editoriale", newsletter "18.400 iscritti" claim replaced with "Iscrizione gratuita", F1 calendar labeled "date indicative · calendario dimostrativo"
+- Verified: grep of codebase + rendered pages shows zero fictional names/claims; API returns only "La Redazione" bylines; retired author slugs return 404; institutional archive serves all 12 articles
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema

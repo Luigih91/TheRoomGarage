@@ -8,7 +8,7 @@ import { ArticleCard } from "../components/ArticleCard";
 import { Reveal } from "../components/Reveal";
 import { ShareButtons } from "../components/ShareButtons";
 import { useLanguage } from "../i18n/LanguageContext";
-import { categoryLabel, authorSlug } from "../config/site";
+import { categoryLabel } from "../config/site";
 import { fetchArticle, fetchArticles } from "../lib/api";
 import { FALLBACK } from "../data/fallback";
 
@@ -85,7 +85,6 @@ export default function ArticlePage() {
     month: "long",
     year: "numeric",
   }).format(new Date(article.published_at));
-  const aSlug = authorSlug(article.author);
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="article-page">
@@ -128,8 +127,8 @@ export default function ArticlePage() {
             <div className="mt-6 flex flex-wrap items-center justify-between gap-5 border-y border-white/10 py-4" data-testid="article-meta">
               <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
                 <Link
-                  to={`/autore/${aSlug}`}
-                  data-testid={`author-link-${aSlug}`}
+                  to="/redazione"
+                  data-testid="author-link-redazione"
                   className="flex items-center gap-1.5 hover:text-red-400 transition-colors"
                 >
                   <User size={12} className="text-red-500" />{article.author}
@@ -166,8 +165,8 @@ export default function ArticlePage() {
           <Reveal>
             <div className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6">
               <Link
-                to={`/autore/${aSlug}`}
-                data-testid={`author-footer-link-${aSlug}`}
+                to="/redazione"
+                data-testid="author-footer-link-redazione"
                 className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 hover:text-red-400 transition-colors"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500" />

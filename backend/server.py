@@ -132,6 +132,17 @@ async def subscribe_newsletter(payload: NewsletterSubscribe):
     return {"status": "subscribed", "email": email}
 
 
+# Names previously used as demo bylines; migrated once to the collective byline.
+RETIRED_DEMO_BYLINES = [
+    "Marco Riva",
+    "Elena Valli",
+    "Luca Sartori",
+    "Giulia Ferrero",
+    "Andrea Gatti",
+    "Sara Colombo",
+]
+
+
 @app.on_event("startup")
 async def seed_content():
     if await db.articles.count_documents({}) == 0:
@@ -143,6 +154,10 @@ async def seed_content():
                     {"slug": article["slug"], "body": {"$exists": False}},
                     {"$set": {"body": article["body"]}},
                 )
+    await db.articles.update_many(
+        {"author": {"$in": RETIRED_DEMO_BYLINES}},
+        {"$set": {"author": "La Redazione", "author_role": {"it": "The Room Garage", "en": "The Room Garage"}}},
+    )
 
 
 app.include_router(api_router)

@@ -53,6 +53,7 @@ export function RaceCalendar({ events }) {
           <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500" data-testid="calendar-next-race-circuit">
             {next.circuit} · {t("calRound")} {next.round}
           </p>
+          <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">{t("calNote")}</p>
           <div className="mt-6 grid grid-cols-4 max-w-md border border-white/10 divide-x divide-white/10" data-testid="race-countdown">
             {cells.map((c) => (
               <div key={c.id} className="px-3 py-4 text-center" data-testid={`countdown-${c.id}`}>
