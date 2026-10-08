@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Response
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -17,6 +17,8 @@ load_dotenv(ROOT_DIR / ".env")
 mongo_url = os.environ["MONGO_URL"]
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ["DB_NAME"]]
+
+SITE_URL = os.environ.get("SITE_URL", "https://theroomgarage.it").rstrip("/")
 
 app = FastAPI(title="The Room Garage API")
 api_router = APIRouter(prefix="/api")
@@ -114,6 +116,40 @@ async def get_f1_calendar():
 async def get_podcast_episodes():
     docs = await db.podcast_episodes.find({}, {"_id": 0}).sort("published_at", -1).to_list(100)
     return {"episodes": docs}
+
+
+@api_router.get("/rss.xml")
+async def rss_feed():
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape
+
+    docs = await db.articles.find({}, {"_id": 0}).sort("published_at", -1).to_list(20)
+    items = []
+    for d in docs:
+        title = escape(d["title"]["it"])
+        link = f"{SITE_URL}/articolo/{d['slug']}"
+        desc = escape(d["excerpt"]["it"])
+        pub = datetime.fromisoformat(d["published_at"])
+        if pub.tzinfo is None:
+            pub = pub.replace(tzinfo=timezone.utc)
+        items.append(
+            f"<item><title>{title}</title><link>{link}</link>"
+            f"<guid isPermaLink=\"true\">{link}</guid>"
+            f"<description>{desc}</description>"
+            f"<category>{escape(d['category'])}</category>"
+            f"<pubDate>{format_datetime(pub)}</pubDate></item>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<rss version="2.0"><channel>'
+        "<title>The Room Garage</title>"
+        f"<link>{SITE_URL}/</link>"
+        "<description>Formula 1, motorsport e cultura automotive — The Room Garage, brand editoriale dell'area SPORT pubblicato da CLDIVULGO.</description>"
+        "<language>it</language>"
+        + "".join(items)
+        + "</channel></rss>"
+    )
+    return Response(content=xml, media_type="application/rss+xml; charset=utf-8")
 
 
 @api_router.get("/ticker")

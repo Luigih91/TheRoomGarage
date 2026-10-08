@@ -70,6 +70,9 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - Content integrity from batch 4 preserved (all bylines remain "La Redazione")
 - Verified: API root + podcast endpoints curl-tested; screenshots of /chi-siamo, /podcast, article breadcrumb, footer and masthead confirmed
 
+## Implemented (2026-10-08, batch 6)
+- RSS feed live at /api/rss.xml (application/rss+xml, 20 latest articles, IT titles/excerpts, canonical article links, RFC-822 pubDate); auto-discovery <link rel="alternate"> in the static head; footer RSS link now points to the real feed. Feed URL is domain-relative, works on preview and on theroomgarage.it
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema

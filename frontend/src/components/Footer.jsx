@@ -46,7 +46,7 @@ export function Footer() {
             <li><a href="#top" data-testid="footer-privacy-link" className="hover:text-red-400 transition-colors">{t("footerPrivacy")}</a></li>
             <li><a href="#top" data-testid="footer-contacts-link" className="hover:text-red-400 transition-colors">{t("footerContacts")}</a></li>
             <li>
-              <a href="#top" data-testid="footer-rss-link" className="inline-flex items-center gap-2 hover:text-red-400 transition-colors">
+              <a href="/api/rss.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-link" className="inline-flex items-center gap-2 hover:text-red-400 transition-colors">
                 <Rss size={13} /> RSS
               </a>
             </li>
