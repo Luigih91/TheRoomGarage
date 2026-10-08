@@ -50,6 +50,11 @@ export function Footer() {
                 <Rss size={13} /> RSS
               </a>
             </li>
+            <li className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600" data-testid="footer-section-feeds">
+              Feed: <a href="/api/rss/f1.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-f1" className="hover:text-red-400 transition-colors">F1</a>
+              {" · "}<a href="/api/rss/motorsport.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-motorsport" className="hover:text-red-400 transition-colors">Motorsport</a>
+              {" · "}<a href="/api/rss/automotive.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-automotive" className="hover:text-red-400 transition-colors">Automotive</a>
+            </li>
           </ul>
         </div>
       </div>

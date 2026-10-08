@@ -16,6 +16,7 @@ export default function CategoryPage() {
   const { t, pick } = useLanguage();
   const [articles, setArticles] = useState(() => FALLBACK.articles.filter((a) => a.category === slug));
   const label = pick(categoryLabel(slug));
+  const feedSlug = { f1: "f1", motogp: "motorsport", motorsport: "motorsport", automotive: "automotive" }[slug];
 
   useEffect(() => {
     fetchArticles({ category: slug })
@@ -25,7 +26,11 @@ export default function CategoryPage() {
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="category-page">
-      <Seo title={label} path={`/categoria/${slug}`} />
+      <Seo
+        title={label}
+        path={`/categoria/${slug}`}
+        rss={feedSlug ? { href: `/api/rss/${feedSlug}.xml`, title: `The Room Garage — ${label}` } : undefined}
+      />
       <Masthead />
       <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>

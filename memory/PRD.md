@@ -73,6 +73,9 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 ## Implemented (2026-10-08, batch 6)
 - RSS feed live at /api/rss.xml (application/rss+xml, 20 latest articles, IT titles/excerpts, canonical article links, RFC-822 pubDate); auto-discovery <link rel="alternate"> in the static head; footer RSS link now points to the real feed. Feed URL is domain-relative, works on preview and on theroomgarage.it
 
+## Implemented (2026-10-08, batch 7)
+- Per-section RSS feeds: /api/rss/f1.xml, /api/rss/motorsport.xml (MotoGP + motorsport combined), /api/rss/automotive.xml — same RSS 2.0 builder, 404 for unknown sections; category pages advertise their section feed via per-page <link rel="alternate" type="application/rss+xml"> (MotoGP page points to the motorsport feed); footer discreetly links all three section feeds next to the main RSS
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema

@@ -4,7 +4,7 @@ import { SITE } from "../config/site";
 const DEFAULT_DESC =
   "The Room Garage: magazine editoriale premium su Formula 1, MotoGP, motorsport e cultura automotive. Analisi tecniche, dossier e racconti dal paddock.";
 
-export function Seo({ title, description, path = "/", image, type = "website" }) {
+export function Seo({ title, description, path = "/", image, type = "website", rss }) {
   useEffect(() => {
     const fullTitle = title
       ? `${title} — ${SITE.name}`
@@ -26,6 +26,21 @@ export function Seo({ title, description, path = "/", image, type = "website" })
     set('meta[name="twitter:title"]', "content", fullTitle);
     set('meta[name="twitter:description"]', "content", desc);
     if (image) set('meta[name="twitter:image"]', "content", image);
-  }, [title, description, path, image, type]);
+
+    let feedEl = document.head.querySelector("link[data-section-feed]");
+    if (rss) {
+      if (!feedEl) {
+        feedEl = document.createElement("link");
+        feedEl.rel = "alternate";
+        feedEl.type = "application/rss+xml";
+        feedEl.setAttribute("data-section-feed", "");
+        document.head.appendChild(feedEl);
+      }
+      feedEl.setAttribute("href", rss.href);
+      feedEl.setAttribute("title", rss.title);
+    } else if (feedEl) {
+      feedEl.remove();
+    }
+  }, [title, description, path, image, type, rss]);
   return null;
 }

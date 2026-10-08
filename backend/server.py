@@ -118,38 +118,78 @@ async def get_podcast_episodes():
     return {"episodes": docs}
 
 
-@api_router.get("/rss.xml")
-async def rss_feed():
+def build_rss(docs, title, description):
     from email.utils import format_datetime
     from xml.sax.saxutils import escape
 
-    docs = await db.articles.find({}, {"_id": 0}).sort("published_at", -1).to_list(20)
     items = []
     for d in docs:
-        title = escape(d["title"]["it"])
+        item_title = escape(d["title"]["it"])
         link = f"{SITE_URL}/articolo/{d['slug']}"
         desc = escape(d["excerpt"]["it"])
         pub = datetime.fromisoformat(d["published_at"])
         if pub.tzinfo is None:
             pub = pub.replace(tzinfo=timezone.utc)
         items.append(
-            f"<item><title>{title}</title><link>{link}</link>"
+            f"<item><title>{item_title}</title><link>{link}</link>"
             f"<guid isPermaLink=\"true\">{link}</guid>"
             f"<description>{desc}</description>"
             f"<category>{escape(d['category'])}</category>"
             f"<pubDate>{format_datetime(pub)}</pubDate></item>"
         )
-    xml = (
+    return (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<rss version="2.0"><channel>'
-        "<title>The Room Garage</title>"
+        f"<title>{escape(title)}</title>"
         f"<link>{SITE_URL}/</link>"
-        "<description>Formula 1, motorsport e cultura automotive — The Room Garage, brand editoriale dell'area SPORT pubblicato da CLDIVULGO.</description>"
+        f"<description>{escape(description)}</description>"
         "<language>it</language>"
         + "".join(items)
         + "</channel></rss>"
     )
+
+
+RSS_SECTIONS = {
+    "f1": {
+        "categories": ["f1"],
+        "title": "The Room Garage — Formula 1",
+        "desc": "Formula 1: analisi tecniche, telemetria e dossier — The Room Garage.",
+    },
+    "motorsport": {
+        "categories": ["motogp", "motorsport"],
+        "title": "The Room Garage — Motorsport",
+        "desc": "MotoGP, endurance e corse: la copertura motorsport di The Room Garage.",
+    },
+    "automotive": {
+        "categories": ["automotive"],
+        "title": "The Room Garage — Automotive",
+        "desc": "Supercar, prove su strada e cultura automotive — The Room Garage.",
+    },
+}
+
+
+@api_router.get("/rss.xml")
+async def rss_feed():
+    docs = await db.articles.find({}, {"_id": 0}).sort("published_at", -1).to_list(20)
+    xml = build_rss(
+        docs,
+        "The Room Garage",
+        "Formula 1, motorsport e cultura automotive — The Room Garage, brand editoriale dell'area SPORT pubblicato da CLDIVULGO.",
+    )
     return Response(content=xml, media_type="application/rss+xml; charset=utf-8")
+
+
+@api_router.get("/rss/{section}.xml")
+async def rss_section_feed(section: str):
+    cfg = RSS_SECTIONS.get(section)
+    if not cfg:
+        raise HTTPException(status_code=404, detail="Unknown feed section")
+    docs = (
+        await db.articles.find({"category": {"$in": cfg["categories"]}}, {"_id": 0})
+        .sort("published_at", -1)
+        .to_list(20)
+    )
+    return Response(content=build_rss(docs, cfg["title"], cfg["desc"]), media_type="application/rss+xml; charset=utf-8")
 
 
 @api_router.get("/ticker")
