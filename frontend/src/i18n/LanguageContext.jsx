@@ -131,6 +131,7 @@ export const UI = {
     it: "Nessun episodio pubblicato al momento. La struttura è pronta: torna presto.",
     en: "No episodes published yet. The structure is ready: come back soon.",
   },
+  podcastFeedLabel: { it: "Feed RSS del podcast", en: "Podcast RSS feed" },
 };
 
 export function LanguageProvider({ children }) {

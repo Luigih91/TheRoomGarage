@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Mic, Radio } from "lucide-react";
+import { Mic, Radio, Rss } from "lucide-react";
 import { Masthead } from "../components/Masthead";
 import { Footer } from "../components/Footer";
 import { Seo } from "../components/Seo";
@@ -18,7 +18,12 @@ export default function PodcastPage() {
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="podcast-page">
-      <Seo title={t("podcastTitle")} description={t("podcastDesc")} path="/podcast" />
+      <Seo
+        title={t("podcastTitle")}
+        description={t("podcastDesc")}
+        path="/podcast"
+        rss={{ href: "/api/podcast/feed.xml", title: "The Room Garage Podcast" }}
+      />
       <Masthead />
       <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
@@ -28,6 +33,15 @@ export default function PodcastPage() {
             {t("podcastTitle")}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-300" data-testid="podcast-description">{t("podcastDesc")}</p>
+          <a
+            href="/api/podcast/feed.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="podcast-feed-link"
+            className="mt-5 inline-flex items-center gap-2 border border-white/15 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 hover:border-red-500/50 hover:text-red-400 transition-colors"
+          >
+            <Rss size={13} /> {t("podcastFeedLabel")}
+          </a>
         </Reveal>
 
         {episodes.length === 0 ? (
@@ -49,6 +63,7 @@ export default function PodcastPage() {
             {episodes.map((ep, i) => (
               <li key={ep.slug ?? i} className="py-5" data-testid={`podcast-episode-${ep.slug ?? i}`}>
                 <span className="font-display text-xl font-bold uppercase tracking-tight text-zinc-50">{pick(ep.title)}</span>
+                {ep.duration && <span className="ml-3 font-mono text-[11px] text-zinc-500">{ep.duration}</span>}
               </li>
             ))}
           </ol>

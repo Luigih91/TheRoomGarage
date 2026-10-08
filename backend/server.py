@@ -179,6 +179,69 @@ async def rss_feed():
     return Response(content=xml, media_type="application/rss+xml; charset=utf-8")
 
 
+@api_router.get("/podcast/feed.xml")
+async def podcast_feed():
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape
+
+    episodes = await db.podcast_episodes.find({}, {"_id": 0}).sort("published_at", -1).to_list(100)
+
+    owner_email = os.environ.get("PODCAST_OWNER_EMAIL")
+    cover_url = os.environ.get("PODCAST_COVER_URL")
+
+    channel_extra = [
+        '<itunes:author>The Room Garage</itunes:author>',
+        '<itunes:summary>Il podcast di The Room Garage: voci, analisi e storie dal motorsport. Brand editoriale dell\'area SPORT pubblicato da CLDIVULGO.</itunes:summary>',
+        '<itunes:category text="Sports"><itunes:category text="Motor Sports"/></itunes:category>',
+        '<itunes:explicit>false</itunes:explicit>',
+        '<itunes:type>episodic</itunes:type>',
+    ]
+    if owner_email:
+        channel_extra.append(
+            f'<itunes:owner><itunes:name>The Room Garage</itunes:name><itunes:email>{escape(owner_email)}</itunes:email></itunes:owner>'
+        )
+    if cover_url:
+        channel_extra.append(f'<itunes:image href="{escape(cover_url)}"/>')
+
+    items = []
+    for ep in episodes:
+        link = f"{SITE_URL}/podcast"
+        pub = datetime.fromisoformat(ep["published_at"])
+        if pub.tzinfo is None:
+            pub = pub.replace(tzinfo=timezone.utc)
+        parts = [
+            f"<title>{escape(ep['title']['it'])}</title>",
+            f"<link>{link}</link>",
+            f'<guid isPermaLink="false">trg-podcast-{escape(ep["slug"])}</guid>',
+            f"<description>{escape(ep['description']['it'])}</description>",
+            f"<pubDate>{format_datetime(pub)}</pubDate>",
+            f'<enclosure url="{escape(ep["audio_url"])}" length="{ep.get("audio_length", 0)}" type="audio/mpeg"/>',
+            f'<itunes:duration>{escape(ep.get("duration", ""))}</itunes:duration>',
+            "<itunes:explicit>false</itunes:explicit>",
+        ]
+        if ep.get("episode_number"):
+            parts.append(f"<itunes:episode>{ep['episode_number']}</itunes:episode>")
+        if ep.get("season"):
+            parts.append(f"<itunes:season>{ep['season']}</itunes:season>")
+        if cover_url:
+            parts.append(f'<itunes:image href="{escape(cover_url)}"/>')
+        items.append("<item>" + "".join(parts) + "</item>")
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+        "<channel>"
+        "<title>The Room Garage Podcast</title>"
+        f"<link>{SITE_URL}/podcast</link>"
+        "<description>Il podcast di The Room Garage: voci, analisi e storie dal motorsport.</description>"
+        "<language>it</language>"
+        + "".join(channel_extra)
+        + "".join(items)
+        + "</channel></rss>"
+    )
+    return Response(content=xml, media_type="application/rss+xml; charset=utf-8")
+
+
 @api_router.get("/rss/{section}.xml")
 async def rss_section_feed(section: str):
     cfg = RSS_SECTIONS.get(section)

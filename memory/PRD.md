@@ -76,6 +76,10 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 ## Implemented (2026-10-08, batch 7)
 - Per-section RSS feeds: /api/rss/f1.xml, /api/rss/motorsport.xml (MotoGP + motorsport combined), /api/rss/automotive.xml — same RSS 2.0 builder, 404 for unknown sections; category pages advertise their section feed via per-page <link rel="alternate" type="application/rss+xml"> (MotoGP page points to the motorsport feed); footer discreetly links all three section feeds next to the main RSS
 
+## Implemented (2026-10-08, batch 8)
+- Podcast RSS feed at /api/podcast/feed.xml, Apple Podcasts/Spotify-compatible (iTunes namespace: author, Sports > Motor Sports category, explicit=false, episodic type; items carry enclosure audio/mpeg, itunes:duration/episode/season, guid). Serves from the podcast_episodes MongoDB collection — currently empty, no invented episodes. itunes:owner email and cover artwork are read from optional env vars PODCAST_OWNER_EMAIL / PODCAST_COVER_URL (must be set with REAL values before submitting to Apple/Spotify). Podcast page links the feed and declares it via head alternate tag.
+- Verified: empty feed is valid XML with correct content-type; a temporary test episode rendered correctly (enclosure, duration, episode number) and was deleted immediately after the check.
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema
