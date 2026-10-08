@@ -3,10 +3,13 @@ EDITORIAL_ROLE = {"it": "The Room Garage", "en": "The Room Garage"}
 
 CATEGORIES = [
     {"slug": "f1", "label": {"it": "Formula 1", "en": "Formula 1"}},
+    {"slug": "wec", "label": {"it": "WEC / Endurance", "en": "WEC / Endurance"}},
+    {"slug": "rally", "label": {"it": "Rally", "en": "Rally"}},
+    {"slug": "formule-minori", "label": {"it": "Formule Minori", "en": "Junior Formulae"}},
     {"slug": "motogp", "label": {"it": "MotoGP", "en": "MotoGP"}},
-    {"slug": "motorsport", "label": {"it": "Motorsport", "en": "Motorsport"}},
+    {"slug": "motobike", "label": {"it": "Motobike", "en": "Motobike"}},
     {"slug": "automotive", "label": {"it": "Automotive", "en": "Automotive"}},
-    {"slug": "video", "label": {"it": "Video", "en": "Video"}},
+    {"slug": "video", "label": {"it": "Garage Cinema", "en": "Garage Cinema"}},
 ]
 
 ARTICLES = [
@@ -112,7 +115,7 @@ ARTICLES = [
     },
     {
         "slug": "paddock-borgo-panigale",
-        "category": "motorsport",
+        "category": "motogp",
         "kind": "article",
         "featured": False,
         "title": {
@@ -128,11 +131,11 @@ ARTICLES = [
         "author_role": EDITORIAL_ROLE,
         "read_time": "10 min",
         "published_at": "2026-07-02T14:00:00+00:00",
-        "tags": ["paddock", "ducati"],
+        "tags": ["paddock", "motogp"],
     },
     {
         "slug": "le-mans-alba-tertre-rouge",
-        "category": "motorsport",
+        "category": "wec",
         "kind": "article",
         "featured": False,
         "title": {
@@ -256,30 +259,12 @@ ARTICLES = [
     },
 ]
 
-F1_STANDINGS = [
-    {"pos": 1, "driver": "Max Verstappen", "team": "Red Bull Racing", "points": 284},
-    {"pos": 2, "driver": "Lando Norris", "team": "McLaren", "points": 271},
-    {"pos": 3, "driver": "Charles Leclerc", "team": "Ferrari", "points": 246},
-    {"pos": 4, "driver": "Oscar Piastri", "team": "McLaren", "points": 238},
-    {"pos": 5, "driver": "Andrea Kimi Antonelli", "team": "Mercedes", "points": 192},
-]
-
-F1_CALENDAR = [
-    {"round": 18, "name": {"it": "Gran Premio di Singapore", "en": "Singapore Grand Prix"}, "circuit": "Marina Bay", "date": "2026-10-04T14:00:00+02:00"},
-    {"round": 19, "name": {"it": "Gran Premio degli Stati Uniti", "en": "United States Grand Prix"}, "circuit": "Circuit of the Americas, Austin", "date": "2026-10-18T21:00:00+02:00"},
-    {"round": 20, "name": {"it": "Gran Premio di Città del Messico", "en": "Mexico City Grand Prix"}, "circuit": "Autódromo Hermanos Rodríguez", "date": "2026-10-25T21:00:00+01:00"},
-    {"round": 21, "name": {"it": "Gran Premio di San Paolo", "en": "São Paulo Grand Prix"}, "circuit": "Interlagos", "date": "2026-11-08T18:00:00+01:00"},
-    {"round": 22, "name": {"it": "Gran Premio di Las Vegas", "en": "Las Vegas Grand Prix"}, "circuit": "Las Vegas Strip Circuit", "date": "2026-11-21T07:00:00+01:00"},
-    {"round": 23, "name": {"it": "Gran Premio del Qatar", "en": "Qatar Grand Prix"}, "circuit": "Lusail International Circuit", "date": "2026-11-29T19:00:00+01:00"},
-    {"round": 24, "name": {"it": "Gran Premio di Abu Dhabi", "en": "Abu Dhabi Grand Prix"}, "circuit": "Yas Marina Circuit", "date": "2026-12-06T17:00:00+01:00"},
-]
-
 TICKER_ITEMS = [
     {"it": "SUZUKA — Il dossier sull'effetto suolo è online", "en": "SUZUKA — Our ground-effect dossier is live"},
-    {"it": "PISTA — Asfalto 41°C · Umidità 38% · Vento 12 km/h", "en": "TRACK — Asphalt 41°C · Humidity 38% · Wind 12 km/h"},
+    {"it": "F1 — Guerra di telemetrie: il dossier sui cordoli è online", "en": "F1 — Telemetry Wars: the kerb dossier is live"},
     {"it": "MOTOGP — 64 gradi di piega: la fisica dell'avantreno", "en": "MOTOGP — 64 degrees of lean: front-end physics"},
-    {"it": "F1 — Monza confermata in calendario fino al 2031", "en": "F1 — Monza confirmed on the calendar until 2031"},
     {"it": "WEC — Le Mans: l'alba a Tertre Rouge, il nostro racconto", "en": "WEC — Le Mans: dawn at Tertre Rouge, our story"},
+    {"it": "GARAGE CINEMA — Onboard Silverstone con telemetria vettoriale", "en": "GARAGE CINEMA — Silverstone onboard with vector telemetry"},
     {"it": "THE PADDOCK DISPATCH — Ogni giovedì sera, in anteprima", "en": "THE PADDOCK DISPATCH — Every Thursday evening, first"},
 ]
 

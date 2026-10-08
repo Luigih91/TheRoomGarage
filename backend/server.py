@@ -9,7 +9,8 @@ import os
 import logging
 from pathlib import Path
 
-from seed_data import ARTICLES, AUTHORS, CATEGORIES, F1_STANDINGS, F1_CALENDAR, TICKER_ITEMS
+from seed_data import ARTICLES, AUTHORS, CATEGORIES, TICKER_ITEMS
+from sports_data import CHAMPIONSHIPS
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -36,6 +37,21 @@ def with_read_time(doc):
     if words:
         doc["read_time"] = f"{max(1, round(words / WORDS_PER_MINUTE))} min"
     return doc
+
+
+def with_progress(champ, include_events=True):
+    today = datetime.now(timezone.utc).date().isoformat()
+    events = champ["events"]
+    past = [e for e in events if e["end"] < today]
+    future = [e for e in events if e["end"] >= today]
+    out = {k: v for k, v in champ.items() if k != "events"}
+    out["events_count"] = len(events)
+    out["last_event"] = past[-1] if past else None
+    out["next_event"] = future[0] if future else None
+    out["season_concluded"] = bool(events) and not future
+    if include_events:
+        out["events"] = events
+    return out
 
 
 class NewsletterSubscribe(BaseModel):
@@ -102,14 +118,17 @@ async def get_categories():
     return {"categories": CATEGORIES}
 
 
-@api_router.get("/standings/f1")
-async def get_f1_standings():
-    return {"season": 2026, "standings": F1_STANDINGS}
+@api_router.get("/championships")
+async def list_championships():
+    return {"championships": [with_progress(c, include_events=False) for c in CHAMPIONSHIPS]}
 
 
-@api_router.get("/calendar/f1")
-async def get_f1_calendar():
-    return {"season": 2026, "events": F1_CALENDAR}
+@api_router.get("/championships/{slug}")
+async def get_championship(slug: str):
+    champ = next((c for c in CHAMPIONSHIPS if c["slug"] == slug), None)
+    if not champ:
+        raise HTTPException(status_code=404, detail="Championship not found")
+    return with_progress(champ)
 
 
 @api_router.get("/podcast/episodes")
@@ -156,9 +175,9 @@ RSS_SECTIONS = {
         "desc": "Formula 1: analisi tecniche, telemetria e dossier — The Room Garage.",
     },
     "motorsport": {
-        "categories": ["motogp", "motorsport"],
+        "categories": ["motogp", "wec", "rally", "formule-minori", "motobike"],
         "title": "The Room Garage — Motorsport",
-        "desc": "MotoGP, endurance e corse: la copertura motorsport di The Room Garage.",
+        "desc": "MotoGP, endurance, rally e corse: la copertura motorsport di The Room Garage.",
     },
     "automotive": {
         "categories": ["automotive"],
@@ -177,6 +196,19 @@ async def rss_feed():
         "Formula 1, motorsport e cultura automotive — The Room Garage, brand editoriale dell'area SPORT pubblicato da CLDIVULGO.",
     )
     return Response(content=xml, media_type="application/rss+xml; charset=utf-8")
+
+
+@api_router.get("/rss/{section}.xml")
+async def rss_section_feed(section: str):
+    cfg = RSS_SECTIONS.get(section)
+    if not cfg:
+        raise HTTPException(status_code=404, detail="Unknown feed section")
+    docs = (
+        await db.articles.find({"category": {"$in": cfg["categories"]}}, {"_id": 0})
+        .sort("published_at", -1)
+        .to_list(20)
+    )
+    return Response(content=build_rss(docs, cfg["title"], cfg["desc"]), media_type="application/rss+xml; charset=utf-8")
 
 
 @api_router.get("/podcast/feed.xml")
@@ -242,19 +274,6 @@ async def podcast_feed():
     return Response(content=xml, media_type="application/rss+xml; charset=utf-8")
 
 
-@api_router.get("/rss/{section}.xml")
-async def rss_section_feed(section: str):
-    cfg = RSS_SECTIONS.get(section)
-    if not cfg:
-        raise HTTPException(status_code=404, detail="Unknown feed section")
-    docs = (
-        await db.articles.find({"category": {"$in": cfg["categories"]}}, {"_id": 0})
-        .sort("published_at", -1)
-        .to_list(20)
-    )
-    return Response(content=build_rss(docs, cfg["title"], cfg["desc"]), media_type="application/rss+xml; charset=utf-8")
-
-
 @api_router.get("/ticker")
 async def get_ticker():
     return {"items": TICKER_ITEMS}
@@ -289,6 +308,12 @@ RETIRED_DEMO_BYLINES = [
     "Sara Colombo",
 ]
 
+# Editorial category remap applied to already-seeded databases.
+CATEGORY_REMAP = {
+    "le-mans-alba-tertre-rouge": "wec",
+    "paddock-borgo-panigale": "motogp",
+}
+
 
 @app.on_event("startup")
 async def seed_content():
@@ -305,6 +330,8 @@ async def seed_content():
         {"author": {"$in": RETIRED_DEMO_BYLINES}},
         {"$set": {"author": "La Redazione", "author_role": {"it": "The Room Garage", "en": "The Room Garage"}}},
     )
+    for slug, category in CATEGORY_REMAP.items():
+        await db.articles.update_one({"slug": slug}, {"$set": {"category": category}})
 
 
 app.include_router(api_router)

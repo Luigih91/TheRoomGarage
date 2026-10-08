@@ -132,6 +132,27 @@ export const UI = {
     en: "No episodes published yet. The structure is ready: come back soon.",
   },
   podcastFeedLabel: { it: "Feed RSS del podcast", en: "Podcast RSS feed" },
+  nextGpLabel: { it: "Prossimo GP", en: "Next GP" },
+  lastEvent: { it: "Ultimo evento", en: "Latest event" },
+  nextEvent: { it: "Prossimo evento", en: "Next event" },
+  seasonEnded: { it: "Stagione 2026 conclusa", en: "2026 season concluded" },
+  updating: { it: "Dati in aggiornamento", en: "Data being updated" },
+  updatingNote: {
+    it: "Classifiche e risultati saranno pubblicati da una fonte ufficiale verificata.",
+    en: "Standings and results will be published from a verified official source.",
+  },
+  driversStandings: { it: "Classifica piloti", en: "Drivers' standings" },
+  constructorsStandings: { it: "Classifica costruttori", en: "Constructors' standings" },
+  teamsStandings: { it: "Classifica team", en: "Teams' standings" },
+  calendarLabel: { it: "Calendario", en: "Calendar" },
+  officialDates: { it: "Date ufficiali", en: "Official dates" },
+  seriesEyebrow: { it: "Oltre la Formula 1", en: "Beyond Formula 1" },
+  seriesTitle: { it: "Le altre serie", en: "The other series" },
+  editorialPrep: { it: "Contenuti editoriali in preparazione", en: "Editorial content in preparation" },
+  classesLabel: { it: "Classi", en: "Classes" },
+  seasonLabel: { it: "Stagione", en: "Season" },
+  viewSection: { it: "Vai alla sezione", en: "Open section" },
+  calendarUpdating: { it: "Calendario in aggiornamento", en: "Calendar being updated" },
 };
 
 export function LanguageProvider({ children }) {

@@ -1,62 +1,54 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Gauge } from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
+import { SERIES_TEASERS, categoryLabel } from "../config/site";
+import { fmtEventDates } from "./ChampionshipPanel";
 
-const TABS = [
-  { slug: "all", label: { it: "Tutti", en: "All" } },
-  { slug: "motogp", label: { it: "MotoGP", en: "MotoGP" } },
-  { slug: "motorsport", label: { it: "WEC / Endurance", en: "WEC / Endurance" } },
-];
-
-export function MotorsportSection({ articles }) {
-  const { t, pick } = useLanguage();
-  const [tab, setTab] = useState("all");
-  const shown = (tab === "all" ? articles : articles.filter((a) => a.category === tab)).slice(0, 3);
+export function MotorsportSection({ championships }) {
+  const { t, pick, lang } = useLanguage();
+  const bySlug = Object.fromEntries((championships || []).map((c) => [c.slug, c]));
 
   return (
-    <section id="motorsport" data-testid="motorsport-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10">
+    <section id="motorsport" data-testid="series-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10">
       <Reveal>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("motoEyebrow")}</p>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("motoTitle")}</h2>
-          </div>
-          <div className="flex gap-2" data-testid="motorsport-tabs">
-            {TABS.map((tb) => (
-              <button
-                key={tb.slug}
-                type="button"
-                data-testid={`motorsport-tab-${tb.slug}`}
-                onClick={() => setTab(tb.slug)}
-                className={`border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
-                  tab === tb.slug ? "border-red-500 bg-red-500 text-white" : "border-white/15 text-zinc-400 hover:text-zinc-100 hover:border-red-500/50"
-                }`}
-              >
-                {pick(tb.label)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("seriesEyebrow")}</p>
+        <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("seriesTitle")}</h2>
       </Reveal>
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {shown.map((a, i) => (
-          <Reveal key={a.slug} delay={i * 0.08}>
-            <Link to={`/articolo/${a.slug}`} data-testid={`motorsport-card-${a.slug}`} className="group relative block h-[380px] overflow-hidden border border-white/10">
-              <img src={a.image_url} alt={pick(a.title)} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/30 to-transparent" />
-              <div className="absolute top-4 right-4 flex items-center gap-1.5 border border-white/15 bg-black/50 backdrop-blur-md px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-telemetry">
-                <Gauge size={10} />
-                {a.category === "motogp" ? "64° lean" : "24H"}
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-display text-2xl font-bold uppercase tracking-tight leading-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{pick(a.title)}</h3>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{a.author} · {a.read_time}</p>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5" data-testid="series-teasers">
+        {SERIES_TEASERS.map(({ section, champ: champSlug }, i) => {
+          const champ = bySlug[champSlug];
+          const label = pick(categoryLabel(section));
+          return (
+            <Reveal key={section} delay={i * 0.07}>
+              <Link
+                to={`/categoria/${section}`}
+                data-testid={`series-card-${section}`}
+                className="group flex h-full flex-col border border-white/10 bg-surface p-6 hover:border-red-500/40 transition-colors duration-300"
+              >
+                <div className="flex items-start justify-between">
+                  <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{label}</h3>
+                  <ArrowUpRight size={16} className="text-zinc-600 transition-all duration-300 group-hover:text-red-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                <div className="mt-auto pt-8">
+                  {champ?.next_event ? (
+                    <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400" data-testid={`series-next-${section}`}>
+                      <CalendarDays size={11} className="mr-1.5 inline text-red-500" />
+                      {pick(champ.next_event.name)} · {fmtEventDates(champ.next_event, lang)}
+                    </p>
+                  ) : champ ? (
+                    <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-telemetry" data-testid={`series-next-${section}`}>
+                      {champ.season_concluded ? t("seasonEnded") : t("updating")}
+                    </p>
+                  ) : (
+                    <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600">{t("updating")}</p>
+                  )}
+                  <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">{t("viewSection")} →</p>
+                </div>
+              </Link>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

@@ -14,7 +14,8 @@
 ## Key pages
 
 - / — Homepage with cover story, race calendar, latest articles, Formula 1, Motorsport, Automotive, video strip and newsletter signup
-- /categoria/f1, /categoria/motogp, /categoria/motorsport, /categoria/automotive, /categoria/video — Section archives
+- /categoria/f1, /categoria/wec, /categoria/rally, /categoria/formule-minori, /categoria/motogp, /categoria/motobike, /categoria/automotive, /categoria/video — Section pages with official 2026 championship calendars (last/next event computed dynamically) and article archives
+- Race data: only official published 2026 calendars (FIA/series organisers). Standings and results are intentionally not shown until a verified live data source is integrated ("Dati in aggiornamento").
 - /articolo/<slug> — Article pages
 - /redazione — Institutional editorial page
 - /chi-siamo — About the brand and its place in the CLDIVULGO ecosystem

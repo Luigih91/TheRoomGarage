@@ -1,9 +1,27 @@
 import { Link } from "react-router-dom";
-import { Quote } from "lucide-react";
+import { Quote, RefreshCw, Trophy } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
 
-export function F1Section({ articles, standings }) {
+function StandingsPlaceholder({ title, testid }) {
+  const { t } = useLanguage();
+  return (
+    <div className="border border-dashed border-white/15 bg-carbon" data-testid={testid}>
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <h3 className="font-display text-lg font-bold uppercase tracking-tight text-zinc-50">{title}</h3>
+        <Trophy size={14} className="text-zinc-600" />
+      </div>
+      <div className="px-5 py-6">
+        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-telemetry">
+          <RefreshCw size={11} /> {t("updating")}
+        </p>
+        <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-600">{t("updatingNote")}</p>
+      </div>
+    </div>
+  );
+}
+
+export function F1Section({ articles }) {
   const { t, pick } = useLanguage();
   return (
     <section id="formula-1" data-testid="formula-1-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10 bg-surface">
@@ -32,28 +50,12 @@ export function F1Section({ articles, standings }) {
         </div>
         <div className="flex flex-col gap-5">
           <Reveal delay={0.1}>
-            <div className="border border-white/10 bg-carbon" data-testid="f1-standings-widget">
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-                <h3 className="font-display text-lg font-bold uppercase tracking-tight text-zinc-50">{t("standingsTitle")}</h3>
-                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">{t("standingsNote")}</span>
-              </div>
-              <ol>
-                {standings.map((s) => (
-                  <li key={s.pos} className="flex items-center justify-between px-5 py-3 border-b border-white/5 last:border-0 hover:bg-white/[0.03] transition-colors" data-testid={`standing-row-${s.pos}`}>
-                    <span className="flex items-center gap-4">
-                      <span className={`font-display text-lg font-extrabold w-6 ${s.pos === 1 ? "text-red-500" : "text-zinc-500"}`}>{s.pos}</span>
-                      <span>
-                        <span className="block font-display text-base font-bold uppercase tracking-tight text-zinc-100">{s.driver}</span>
-                        <span className="block font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">{s.team}</span>
-                      </span>
-                    </span>
-                    <span className="font-mono text-sm font-semibold text-telemetry">{s.points}<span className="ml-1 text-[9px] text-zinc-600">PT</span></span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <StandingsPlaceholder title={t("driversStandings")} testid="f1-standings-drivers" />
           </Reveal>
-          <Reveal delay={0.18}>
+          <Reveal delay={0.15}>
+            <StandingsPlaceholder title={t("constructorsStandings")} testid="f1-standings-constructors" />
+          </Reveal>
+          <Reveal delay={0.2}>
             <figure className="border border-red-500/30 bg-gradient-to-br from-red-500/10 to-transparent p-6" data-testid="pitwall-quote">
               <Quote size={20} className="text-red-500" />
               <blockquote className="mt-3 font-serif text-lg leading-relaxed text-zinc-200">{t("pitWallQuote")}</blockquote>

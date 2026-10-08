@@ -1,16 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Search, Radio } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV_SECTIONS, SITE } from "../config/site";
 import { useLanguage } from "../i18n/LanguageContext";
+import { fetchChampionship } from "../lib/api";
 
 const MotionLink = motion(Link);
 
 export function Masthead() {
   const { lang, setLang, t, pick } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [nextGp, setNextGp] = useState(null);
+
+  useEffect(() => {
+    fetchChampionship("f1")
+      .then((c) => setNextGp(c.next_event))
+      .catch(() => {});
+  }, []);
+
   const today = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", {
     weekday: "long",
     day: "numeric",
@@ -23,10 +32,12 @@ export function Masthead() {
       <div className="hidden md:flex items-center justify-between px-6 lg:px-10 py-1.5 border-b border-white/5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
         <span data-testid="masthead-date">{today}</span>
         <div className="flex items-center gap-6">
-          <span className="flex items-center gap-2 text-zinc-400" data-testid="masthead-race-pill">
-            <Radio size={11} className="text-red-500" />
-            {t("nextRace")}
-          </span>
+          {nextGp && (
+            <span className="flex items-center gap-2 text-zinc-400" data-testid="masthead-race-pill">
+              <Radio size={11} className="text-red-500" />
+              {t("nextGpLabel")}: {pick(nextGp.name)}
+            </span>
+          )}
           <span data-testid="masthead-edition">{t("edition")}</span>
           <span className="text-zinc-600">{SITE.publisher}</span>
         </div>
@@ -34,13 +45,15 @@ export function Masthead() {
 
       <div className="flex items-center justify-between px-4 sm:px-6 lg:px-10 py-3">
         <Logo />
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <nav className="hidden xl:flex items-center gap-5" aria-label="Primary">
           {NAV_SECTIONS.map((s) => (
             <Link
               key={s.slug}
               to={s.to}
               data-testid={`nav-${s.slug}`}
-              className="font-display text-sm font-bold uppercase tracking-[0.18em] text-zinc-300 hover:text-red-500 transition-colors duration-300"
+              className={`font-display text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
+                s.primary ? "text-red-500 hover:text-red-400" : "text-zinc-300 hover:text-red-500"
+              }`}
             >
               {pick(s.label)}
             </Link>
@@ -75,7 +88,7 @@ export function Masthead() {
             data-testid="mobile-menu-button"
             aria-label={t("menu")}
             onClick={() => setOpen(true)}
-            className="lg:hidden flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-300"
+            className="xl:hidden flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-300"
           >
             <Menu size={16} />
           </button>
@@ -88,7 +101,7 @@ export function Masthead() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-[#08090B]/98 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[60] bg-[#08090B]"
             data-testid="mobile-menu"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
@@ -103,7 +116,7 @@ export function Masthead() {
                 <X size={16} />
               </button>
             </div>
-            <nav className="flex flex-col gap-2 px-6 pt-10" aria-label="Mobile">
+            <nav className="flex flex-col gap-2 px-6 pt-8 overflow-y-auto max-h-[80vh]" aria-label="Mobile">
               {NAV_SECTIONS.map((s, i) => (
                 <MotionLink
                   key={s.slug}
@@ -112,8 +125,10 @@ export function Masthead() {
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.08 + i * 0.06 }}
-                  className="font-display text-4xl font-extrabold uppercase tracking-tight text-zinc-100 hover:text-red-500 py-2 border-b border-white/5"
+                  transition={{ delay: 0.06 + i * 0.05 }}
+                  className={`font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight py-2 border-b border-white/5 ${
+                    s.primary ? "text-red-500" : "text-zinc-100 hover:text-red-500"
+                  }`}
                 >
                   {pick(s.label)}
                 </MotionLink>

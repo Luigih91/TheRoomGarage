@@ -80,10 +80,20 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - Podcast RSS feed at /api/podcast/feed.xml, Apple Podcasts/Spotify-compatible (iTunes namespace: author, Sports > Motor Sports category, explicit=false, episodic type; items carry enclosure audio/mpeg, itunes:duration/episode/season, guid). Serves from the podcast_episodes MongoDB collection — currently empty, no invented episodes. itunes:owner email and cover artwork are read from optional env vars PODCAST_OWNER_EMAIL / PODCAST_COVER_URL (must be set with REAL values before submitting to Apple/Spotify). Podcast page links the feed and declares it via head alternate tag.
 - Verified: empty feed is valid XML with correct content-type; a temporary test episode rendered correctly (enclosure, duration, episode number) and was deleted immediately after the check.
 
+## Implemented (2026-10-08, batch 9 — SPORTS DATA ACCURACY + EDITORIAL STRUCTURE)
+- AUDIT: removed all invented F1 standings (drivers/constructors points were fabricated demo) — standings now show "Dati in aggiornamento" until a verified official source is integrated; removed invented F1 calendar dates; neutralized dated ticker items to editorial-only lines; old /api/standings/f1 and /api/calendar/f1 endpoints removed (404)
+- New common sports data layer `backend/sports_data.py`: reusable championship model (championship, season, events with circuit/country/dates, classes, standings=None, results=None) covering 10 series: F1 (22 events), WEC (8, Hypercar/LMGT3), WRC (13, Rally1/WRC2/WRC3, season concluded), MotoGP (22), Moto2/Moto3 (shared MotoGP weekends), WorldSBK (12), F2 (14), F3 (9, concluded), Formula Regional (calendar pending). All dates from official published 2026 calendars (FIA/series organisers), verified via web sources
+- Endpoints: /api/championships (summaries with computed last/next event vs current date), /api/championships/{slug} (full detail); countdown and last/next race are computed dynamically server-side
+- New main menu: Formula 1 (red, priority) · WEC · Rally · Formule Minori · MotoGP · Motobike · Automotive · Garage Cinema · Podcast; masthead "Prossimo GP" pill now dynamic from real F1 calendar
+- Homepage hierarchy: Hero F1 → F1 data strip (last race, next race, live countdown, remaining calendar) → F1 articles + standings placeholders → latest grid → other-series teasers (MotoGP/WEC/Rally/Formule Minori/Motobike with real next events) → Automotive → Garage Cinema → Newsletter
+- Category pages now host championship panels (last/next event, classes, calendar, standings placeholders) above editorial archives; empty sections show "Contenuti editoriali in preparazione" instead of fake content
+- Article categories remapped in DB: le-mans → wec, panigale → motogp; RSS motorsport feed covers motogp/wec/rally/formule-minori/motobike
+- Verified: all championship endpoints curl-tested (correct last/next per series on 2026-10-08), code scan shows zero invented driver/team/points data, category pages render panels (WEC classes, WRC concluded, F2/F3/FREC, Moto2/3/WorldSBK), mobile menu navigates correctly, F1 countdown dynamic (Singapore, ~12h)
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
-2. Real video player for Garage Cinema
-3. Editorial CMS or content workflow decision
+2. Integrate a verified live sports data API for standings/results
+3. Real video player for Garage Cinema
 
 ## Implemented (2026-10-08, batch 2)
 - Share buttons on article pages (X, WhatsApp, Facebook, copy-link with clipboard + execCommand fallback and success toast), placed in the meta bar and in the end-of-article byline; share URLs use the canonical theroomgarage.it domain
