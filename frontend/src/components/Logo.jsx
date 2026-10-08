@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export function LogoMark({ size = 38 }) {
   return (
     <svg
@@ -28,7 +30,7 @@ export function LogoMark({ size = 38 }) {
 
 export function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-3 shrink-0" data-testid="brand-logo">
+    <Link to="/" className="flex items-center gap-3 shrink-0" data-testid="brand-logo">
       <LogoMark />
       <span className="leading-none">
         <span className="block font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-zinc-50">
@@ -38,6 +40,6 @@ export function Logo() {
           Magazine · CLDIVULGO
         </span>
       </span>
-    </a>
+    </Link>
   );
 }

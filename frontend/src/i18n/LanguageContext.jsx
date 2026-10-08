@@ -69,6 +69,24 @@ export const UI = {
   searchSoon: { it: "Ricerca in arrivo", en: "Search coming soon" },
   menu: { it: "Menu", en: "Menu" },
   close: { it: "Chiudi", en: "Close" },
+  calEyebrow: { it: "Calendario · Formula 1 · 2026", en: "Calendar · Formula 1 · 2026" },
+  calTitle: { it: "Verso il prossimo Gran Premio", en: "Countdown to the next Grand Prix" },
+  calDays: { it: "Giorni", en: "Days" },
+  calHours: { it: "Ore", en: "Hrs" },
+  calMin: { it: "Min", en: "Min" },
+  calSec: { it: "Sec", en: "Sec" },
+  calRound: { it: "Round", en: "Round" },
+  readMeter: { it: "Tempo di lettura", en: "Read time" },
+  relatedTitle: { it: "Correlati", en: "Related stories" },
+  backHome: { it: "Torna alla home", en: "Back to home" },
+  notFound: { it: "Articolo non trovato", en: "Article not found" },
+  notFoundDesc: {
+    it: "Il contenuto che cerchi non è disponibile o è stato spostato.",
+    en: "The content you are looking for is unavailable or has been moved.",
+  },
+  catEyebrow: { it: "Verticale editoriale", en: "Editorial vertical" },
+  publishedOn: { it: "Pubblicato il", en: "Published on" },
+  lapLabel: { it: "Giro", en: "Lap" },
 };
 
 export function LanguageProvider({ children }) {

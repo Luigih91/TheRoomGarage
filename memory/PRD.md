@@ -33,17 +33,24 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - Full SEO setup per farm-seo-setup skill
 - Verified: all API endpoints curl-tested (200s, 404, 422 consent), newsletter flow e2e with toast, EN toggle, responsive 375/768/1366
 
+## Implemented (2026-10-08)
+- Article pages `/articolo/:slug`: full bilingual body (3 paragraphs per language per article, backfilled into MongoDB), drop-cap typography, author/date/read-time meta, related stories, 404 state, per-route title/description/canonical/OG (single canonical tag, mutated in place — react-helmet-async was installed then dropped to avoid duplicate head tags)
+- Category archives `/categoria/:slug` (f1, motogp, motorsport, automotive, video) with bento grid; masthead/footer/cards all link to real routes; routes added to sitemap.xml
+- Race calendar strip under hero: `/api/calendar/f1` endpoint, next-GP countdown ticking every second (currently → US GP Austin), upcoming-race list (past races filtered out)
+- Reading progress on article pages: slim red progress bar + "Giro" lap-time read meter (elapsed/total mm:ss + %) driven by native scroll listener
+- Fixed: Lenis scroll reset on SPA navigation (window.__lenis.scrollTo immediate), calendar rollover past season dates
+
 ## Backlog
-- P0: Article detail pages (/articolo/:slug route, per-route meta via react-helmet-async), category archive pages
 - P0: Real owned 1200x630 OG share image (currently uses the Unsplash hero image)
-- P1: Deploy + attach theroomgarage.it domain, enable bot-prerender toggle, live-domain SEO re-verification, Google Search Console submission
+- P1: Deploy + attach theroomgarage.it domain, enable bot-prerender toggle, live-domain SEO re-verification (incl. per-route canonical on live), Google Search Console submission
 - P1: Search functionality (masthead button is decorative)
 - P1: Real video player integration (lightbox currently shows preview placeholder)
+- P1: Dynamic sitemap including article URLs (endpoint or build-time generation)
 - P2: RSS feed endpoint, legal/privacy pages, editorial contacts page
 - P2: CMS/admin for editorial team to publish articles without code changes
 - P2 (future platform layer, DO NOT build before review): auth, profiles, private club area, Fanta F1 fantasy game, credits/rankings
 
 ## Next tasks
-1. Article detail page + category archives
-2. Deploy to production domain + SEO toggle + live verification
+1. Deploy to production domain + SEO toggle + live verification
+2. Real video player for Garage Cinema
 3. Editorial CMS or content workflow decision

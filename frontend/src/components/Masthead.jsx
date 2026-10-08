@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Search, Radio } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV_SECTIONS, SITE } from "../config/site";
 import { useLanguage } from "../i18n/LanguageContext";
+
+const MotionLink = motion(Link);
 
 export function Masthead() {
   const { lang, setLang, t, pick } = useLanguage();
@@ -33,14 +36,14 @@ export function Masthead() {
         <Logo />
         <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
           {NAV_SECTIONS.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              data-testid={`nav-${s.id}`}
+            <Link
+              key={s.slug}
+              to={`/categoria/${s.slug}`}
+              data-testid={`nav-${s.slug}`}
               className="font-display text-sm font-bold uppercase tracking-[0.18em] text-zinc-300 hover:text-red-500 transition-colors duration-300"
             >
               {pick(s.label)}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-3">
@@ -102,10 +105,10 @@ export function Masthead() {
             </div>
             <nav className="flex flex-col gap-2 px-6 pt-10" aria-label="Mobile">
               {NAV_SECTIONS.map((s, i) => (
-                <motion.a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  data-testid={`mobile-nav-${s.id}`}
+                <MotionLink
+                  key={s.slug}
+                  to={`/categoria/${s.slug}`}
+                  data-testid={`mobile-nav-${s.slug}`}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -113,7 +116,7 @@ export function Masthead() {
                   className="font-display text-4xl font-extrabold uppercase tracking-tight text-zinc-100 hover:text-red-500 py-2 border-b border-white/5"
                 >
                   {pick(s.label)}
-                </motion.a>
+                </MotionLink>
               ))}
               <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-600">
                 {pick(SITE.tagline)}

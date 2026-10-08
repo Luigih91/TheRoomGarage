@@ -260,4 +260,13 @@ export const FALLBACK = {
     { it: "WEC — Le Mans: il countdown della grande maratona è iniziato", en: "WEC — Le Mans: the countdown to the great marathon has begun" },
     { it: "GOMME — Pirelli porta le mescole C1-C2-C3 a Silverstone", en: "TYRES — Pirelli brings C1-C2-C3 compounds to Silverstone" },
   ],
+  calendar: [
+    { round: 18, name: { it: "Gran Premio di Singapore", en: "Singapore Grand Prix" }, circuit: "Marina Bay", date: "2026-10-04T14:00:00+02:00" },
+    { round: 19, name: { it: "Gran Premio degli Stati Uniti", en: "United States Grand Prix" }, circuit: "Circuit of the Americas, Austin", date: "2026-10-18T21:00:00+02:00" },
+    { round: 20, name: { it: "Gran Premio di Città del Messico", en: "Mexico City Grand Prix" }, circuit: "Autódromo Hermanos Rodríguez", date: "2026-10-25T21:00:00+01:00" },
+    { round: 21, name: { it: "Gran Premio di San Paolo", en: "São Paulo Grand Prix" }, circuit: "Interlagos", date: "2026-11-08T18:00:00+01:00" },
+    { round: 22, name: { it: "Gran Premio di Las Vegas", en: "Las Vegas Grand Prix" }, circuit: "Las Vegas Strip Circuit", date: "2026-11-21T07:00:00+01:00" },
+    { round: 23, name: { it: "Gran Premio del Qatar", en: "Qatar Grand Prix" }, circuit: "Lusail International Circuit", date: "2026-11-29T19:00:00+01:00" },
+    { round: 24, name: { it: "Gran Premio di Abu Dhabi", en: "Abu Dhabi Grand Prix" }, circuit: "Yas Marina Circuit", date: "2026-12-06T17:00:00+01:00" },
+  ],
 };

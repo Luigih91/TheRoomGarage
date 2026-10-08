@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -31,7 +32,7 @@ export function AutomotiveSection({ articles }) {
       </Reveal>
       <div className="mt-10 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <Reveal>
-          <a href="#automotive" data-testid={`automotive-card-${feature.slug}`} className="group grid h-full border border-white/10 bg-carbon sm:grid-cols-2 hover:border-red-500/40 transition-colors duration-300">
+          <Link to={`/articolo/${feature.slug}`} data-testid={`automotive-card-${feature.slug}`} className="group grid h-full border border-white/10 bg-carbon sm:grid-cols-2 hover:border-red-500/40 transition-colors duration-300">
             <div className="relative h-64 sm:h-auto overflow-hidden">
               <img src={feature.image_url} alt={pick(feature.title)} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
             </div>
@@ -45,12 +46,12 @@ export function AutomotiveSection({ articles }) {
                 <SpecBar label={t("specSound")} value={feature.stats.sound} ratio={0.78} delay={0.34} />
               </div>
             </div>
-          </a>
+          </Link>
         </Reveal>
         <div className="grid gap-5">
           {rest.map((a, i) => (
             <Reveal key={a.slug} delay={0.1 + i * 0.08}>
-              <a href="#automotive" data-testid={`automotive-card-${a.slug}`} className="group flex gap-4 border border-white/10 bg-carbon p-4 hover:border-red-500/40 transition-colors duration-300">
+              <Link to={`/articolo/${a.slug}`} data-testid={`automotive-card-${a.slug}`} className="group flex gap-4 border border-white/10 bg-carbon p-4 hover:border-red-500/40 transition-colors duration-300">
                 <div className="h-24 w-32 shrink-0 overflow-hidden">
                   <img src={a.image_url} alt={pick(a.title)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                 </div>
@@ -58,7 +59,7 @@ export function AutomotiveSection({ articles }) {
                   <h3 className="font-display text-lg font-bold uppercase tracking-tight leading-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{pick(a.title)}</h3>
                   <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{a.author} · {a.read_time}</p>
                 </div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>

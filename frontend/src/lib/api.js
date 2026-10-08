@@ -13,3 +13,9 @@ export const fetchTicker = () =>
 
 export const subscribeNewsletter = (email, consent) =>
   axios.post(`${API}/newsletter/subscribe`, { email, consent });
+
+export const fetchArticle = (slug) =>
+  axios.get(`${API}/articles/${slug}`).then((r) => r.data);
+
+export const fetchCalendar = () =>
+  axios.get(`${API}/calendar/f1`).then((r) => r.data.events);

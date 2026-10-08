@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Clock, User } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -76,14 +77,14 @@ export function Hero({ article }) {
             <span className="flex items-center gap-1.5"><Clock size={12} className="text-red-500" />{article.read_time}</span>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.7 }}>
-            <a
-              href="#ultimi"
+            <Link
+              to={`/articolo/${article.slug}`}
               data-testid="hero-read-cta"
               className="group mt-8 inline-flex items-center gap-3 border border-red-500/60 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.2em] text-zinc-50 hover:bg-red-500 transition-colors duration-300"
             >
               {t("readFeature")}
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
-            </a>
+            </Link>
           </motion.div>
         </div>
       </div>

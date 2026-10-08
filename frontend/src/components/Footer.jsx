@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Rss, Flag } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { NAV_SECTIONS, SITE } from "../config/site";
@@ -29,10 +30,10 @@ export function Footer() {
           <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">{t("footerSections")}</h3>
           <ul className="mt-5 space-y-3">
             {NAV_SECTIONS.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} data-testid={`footer-nav-${s.id}`} className="font-display text-lg font-bold uppercase tracking-tight text-zinc-300 hover:text-red-500 transition-colors duration-300">
+              <li key={s.slug}>
+                <Link to={`/categoria/${s.slug}`} data-testid={`footer-nav-${s.slug}`} className="font-display text-lg font-bold uppercase tracking-tight text-zinc-300 hover:text-red-500 transition-colors duration-300">
                   {pick(s.label)}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

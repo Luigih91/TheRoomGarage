@@ -9,7 +9,7 @@ import os
 import logging
 from pathlib import Path
 
-from seed_data import ARTICLES, CATEGORIES, F1_STANDINGS, TICKER_ITEMS
+from seed_data import ARTICLES, CATEGORIES, F1_STANDINGS, F1_CALENDAR, TICKER_ITEMS
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -72,6 +72,11 @@ async def get_f1_standings():
     return {"season": 2026, "standings": F1_STANDINGS}
 
 
+@api_router.get("/calendar/f1")
+async def get_f1_calendar():
+    return {"season": 2026, "events": F1_CALENDAR}
+
+
 @api_router.get("/ticker")
 async def get_ticker():
     return {"items": TICKER_ITEMS}
@@ -100,6 +105,13 @@ async def subscribe_newsletter(payload: NewsletterSubscribe):
 async def seed_content():
     if await db.articles.count_documents({}) == 0:
         await db.articles.insert_many(ARTICLES)
+    else:
+        for article in ARTICLES:
+            if "body" in article:
+                await db.articles.update_one(
+                    {"slug": article["slug"], "body": {"$exists": False}},
+                    {"$set": {"body": article["body"]}},
+                )
 
 
 app.include_router(api_router)

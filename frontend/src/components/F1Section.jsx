@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Quote } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -16,7 +17,7 @@ export function F1Section({ articles, standings }) {
         <div className="grid gap-5 sm:grid-cols-2">
           {articles.slice(0, 4).map((a, i) => (
             <Reveal key={a.slug} delay={i * 0.08}>
-              <a href="#formula-1" data-testid={`f1-card-${a.slug}`} className="group block border border-white/10 bg-carbon hover:border-red-500/40 transition-colors duration-300">
+              <Link to={`/articolo/${a.slug}`} data-testid={`f1-card-${a.slug}`} className="group block border border-white/10 bg-carbon hover:border-red-500/40 transition-colors duration-300">
                 <div className="relative h-48 overflow-hidden">
                   <img src={a.image_url} alt={pick(a.title)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-carbon via-transparent to-transparent" />
@@ -25,7 +26,7 @@ export function F1Section({ articles, standings }) {
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight leading-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{pick(a.title)}</h3>
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{a.author} · {a.read_time}</p>
                 </div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>

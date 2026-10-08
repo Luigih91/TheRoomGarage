@@ -19,10 +19,10 @@ export const CATEGORIES = [
 ];
 
 export const NAV_SECTIONS = [
-  { id: "formula-1", label: { it: "Formula 1", en: "Formula 1" } },
-  { id: "motorsport", label: { it: "Motorsport", en: "Motorsport" } },
-  { id: "automotive", label: { it: "Automotive", en: "Automotive" } },
-  { id: "video", label: { it: "Video", en: "Video" } },
+  { slug: "f1", label: { it: "Formula 1", en: "Formula 1" } },
+  { slug: "motorsport", label: { it: "Motorsport", en: "Motorsport" } },
+  { slug: "automotive", label: { it: "Automotive", en: "Automotive" } },
+  { slug: "video", label: { it: "Video", en: "Video" } },
 ];
 
 export const categoryLabel = (slug) =>
