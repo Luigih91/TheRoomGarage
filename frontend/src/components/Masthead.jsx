@@ -38,7 +38,7 @@ export function Masthead() {
           {NAV_SECTIONS.map((s) => (
             <Link
               key={s.slug}
-              to={`/categoria/${s.slug}`}
+              to={s.to}
               data-testid={`nav-${s.slug}`}
               className="font-display text-sm font-bold uppercase tracking-[0.18em] text-zinc-300 hover:text-red-500 transition-colors duration-300"
             >
@@ -107,7 +107,7 @@ export function Masthead() {
               {NAV_SECTIONS.map((s, i) => (
                 <MotionLink
                   key={s.slug}
-                  to={`/categoria/${s.slug}`}
+                  to={s.to}
                   data-testid={`mobile-nav-${s.slug}`}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -24 }}

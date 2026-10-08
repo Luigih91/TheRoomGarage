@@ -61,6 +61,15 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - Also neutralized other fabricated claims: removed invented Bagnaia quote and Verstappen lap-time from ticker (now editorial/self-referential items), pit-wall quote relabeled "Nota editoriale", newsletter "18.400 iscritti" claim replaced with "Iscrizione gratuita", F1 calendar labeled "date indicative · calendario dimostrativo"
 - Verified: grep of codebase + rendered pages shows zero fictional names/claims; API returns only "La Redazione" bylines; retired author slugs return 404; institutional archive serves all 12 articles
 
+## Implemented (2026-10-08, batch 5 — ECOSYSTEM ARCHITECTURE CONSOLIDATION)
+- Definitive hierarchy encoded: CLDIVULGO (publisher) → SPORT (macro-area) → The Room Garage (autonomous brand) → TheRoomGarage.it (its site). `ECOSYSTEM` model in `src/config/site.js`; backend root reports brand/domain/macro_area/publisher; no hard-coded coupling to the future CLDIVULGO domain
+- Branding: logo subline changed from "Magazine · CLDIVULGO" to "Motorsport Magazine" (CLDIVULGO out of the wordmark; publisher stays discreet: tiny topbar credit + footer credit "brand editoriale dell'area SPORT, pubblicato da CLDIVULGO")
+- New institutional pages: /chi-siamo (About — brand autonomy, ecosystem relationship, links to Redazione and Podcast) and /podcast (The Room Garage Podcast as a FORMAT of the brand: /api/podcast/episodes endpoint + empty state "Prima stagione in preparazione"; NO invented hosts/episodes/guests)
+- Breadcrumbs on article and category pages (Home › Section › Title); nav + footer now include Podcast; footer includes Chi siamo; La Redazione and institutional bios updated to the SPORT-area wording
+- Metadata: JSON-LD updated (NewsMediaOrganization with parentOrganization CLDIVULGO + department CLDIVULGO SPORT); llms.txt describes the full hierarchy and routes; sitemap.xml includes /chi-siamo, /podcast, /autore/la-redazione
+- Content integrity from batch 4 preserved (all bylines remain "La Redazione")
+- Verified: API root + podcast endpoints curl-tested; screenshots of /chi-siamo, /podcast, article breadcrumb, footer and masthead confirmed
+
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema

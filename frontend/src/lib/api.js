@@ -25,3 +25,6 @@ export const fetchAuthor = (slug) =>
 
 export const fetchAuthors = () =>
   axios.get(`${API}/authors`).then((r) => r.data.authors);
+
+export const fetchPodcastEpisodes = () =>
+  axios.get(`${API}/podcast/episodes`).then((r) => r.data.episodes);

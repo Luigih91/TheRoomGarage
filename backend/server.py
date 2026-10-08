@@ -45,7 +45,9 @@ class NewsletterSubscribe(BaseModel):
 async def root():
     return {
         "service": "theroomgarage-api",
-        "vertical": "The Room Garage",
+        "brand": "The Room Garage",
+        "domain": "TheRoomGarage.it",
+        "macro_area": "SPORT",
         "publisher": "CLDIVULGO",
     }
 
@@ -106,6 +108,12 @@ async def get_f1_standings():
 @api_router.get("/calendar/f1")
 async def get_f1_calendar():
     return {"season": 2026, "events": F1_CALENDAR}
+
+
+@api_router.get("/podcast/episodes")
+async def get_podcast_episodes():
+    docs = await db.podcast_episodes.find({}, {"_id": 0}).sort("published_at", -1).to_list(100)
+    return {"episodes": docs}
 
 
 @api_router.get("/ticker")

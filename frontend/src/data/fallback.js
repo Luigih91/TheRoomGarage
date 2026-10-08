@@ -279,8 +279,8 @@ export const FALLBACK = {
       institutional: true,
       role: { it: "Redazione di The Room Garage", en: "The Room Garage Editorial Team" },
       bio: {
-        it: "The Room Garage è una verticale editoriale indipendente pubblicata da CLDIVULGO, dedicata a Formula 1, motorsport e cultura automotive. I contenuti di questa fase sono firmati collettivamente dalla redazione.",
-        en: "The Room Garage is an independent editorial vertical published by CLDIVULGO, covering Formula 1, motorsport and automotive culture. Content at this stage is collectively bylined by the editorial team.",
+        it: "The Room Garage è un brand editoriale autonomo dedicato a Formula 1, motorsport e cultura automotive, parte dell'area SPORT dell'ecosistema CLDIVULGO. I contenuti di questa fase sono firmati collettivamente dalla redazione.",
+        en: "The Room Garage is an independent editorial brand covering Formula 1, motorsport and automotive culture, part of the SPORT area of the CLDIVULGO ecosystem. Content at this stage is collectively bylined by the editorial team.",
       },
     },
   ],

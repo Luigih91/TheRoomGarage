@@ -7,6 +7,7 @@ import { Seo } from "../components/Seo";
 import { ArticleCard } from "../components/ArticleCard";
 import { Reveal } from "../components/Reveal";
 import { ShareButtons } from "../components/ShareButtons";
+import { Breadcrumb } from "../components/Breadcrumb";
 import { useLanguage } from "../i18n/LanguageContext";
 import { categoryLabel } from "../config/site";
 import { fetchArticle, fetchArticles } from "../lib/api";
@@ -112,9 +113,13 @@ export default function ArticlePage() {
       <main>
         <article className="mx-auto max-w-4xl px-6 pt-14 lg:pt-20">
           <Reveal>
-            <Link to="/" data-testid="article-back-link" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 hover:text-red-400 transition-colors">
-              <ArrowLeft size={13} /> {t("backHome")}
-            </Link>
+            <Breadcrumb
+              items={[
+                { label: t("breadcrumbHome"), to: "/" },
+                { label: pick(categoryLabel(article.category)), to: `/categoria/${article.category}` },
+                { label: pick(article.title) },
+              ]}
+            />
             <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="article-category">
               {pick(categoryLabel(article.category))}
             </p>

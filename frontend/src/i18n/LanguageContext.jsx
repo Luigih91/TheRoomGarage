@@ -4,7 +4,7 @@ const LanguageContext = createContext(null);
 
 export const UI = {
   edition: { it: "Edizione Italia", en: "Italian Edition" },
-  verticalOf: { it: "Magazine · Verticale CLDIVULGO", en: "Magazine · A CLDIVULGO Vertical" },
+  verticalOf: { it: "Area SPORT · Ecosistema CLDIVULGO", en: "SPORT Area · CLDIVULGO Ecosystem" },
   nextRace: { it: "Prossima gara: GP d'Italia · Monza", en: "Next race: Italian GP · Monza" },
   readFeature: { it: "Leggi il Dossier", en: "Read the Feature" },
   heroKicker: { it: "Storia di copertina", en: "Cover Story" },
@@ -59,8 +59,8 @@ export const UI = {
   footerPrivacy: { it: "Privacy & Cookie Policy", en: "Privacy & Cookie Policy" },
   footerContacts: { it: "Contatti di redazione", en: "Editorial contacts" },
   footerPublisher: {
-    it: "Una produzione editoriale indipendente di CLDIVULGO. Tutti i diritti riservati.",
-    en: "An independent editorial production by CLDIVULGO. All rights reserved.",
+    it: "The Room Garage è un brand editoriale dell'area SPORT, pubblicato da CLDIVULGO. Tutti i diritti riservati.",
+    en: "The Room Garage is an editorial brand in the SPORT area, published by CLDIVULGO. All rights reserved.",
   },
   footerComing: {
     it: "Piattaforma Club e Fanta F1 — in arrivo nel 2027",
@@ -96,14 +96,41 @@ export const UI = {
   newsroom: { it: "La Redazione", en: "The Newsroom" },
   newsroomEyebrow: { it: "Le firme di The Room Garage", en: "The voices of The Room Garage" },
   newsroomDesc: {
-    it: "The Room Garage è una verticale editoriale indipendente pubblicata da CLDIVULGO, dedicata a Formula 1, motorsport e cultura automotive.",
-    en: "The Room Garage is an independent editorial vertical published by CLDIVULGO, covering Formula 1, motorsport and automotive culture.",
+    it: "The Room Garage è un brand editoriale autonomo dedicato a Formula 1, motorsport e cultura automotive, parte dell'area SPORT dell'ecosistema CLDIVULGO.",
+    en: "The Room Garage is an independent editorial brand covering Formula 1, motorsport and automotive culture, part of the SPORT area of the CLDIVULGO ecosystem.",
   },
   newsroomTeamNote: {
     it: "In questa fase i contenuti sono firmati collettivamente dalla Redazione. I singoli autori, con ruoli, biografie e pagine personali, saranno presentati progressivamente man mano che il progetto editoriale cresce.",
     en: "At this stage, content is collectively bylined by the editorial team. Individual authors, with roles, biographies and personal pages, will be introduced progressively as the editorial project grows.",
   },
   newsroomArchiveCta: { it: "Archivio completo degli articoli", en: "Full story archive" },
+  breadcrumbHome: { it: "Home", en: "Home" },
+  aboutTitle: { it: "Chi siamo", en: "About" },
+  aboutP1: {
+    it: "The Room Garage è un media digitale indipendente dedicato a Formula 1, motorsport e cultura automotive: analisi tecniche, dossier, documentari e racconti dal paddock.",
+    en: "The Room Garage is an independent digital media brand dedicated to Formula 1, motorsport and automotive culture: technical analysis, features, documentaries and stories from the paddock.",
+  },
+  aboutP2: {
+    it: "È il primo brand dell'area SPORT dell'ecosistema editoriale CLDIVULGO. TheRoomGarage.it è il suo sito ufficiale e autonomo: redazione, archivi e formati originali vivono qui.",
+    en: "It is the first brand in the SPORT area of the CLDIVULGO editorial ecosystem. TheRoomGarage.it is its official, autonomous website: newsroom, archives and original formats live here.",
+  },
+  aboutP3: {
+    it: "CLDIVULGO, come publisher, presenterà le proprie macro-aree e i propri brand sul futuro portale dedicato; dalla sezione SPORT rimanderà a questo sito. The Room Garage resta un media brand con identità, dominio e percorso propri.",
+    en: "CLDIVULGO, as publisher, will present its macro-areas and brands on its future dedicated portal; its SPORT section will link to this website. The Room Garage remains a media brand with its own identity, domain and path.",
+  },
+  aboutCtaRedazione: { it: "La Redazione", en: "The Newsroom" },
+  aboutCtaPodcast: { it: "The Room Garage Podcast", en: "The Room Garage Podcast" },
+  podcastEyebrow: { it: "Formato audio · The Room Garage", en: "Audio format · The Room Garage" },
+  podcastTitle: { it: "The Room Garage Podcast", en: "The Room Garage Podcast" },
+  podcastDesc: {
+    it: "Le voci del box, in formato audio. Il podcast è un formato editoriale di The Room Garage: gli episodi saranno pubblicati in questa pagina appena disponibili.",
+    en: "The voices of the garage, in audio form. The podcast is an editorial format of The Room Garage: episodes will be published on this page as soon as they are available.",
+  },
+  podcastSoon: { it: "Prima stagione in preparazione", en: "First season in preparation" },
+  podcastEmpty: {
+    it: "Nessun episodio pubblicato al momento. La struttura è pronta: torna presto.",
+    en: "No episodes published yet. The structure is ready: come back soon.",
+  },
 };
 
 export function LanguageProvider({ children }) {

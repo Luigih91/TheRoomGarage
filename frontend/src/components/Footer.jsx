@@ -31,7 +31,7 @@ export function Footer() {
           <ul className="mt-5 space-y-3">
             {NAV_SECTIONS.map((s) => (
               <li key={s.slug}>
-                <Link to={`/categoria/${s.slug}`} data-testid={`footer-nav-${s.slug}`} className="font-display text-lg font-bold uppercase tracking-tight text-zinc-300 hover:text-red-500 transition-colors duration-300">
+                <Link to={s.to} data-testid={`footer-nav-${s.slug}`} className="font-display text-lg font-bold uppercase tracking-tight text-zinc-300 hover:text-red-500 transition-colors duration-300">
                   {pick(s.label)}
                 </Link>
               </li>
@@ -42,6 +42,7 @@ export function Footer() {
           <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">{t("footerLegal")}</h3>
           <ul className="mt-5 space-y-3 text-sm text-zinc-400">
             <li><Link to="/redazione" data-testid="footer-newsroom-link" className="hover:text-red-400 transition-colors">{t("newsroom")}</Link></li>
+            <li><Link to="/chi-siamo" data-testid="footer-about-link" className="hover:text-red-400 transition-colors">{t("aboutTitle")}</Link></li>
             <li><a href="#top" data-testid="footer-privacy-link" className="hover:text-red-400 transition-colors">{t("footerPrivacy")}</a></li>
             <li><a href="#top" data-testid="footer-contacts-link" className="hover:text-red-400 transition-colors">{t("footerContacts")}</a></li>
             <li>

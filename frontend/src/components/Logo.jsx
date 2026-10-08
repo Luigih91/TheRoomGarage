@@ -37,7 +37,7 @@ export function Logo() {
           The Room Garage
         </span>
         <span className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-red-500 mt-1">
-          Magazine · CLDIVULGO
+          Motorsport Magazine
         </span>
       </span>
     </Link>
