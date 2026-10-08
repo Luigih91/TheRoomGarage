@@ -1,0 +1,20 @@
+# The Room Garage
+
+> The Room Garage (theroomgarage.it) is a premium editorial magazine about Formula 1, MotoGP, endurance racing and automotive culture. It is the first independent editorial vertical of the CLDIVULGO publishing group. Content is published in Italian with English-ready structure.
+
+## What the site offers
+
+- In-depth technical features on Formula 1 (aerodynamics, telemetry, power units)
+- MotoGP and motorsport coverage (MotoGP physics, WEC / 24 Hours of Le Mans, paddock stories)
+- Automotive road-car editorials ("The Driving Room" test-drive dossiers)
+- Original video documentaries and onboard telemetry analysis ("Garage Cinema")
+- "The Paddock Dispatch": a weekly Thursday-evening newsletter with telemetry analysis, paddock behind-the-scenes and archive stories
+
+## Key pages
+
+- / — Homepage with cover story, latest articles, Formula 1 vertical, Motorsport, Automotive, video strip and newsletter signup
+
+## Notes
+
+- The site currently shows sample editorial content while the project is in its first build phase.
+- A reader club platform and a fantasy F1 game are planned for a future phase and are not yet available.

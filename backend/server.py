@@ -1,0 +1,124 @@
+from fastapi import FastAPI, APIRouter, HTTPException
+from dotenv import load_dotenv
+from starlette.middleware.cors import CORSMiddleware
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, EmailStr
+from typing import Optional
+from datetime import datetime, timezone
+import os
+import logging
+from pathlib import Path
+
+from seed_data import ARTICLES, CATEGORIES, F1_STANDINGS, TICKER_ITEMS
+
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / ".env")
+
+mongo_url = os.environ["MONGO_URL"]
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ["DB_NAME"]]
+
+app = FastAPI(title="The Room Garage API")
+api_router = APIRouter(prefix="/api")
+
+
+class NewsletterSubscribe(BaseModel):
+    email: EmailStr
+    consent: bool
+
+
+@api_router.get("/")
+async def root():
+    return {
+        "service": "theroomgarage-api",
+        "vertical": "The Room Garage",
+        "publisher": "CLDIVULGO",
+    }
+
+
+@api_router.get("/articles")
+async def list_articles(
+    category: Optional[str] = None,
+    kind: Optional[str] = None,
+    featured: Optional[bool] = None,
+    limit: int = 50,
+):
+    query = {}
+    if category:
+        query["category"] = category
+    if kind:
+        query["kind"] = kind
+    if featured is not None:
+        query["featured"] = featured
+    docs = await db.articles.find(query, {"_id": 0}).sort("published_at", -1).to_list(limit)
+    return {"articles": docs}
+
+
+@api_router.get("/articles/{slug}")
+async def get_article(slug: str):
+    doc = await db.articles.find_one({"slug": slug}, {"_id": 0})
+    if not doc:
+        raise HTTPException(status_code=404, detail="Article not found")
+    return doc
+
+
+@api_router.get("/categories")
+async def get_categories():
+    return {"categories": CATEGORIES}
+
+
+@api_router.get("/standings/f1")
+async def get_f1_standings():
+    return {"season": 2026, "standings": F1_STANDINGS}
+
+
+@api_router.get("/ticker")
+async def get_ticker():
+    return {"items": TICKER_ITEMS}
+
+
+@api_router.post("/newsletter/subscribe")
+async def subscribe_newsletter(payload: NewsletterSubscribe):
+    if not payload.consent:
+        raise HTTPException(status_code=422, detail="Privacy consent is required")
+    email = payload.email.lower()
+    await db.newsletter_subscribers.update_one(
+        {"email": email},
+        {
+            "$set": {
+                "email": email,
+                "consent": True,
+                "subscribed_at": datetime.now(timezone.utc).isoformat(),
+            }
+        },
+        upsert=True,
+    )
+    return {"status": "subscribed", "email": email}
+
+
+@app.on_event("startup")
+async def seed_content():
+    if await db.articles.count_documents({}) == 0:
+        await db.articles.insert_many(ARTICLES)
+
+
+app.include_router(api_router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_credentials=True,
+    allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","),
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+
+@app.on_event("shutdown")
+async def shutdown_db_client():
+    client.close()

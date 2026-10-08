@@ -1,0 +1,29 @@
+export const SITE = {
+  name: "The Room Garage",
+  shortName: "TRG",
+  domain: "theroomgarage.it",
+  url: process.env.REACT_APP_SITE_URL || "https://theroomgarage.it",
+  publisher: "CLDIVULGO",
+  tagline: {
+    it: "Velocità, Ingegneria e Cultura del Motorsport",
+    en: "Speed, Engineering & Motorsport Culture",
+  },
+};
+
+export const CATEGORIES = [
+  { slug: "f1", label: { it: "Formula 1", en: "Formula 1" } },
+  { slug: "motogp", label: { it: "MotoGP", en: "MotoGP" } },
+  { slug: "motorsport", label: { it: "Motorsport", en: "Motorsport" } },
+  { slug: "automotive", label: { it: "Automotive", en: "Automotive" } },
+  { slug: "video", label: { it: "Video", en: "Video" } },
+];
+
+export const NAV_SECTIONS = [
+  { id: "formula-1", label: { it: "Formula 1", en: "Formula 1" } },
+  { id: "motorsport", label: { it: "Motorsport", en: "Motorsport" } },
+  { id: "automotive", label: { it: "Automotive", en: "Automotive" } },
+  { id: "video", label: { it: "Video", en: "Video" } },
+];
+
+export const categoryLabel = (slug) =>
+  CATEGORIES.find((c) => c.slug === slug)?.label ?? { it: slug, en: slug };
