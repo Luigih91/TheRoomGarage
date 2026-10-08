@@ -9,7 +9,7 @@ import os
 import logging
 from pathlib import Path
 
-from seed_data import ARTICLES, CATEGORIES, F1_STANDINGS, F1_CALENDAR, TICKER_ITEMS
+from seed_data import ARTICLES, AUTHORS, CATEGORIES, F1_STANDINGS, F1_CALENDAR, TICKER_ITEMS
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -40,6 +40,7 @@ async def root():
 async def list_articles(
     category: Optional[str] = None,
     kind: Optional[str] = None,
+    author: Optional[str] = None,
     featured: Optional[bool] = None,
     limit: int = 50,
 ):
@@ -48,6 +49,8 @@ async def list_articles(
         query["category"] = category
     if kind:
         query["kind"] = kind
+    if author:
+        query["author"] = author
     if featured is not None:
         query["featured"] = featured
     docs = await db.articles.find(query, {"_id": 0}).sort("published_at", -1).to_list(limit)
@@ -60,6 +63,20 @@ async def get_article(slug: str):
     if not doc:
         raise HTTPException(status_code=404, detail="Article not found")
     return doc
+
+
+@api_router.get("/authors")
+async def list_authors():
+    return {"authors": AUTHORS}
+
+
+@api_router.get("/authors/{slug}")
+async def get_author(slug: str):
+    author = next((a for a in AUTHORS if a["slug"] == slug), None)
+    if not author:
+        raise HTTPException(status_code=404, detail="Author not found")
+    articles = await db.articles.find({"author": author["name"]}, {"_id": 0}).sort("published_at", -1).to_list(50)
+    return {"author": author, "articles": articles}
 
 
 @api_router.get("/categories")

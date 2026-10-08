@@ -54,3 +54,8 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 1. Deploy to production domain + SEO toggle + live verification
 2. Real video player for Garage Cinema
 3. Editorial CMS or content workflow decision
+
+## Implemented (2026-10-08, batch 2)
+- Share buttons on article pages (X, WhatsApp, Facebook, copy-link with clipboard + execCommand fallback and success toast), placed in the meta bar and in the end-of-article byline; share URLs use the canonical theroomgarage.it domain
+- Author profile pages `/autore/:slug`: `/api/authors` + `/api/authors/{slug}` endpoints (author + their articles), 6 bilingual author bios, initials avatar, role, bio, full story archive grid, 404 state, per-route SEO; bylines on article pages (meta bar + end block) link to author pages; author URLs added to sitemap.xml
+- Verified: author endpoints curl-tested (articles by author, 404), byline click navigates to author page, copy link shows success toast

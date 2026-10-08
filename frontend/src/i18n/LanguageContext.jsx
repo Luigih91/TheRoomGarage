@@ -87,6 +87,11 @@ export const UI = {
   catEyebrow: { it: "Verticale editoriale", en: "Editorial vertical" },
   publishedOn: { it: "Pubblicato il", en: "Published on" },
   lapLabel: { it: "Giro", en: "Lap" },
+  shareLabel: { it: "Condividi", en: "Share" },
+  linkCopied: { it: "Link copiato negli appunti", en: "Link copied to clipboard" },
+  authorEyebrow: { it: "Redazione", en: "Newsroom" },
+  authorStories: { it: "Tutti gli articoli", en: "All stories" },
+  authorNotFound: { it: "Autore non trovato", en: "Author not found" },
 };
 
 export function LanguageProvider({ children }) {

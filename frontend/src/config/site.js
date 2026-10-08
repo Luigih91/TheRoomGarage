@@ -27,3 +27,11 @@ export const NAV_SECTIONS = [
 
 export const categoryLabel = (slug) =>
   CATEGORIES.find((c) => c.slug === slug)?.label ?? { it: slug, en: slug };
+
+export const authorSlug = (name) =>
+  name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");

@@ -269,4 +269,60 @@ export const FALLBACK = {
     { round: 23, name: { it: "Gran Premio del Qatar", en: "Qatar Grand Prix" }, circuit: "Lusail International Circuit", date: "2026-11-29T19:00:00+01:00" },
     { round: 24, name: { it: "Gran Premio di Abu Dhabi", en: "Abu Dhabi Grand Prix" }, circuit: "Yas Marina Circuit", date: "2026-12-06T17:00:00+01:00" },
   ],
+  authors: [
+    {
+      slug: "marco-riva",
+      name: "Marco Riva",
+      role: { it: "Capo Redattore Tecnico F1", en: "Chief F1 Technical Editor" },
+      bio: {
+        it: "Quindici anni tra muretti box e gallerie del vento. Scrive di aerodinamica come fosse letteratura e crede che ogni fondo piatto racconti una storia.",
+        en: "Fifteen years between pit walls and wind tunnels. He writes about aerodynamics as if it were literature and believes every flat floor tells a story.",
+      },
+    },
+    {
+      slug: "elena-valli",
+      name: "Elena Valli",
+      role: { it: "Analista Dati di Gara", en: "Race Data Analyst" },
+      bio: {
+        it: "Trasforma milioni di punti telemetrici in storie leggibili. È convinta che ogni giro veloce nasconda una verità che i numeri sanno raccontare.",
+        en: "She turns millions of telemetry points into readable stories, convinced that every fast lap hides a truth the numbers can tell.",
+      },
+    },
+    {
+      slug: "luca-sartori",
+      name: "Luca Sartori",
+      role: { it: "Inviato a Monza", en: "Monza Correspondent" },
+      bio: {
+        it: "Vive tra il paddock e la Sopraelevata. Racconta la Formula 1 dove respira di più: in Italia, davanti al pubblico più appassionato del mondo.",
+        en: "He lives between the paddock and the old banking. He covers Formula 1 where it breathes the most: in Italy, in front of the world's most passionate crowd.",
+      },
+    },
+    {
+      slug: "giulia-ferrero",
+      name: "Giulia Ferrero",
+      role: { it: "Redattrice MotoGP", en: "MotoGP Editor" },
+      bio: {
+        it: "Ex ingegnera di pista, scrive di due ruote con la precisione di un tecnico e l'occhio di una narratrice. Il suo habitat: il muretto, al momento della bandiera a scacchi.",
+        en: "A former track engineer, she writes about two wheels with a technician's precision and a storyteller's eye. Her habitat: the pit wall at the chequered flag.",
+      },
+    },
+    {
+      slug: "andrea-gatti",
+      name: "Andrea Gatti",
+      role: { it: "Inviato nel Paddock", en: "Paddock Correspondent" },
+      bio: {
+        it: "Documentarista e cronista. Cerca le storie dove le telecamere ufficiali non arrivano: box di notte, furgoni della logistica, mense dei meccanici.",
+        en: "Documentary maker and reporter. He looks for stories where the official cameras never go: garages at night, logistics trucks, mechanics' canteens.",
+      },
+    },
+    {
+      slug: "sara-colombo",
+      name: "Sara Colombo",
+      role: { it: "Cronista Endurance", en: "Endurance Correspondent" },
+      bio: {
+        it: "Specialista delle grandi maratone: Le Mans, Daytona, Spa. La notte di gara, con i fari accesi e la nebbia bassa, è il suo ufficio.",
+        en: "A specialist of the great marathons: Le Mans, Daytona, Spa. The race night, with headlights on and low mist, is her office.",
+      },
+    },
+  ],
 };
