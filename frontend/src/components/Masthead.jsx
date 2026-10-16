@@ -28,6 +28,7 @@ export function Masthead() {
   }).format(new Date());
 
   return (
+    <>
     <header data-testid="editorial-masthead" className="sticky top-0 z-50 border-b border-white/10 bg-[#08090B]/90 backdrop-blur-xl">
       <div className="hidden md:flex items-center justify-between px-6 lg:px-10 py-1.5 border-b border-white/5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
         <span data-testid="masthead-date">{today}</span>
@@ -58,6 +59,13 @@ export function Masthead() {
               {pick(s.label)}
             </Link>
           ))}
+          <Link
+            to="/chi-siamo"
+            data-testid="nav-chi-siamo"
+            className="font-display text-xs font-bold uppercase tracking-[0.14em] text-zinc-500 hover:text-red-500 transition-colors duration-300"
+          >
+            {t("aboutTitle")}
+          </Link>
         </nav>
         <div className="flex items-center gap-3">
           <button
@@ -95,7 +103,9 @@ export function Masthead() {
         </div>
       </div>
 
-      <AnimatePresence>
+    </header>
+
+    <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -133,13 +143,24 @@ export function Masthead() {
                   {pick(s.label)}
                 </MotionLink>
               ))}
+              <MotionLink
+                to="/chi-siamo"
+                data-testid="mobile-nav-chi-siamo"
+                onClick={() => setOpen(false)}
+                initial={{ opacity: 0, x: -24 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.06 + NAV_SECTIONS.length * 0.05 }}
+                className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight py-2 border-b border-white/5 text-zinc-500 hover:text-red-500"
+              >
+                {t("aboutTitle")}
+              </MotionLink>
               <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-600">
                 {pick(SITE.tagline)}
               </p>
             </nav>
           </motion.div>
         )}
-      </AnimatePresence>
-    </header>
+    </AnimatePresence>
+    </>
   );
 }

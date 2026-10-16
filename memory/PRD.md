@@ -94,6 +94,15 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 1. Deploy to production domain + SEO toggle + live verification (crons.yml syncs automatically at deploy)
 2. ACTIVATION (blocked, awaits user): register at ocblacktop.com, set BLACKTOP_API_KEY in backend/.env, confirm publication-rights clearance for championship data → live MotoGP/Moto2/Moto3/WEC/WRC data activates with no further code changes (mapper in ocb_data.py to be validated against a real response at first activation)
 3. Real video player for Garage Cinema
+4. Per-session results (prove/qualifiche/gara) on each GP page — queued by user tap but deferred: needs explicit confirmation because it modifies the sports-data display
+
+## Implemented (2026-10-16, batch 13 — PROJECT TRANSPARENCY: CHI SIAMO + FOOTER NATURE NOTE)
+- /chi-siamo rewritten with the six user-supplied sections (A: nascita, B: visione, C: progetto amatoriale e indipendente, D: rapporto con CLDIVULGO, E: fonti e accuratezza, F: assenza di affiliazione ufficiale) — Italian texts verbatim, faithful EN translations, existing design system (red-left-border sections, display/mono type, Reveal), correct h1→h2 hierarchy, CTA cards to /redazione and /podcast preserved; superseded "media digitale indipendente" claims removed (i18n keys aboutP1-3 replaced by aboutMetaDesc)
+- «Chi siamo» added to the main navigation: desktop nav (xl breakpoint) and mobile drawer, plus existing footer legal link; label via aboutTitle (IT "Chi siamo" / EN "About")
+- Footer: legal note (Legge 62/2001, unchanged) now followed by the exact project-nature note (progetto personale, amatoriale, divulgativo, senza finalità commerciali), data-testid footer-project-note
+- Fixed a pre-existing visual bug found during verification: the mobile menu overlay was a child of the header whose backdrop-blur creates a containing block, so the fixed overlay was only header-height and menu items rendered over page content without background — overlay moved outside the header; mobile menu now covers the full viewport opaque
+- Verified: desktop menu click → /chi-siamo with all six sections; mobile menu full-opaque with 10 voices incl. Chi siamo, navigation works; footer texts exact-match (both notes); EN rendering; 375/768/1366 layouts; no console errors; no changes to sports data, integrations, branding or other pages; no deploy
+- NOT done (per scope instruction "esclusivamente le modifiche descritte"): per-session results feature deferred pending explicit confirmation; OCB activation still awaits user account/key/rights
 
 ## Implemented (2026-10-16, batch 12 — F1 STARTING GRID + OCB PREPARATION)
 - F1 starting grid: refresh_f1 also fetches next-round qualifying results (empty responses skipped, never overwrite); when qualifying exists, the F1 category page shows a "Griglia di partenza — GP" card (3-col list, pole in red) with Jolpica-F1 attribution + update time; appears automatically after qualifying, hidden before; verified with a temporary test injection (deleted immediately after) at 375/768/1366

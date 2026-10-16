@@ -106,17 +106,9 @@ export const UI = {
   newsroomArchiveCta: { it: "Archivio completo degli articoli", en: "Full story archive" },
   breadcrumbHome: { it: "Home", en: "Home" },
   aboutTitle: { it: "Chi siamo", en: "About" },
-  aboutP1: {
-    it: "The Room Garage è un media digitale indipendente dedicato a Formula 1, motorsport e cultura automotive: analisi tecniche, dossier, documentari e racconti dal paddock.",
-    en: "The Room Garage is an independent digital media brand dedicated to Formula 1, motorsport and automotive culture: technical analysis, features, documentaries and stories from the paddock.",
-  },
-  aboutP2: {
-    it: "È il primo brand dell'area SPORT dell'ecosistema editoriale CLDIVULGO. TheRoomGarage.it è il suo sito ufficiale e autonomo: redazione, archivi e formati originali vivono qui.",
-    en: "It is the first brand in the SPORT area of the CLDIVULGO editorial ecosystem. TheRoomGarage.it is its official, autonomous website: newsroom, archives and original formats live here.",
-  },
-  aboutP3: {
-    it: "CLDIVULGO, come publisher, presenterà le proprie macro-aree e i propri brand sul futuro portale dedicato; dalla sezione SPORT rimanderà a questo sito. The Room Garage resta un media brand con identità, dominio e percorso propri.",
-    en: "CLDIVULGO, as publisher, will present its macro-areas and brands on its future dedicated portal; its SPORT section will link to this website. The Room Garage remains a media brand with its own identity, domain and path.",
+  aboutMetaDesc: {
+    it: "The Room Garage è un progetto personale, amatoriale e divulgativo dedicato alla Formula 1, al motorsport e al mondo automotive, nell'area SPORT di CLDIVULGO.",
+    en: "The Room Garage is a personal, amateur, non-commercial outreach project about Formula 1, motorsport and automotive culture, within CLDIVULGO's SPORT area.",
   },
   aboutCtaRedazione: { it: "La Redazione", en: "The Newsroom" },
   aboutCtaPodcast: { it: "The Room Garage Podcast", en: "The Room Garage Podcast" },

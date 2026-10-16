@@ -61,6 +61,9 @@ export function Footer() {
       <p data-testid="footer-legal-note" className="relative mt-12 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-600">
         Questo sito non rappresenta una testata giornalistica in quanto viene aggiornato senza alcuna periodicità. Non può pertanto considerarsi un prodotto editoriale ai sensi della Legge n. 62 del 7.03.2001.
       </p>
+      <p data-testid="footer-project-note" className="relative mt-3 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-600">
+        The Room Garage è un progetto personale indipendente, a carattere amatoriale e divulgativo, attualmente privo di finalità commerciali. I contenuti sono realizzati per passione e per condividere informazioni e approfondimenti sul motorsport e sul mondo automotive.
+      </p>
       <div className="relative mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
         <span data-testid="footer-publisher-credit">{t("footerPublisher")}</span>
         <span>© 2026 {SITE.name} · {SITE.publisher}</span>
