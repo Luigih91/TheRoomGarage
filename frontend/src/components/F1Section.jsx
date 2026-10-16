@@ -1,28 +1,12 @@
 import { Link } from "react-router-dom";
-import { Quote, RefreshCw, Trophy } from "lucide-react";
+import { Quote } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { StandingsTable, UpdatingCard } from "./ChampionshipPanel";
 import { useLanguage } from "../i18n/LanguageContext";
 
-function StandingsPlaceholder({ title, testid }) {
-  const { t } = useLanguage();
-  return (
-    <div className="border border-dashed border-white/15 bg-carbon" data-testid={testid}>
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-        <h3 className="font-display text-lg font-bold uppercase tracking-tight text-zinc-50">{title}</h3>
-        <Trophy size={14} className="text-zinc-600" />
-      </div>
-      <div className="px-5 py-6">
-        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-telemetry">
-          <RefreshCw size={11} /> {t("updating")}
-        </p>
-        <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-600">{t("updatingNote")}</p>
-      </div>
-    </div>
-  );
-}
-
-export function F1Section({ articles }) {
+export function F1Section({ articles, champ }) {
   const { t, pick } = useLanguage();
+  const tables = champ?.standings ?? [];
   return (
     <section id="formula-1" data-testid="formula-1-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10 bg-surface">
       <Reveal>
@@ -49,12 +33,17 @@ export function F1Section({ articles }) {
           ))}
         </div>
         <div className="flex flex-col gap-5">
-          <Reveal delay={0.1}>
-            <StandingsPlaceholder title={t("driversStandings")} testid="f1-standings-drivers" />
-          </Reveal>
-          <Reveal delay={0.15}>
-            <StandingsPlaceholder title={t("constructorsStandings")} testid="f1-standings-constructors" />
-          </Reveal>
+          {tables.length > 0 ? (
+            tables.map((table, i) => (
+              <Reveal key={i} delay={0.1 + i * 0.05}>
+                <StandingsTable table={table} compact testid={`f1-standings-${i === 0 ? "drivers" : "constructors"}`} />
+              </Reveal>
+            ))
+          ) : (
+            <Reveal delay={0.1}>
+              <UpdatingCard label={t("driversStandings")} testid="f1-standings-updating" source={champ?.source} />
+            </Reveal>
+          )}
           <Reveal delay={0.2}>
             <figure className="border border-red-500/30 bg-gradient-to-br from-red-500/10 to-transparent p-6" data-testid="pitwall-quote">
               <Quote size={20} className="text-red-500" />

@@ -146,6 +146,7 @@ export const UI = {
   teamsStandings: { it: "Classifica team", en: "Teams' standings" },
   calendarLabel: { it: "Calendario", en: "Calendar" },
   officialDates: { it: "Date ufficiali", en: "Official dates" },
+  officialSource: { it: "Fonte ufficiale", en: "Official source" },
   seriesEyebrow: { it: "Oltre la Formula 1", en: "Beyond Formula 1" },
   seriesTitle: { it: "Le altre serie", en: "The other series" },
   editorialPrep: { it: "Contenuti editoriali in preparazione", en: "Editorial content in preparation" },
@@ -153,6 +154,9 @@ export const UI = {
   seasonLabel: { it: "Stagione", en: "Season" },
   viewSection: { it: "Vai alla sezione", en: "Open section" },
   calendarUpdating: { it: "Calendario in aggiornamento", en: "Calendar being updated" },
+  lastResultLabel: { it: "Ultimo evento — risultato", en: "Latest event — result" },
+  sourceLabel: { it: "Fonte", en: "Source" },
+  updatedPrefix: { it: "aggiornato al", en: "updated" },
 };
 
 export function LanguageProvider({ children }) {

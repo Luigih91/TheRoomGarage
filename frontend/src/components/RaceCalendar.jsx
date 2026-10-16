@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
 import { fetchChampionship } from "../lib/api";
-import { fmtEventDates } from "./ChampionshipPanel";
+import { fmtEventDates, SourceLink } from "./ChampionshipPanel";
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -46,6 +46,7 @@ export function RaceCalendar() {
             Formula 1 · {t("seasonLabel")} {champ.season}
           </p>
           <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">{t("officialDates")}</span>
+          <SourceLink source={champ.source} testid="calendar-source-link" />
         </div>
       </Reveal>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">

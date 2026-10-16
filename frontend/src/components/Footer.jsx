@@ -58,7 +58,10 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="relative mt-14 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
+      <p data-testid="footer-legal-note" className="relative mt-12 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-600">
+        Questo sito non rappresenta una testata giornalistica in quanto viene aggiornato senza alcuna periodicità. Non può pertanto considerarsi un prodotto editoriale ai sensi della Legge n. 62 del 7.03.2001.
+      </p>
+      <div className="relative mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
         <span data-testid="footer-publisher-credit">{t("footerPublisher")}</span>
         <span>© 2026 {SITE.name} · {SITE.publisher}</span>
       </div>

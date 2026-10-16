@@ -92,8 +92,17 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification
-2. Integrate a verified live sports data API for standings/results
+2. Integrate a verified live sports data API for standings/results (Phase 2 — awaits explicit user authorization)
 3. Real video player for Garage Cinema
+
+## Implemented (2026-10-16, batch 10 — PHASE 1: SPORTS DATA INTEGRITY + LEGAL NOTE)
+- Reference date verified against system clock: 16 October 2026 (UTC)
+- sports_data.py rewritten: ALL standings, points and race results removed (were compiled from web-search snippets, not verifiable per-figure) and replaced by the "Dati in aggiornamento" state; each championship now carries a verified official source link (formula1.com/en/racing/2026, fiawec.com programme, fia.com WRC season page, motogp.com calendar announcement, worldsbk.com/en/calendar, fiaformula2.com Calendar, fiaformula3.com/en/racing/2026)
+- Calendar corrections cross-checked via web sources: F1 — added GP del Bahrain relocated to Sepang (2–4 Oct, 23-race season after Saudi cancellation); WEC — full weekend ranges (Imola 17–19 Apr, Spa 7–9 May, Fuji 25–27 Sep, Barcelona 16–18 Oct, Monza 6–8 Nov); WRC — Croatia HQ Rijeka, Acropolis HQ Loutraki; F2 — removed cancelled Sakhir/Jeddah rounds, added Miami (1–3 May) and Montréal (22–24 May), Baku 24–26 Sep; MotoGP, F3, WorldSBK already correct
+- Frontend: SourceLink component (official-source link) in championship panels, race calendar strip and updating cards; F1Section shows "Dati in aggiornamento" card when no verified standings; fixed dead LastResultMini import; AutomotiveSection guard reordered (empty-list crash vector removed); WEC Hypercar/LMGT3 tabs remain clickable, each class shows the updating state
+- Footer: added exact legal note (Legge n. 62 del 7.03.2001), unmodified text, data-testid="footer-legal-note"
+- Verified: curl on all 8 championship endpoints (F1 last=Singapore 9–11 Oct / next=USA 23–25 Oct; WEC next=Barcellona 16–18 Oct; WRC and F3 concluded; WorldSBK next=Jerez 16–18 Oct); browser automation confirmed no stale driver/rider names, legal note exact string match, LMGT3 tab switch, source links, responsive 375/768/1366; console free of app errors
+- NOT done (per scope): no API integrations, no scraping, no deploy, no design changes; standings will return only from a verified official data source (Phase 2)
 
 ## Implemented (2026-10-08, batch 2)
 - Share buttons on article pages (X, WhatsApp, Facebook, copy-link with clipboard + execCommand fallback and success toast), placed in the meta bar and in the end-of-article byline; share URLs use the canonical theroomgarage.it domain

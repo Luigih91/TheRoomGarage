@@ -11,18 +11,20 @@ import { VideoStrip } from "../components/VideoStrip";
 import { Newsletter } from "../components/Newsletter";
 import { Footer } from "../components/Footer";
 import { Seo } from "../components/Seo";
-import { fetchArticles, fetchTicker, fetchChampionships } from "../lib/api";
+import { fetchArticles, fetchTicker, fetchChampionships, fetchChampionship } from "../lib/api";
 import { FALLBACK } from "../data/fallback";
 
 export default function HomePage() {
   const [articles, setArticles] = useState(FALLBACK.articles);
   const [ticker, setTicker] = useState(FALLBACK.ticker);
   const [championships, setChampionships] = useState([]);
+  const [f1Champ, setF1Champ] = useState(null);
 
   useEffect(() => {
     fetchArticles().then((d) => d?.length && setArticles(d)).catch(() => {});
     fetchTicker().then((d) => d?.length && setTicker(d)).catch(() => {});
     fetchChampionships().then(setChampionships).catch(() => {});
+    fetchChampionship("f1").then(setF1Champ).catch(() => {});
   }, []);
 
   const featured = articles.find((a) => a.featured) ?? articles[0];
@@ -39,7 +41,7 @@ export default function HomePage() {
       <main>
         {featured && <Hero article={featured} />}
         <RaceCalendar />
-        <F1Section articles={f1} />
+        <F1Section articles={f1} champ={f1Champ} />
         <LatestGrid articles={articles} />
         <MotorsportSection championships={championships} />
         <AutomotiveSection articles={auto} />

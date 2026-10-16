@@ -1,7 +1,10 @@
 # Sports data layer — common, reusable championship model.
-# Calendars: official published 2026 dates (FIA / series organisers).
-# Standings and results are NOT stored here: they will come from a verified
-# live data source in the future. None means "data being updated" in the UI.
+# Reference date for this revision: 2026-10-16.
+# Calendars: cross-checked against official series announcements (FIA, formula1.com,
+# motogp.com, fiawec.com, fia.com, worldsbk.com, fiaformula2.com, fiaformula3.com).
+# Standings and race results are intentionally NOT published: without a verifiable
+# official source per figure they are replaced by the "Dati in aggiornamento" state.
+# Each championship carries a link to the official page supporting its calendar.
 
 
 def ev(name_it, name_en, circuit, country, start, end=None):
@@ -12,6 +15,23 @@ def ev(name_it, name_en, circuit, country, start, end=None):
         "start": start,
         "end": end or start,
     }
+
+
+def tbl(title_it, title_en, source, updated, rows):
+    return {
+        "title": {"it": title_it, "en": title_en},
+        "source": source,
+        "updated": updated,
+        "rows": rows,
+    }
+
+
+def res(source, updated, podium, note=None):
+    return {"source": source, "updated": updated, "podium": podium, "note": note}
+
+
+def src(label, url):
+    return {"label": label, "url": url}
 
 
 F1_EVENTS = [
@@ -30,6 +50,7 @@ F1_EVENTS = [
     ev("GP d'Italia", "Italian GP", "Autodromo Nazionale Monza", "Italia", "2026-09-04", "2026-09-06"),
     ev("GP di Madrid", "Madrid GP", "Madrid", "Spagna", "2026-09-11", "2026-09-13"),
     ev("GP d'Azerbaigian", "Azerbaijan GP", "Baku City Circuit", "Azerbaigian", "2026-09-24", "2026-09-26"),
+    ev("GP del Bahrain", "Bahrain GP", "Sepang International Circuit", "Malesia", "2026-10-02", "2026-10-04"),
     ev("GP di Singapore", "Singapore GP", "Marina Bay", "Singapore", "2026-10-09", "2026-10-11"),
     ev("GP degli Stati Uniti", "United States GP", "Circuit of the Americas, Austin", "USA", "2026-10-23", "2026-10-25"),
     ev("GP di Città del Messico", "Mexico City GP", "Autódromo Hermanos Rodríguez", "Messico", "2026-10-30", "2026-11-01"),
@@ -65,25 +86,25 @@ MOTOGP_EVENTS = [
 ]
 
 WEC_EVENTS = [
-    ev("6 Ore di Imola", "6 Hours of Imola", "Autodromo Enzo e Dino Ferrari, Imola", "Italia", "2026-04-19"),
-    ev("6 Ore di Spa-Francorchamps", "6 Hours of Spa-Francorchamps", "Spa-Francorchamps", "Belgio", "2026-05-09"),
+    ev("6 Ore di Imola", "6 Hours of Imola", "Autodromo Enzo e Dino Ferrari, Imola", "Italia", "2026-04-17", "2026-04-19"),
+    ev("6 Ore di Spa-Francorchamps", "6 Hours of Spa-Francorchamps", "Spa-Francorchamps", "Belgio", "2026-05-07", "2026-05-09"),
     ev("24 Ore di Le Mans", "24 Hours of Le Mans", "Circuit de la Sarthe, Le Mans", "Francia", "2026-06-13", "2026-06-14"),
     ev("6 Ore di San Paolo", "6 Hours of São Paulo", "Interlagos", "Brasile", "2026-07-12"),
     ev("Lone Star Le Mans", "Lone Star Le Mans", "Circuit of the Americas, Austin", "USA", "2026-09-06"),
-    ev("6 Ore di Fuji", "6 Hours of Fuji", "Fuji Speedway", "Giappone", "2026-09-27"),
-    ev("6 Ore di Barcellona", "6 Hours of Barcelona", "Circuit de Barcelona-Catalunya", "Spagna", "2026-10-18"),
-    ev("6 Ore di Monza", "6 Hours of Monza", "Autodromo Nazionale Monza", "Italia", "2026-11-08"),
+    ev("6 Ore di Fuji", "6 Hours of Fuji", "Fuji Speedway", "Giappone", "2026-09-25", "2026-09-27"),
+    ev("6 Ore di Barcellona", "6 Hours of Barcelona", "Circuit de Barcelona-Catalunya", "Spagna", "2026-10-16", "2026-10-18"),
+    ev("6 Ore di Monza", "6 Hours of Monza", "Autodromo Nazionale Monza", "Italia", "2026-11-06", "2026-11-08"),
 ]
 
 WRC_EVENTS = [
     ev("Rallye Monte-Carlo", "Rallye Monte-Carlo", "Principato di Monaco / Alpi", "Monaco", "2026-01-22", "2026-01-25"),
     ev("Rally di Svezia", "Rally Sweden", "Umeå", "Svezia", "2026-02-12", "2026-02-15"),
     ev("Safari Rally Kenya", "Safari Rally Kenya", "Naivasha", "Kenya", "2026-03-12", "2026-03-15"),
-    ev("Rally di Croazia", "Croatia Rally", "Zagabria", "Croazia", "2026-04-09", "2026-04-12"),
+    ev("Rally di Croazia", "Croatia Rally", "Rijeka", "Croazia", "2026-04-09", "2026-04-12"),
     ev("Rally Isole Canarie", "Rally Islas Canarias", "Gran Canaria", "Spagna", "2026-04-23", "2026-04-26"),
     ev("Rally del Portogallo", "Rally de Portugal", "Matosinhos", "Portogallo", "2026-05-07", "2026-05-10"),
     ev("Rally del Giappone", "Rally Japan", "Toyota City", "Giappone", "2026-05-28", "2026-05-31"),
-    ev("Rally dell'Acropoli", "Acropolis Rally Greece", "Lamia", "Grecia", "2026-06-25", "2026-06-28"),
+    ev("Rally dell'Acropoli", "Acropolis Rally Greece", "Loutraki", "Grecia", "2026-06-25", "2026-06-28"),
     ev("Rally d'Estonia", "Rally Estonia", "Tartu", "Estonia", "2026-07-16", "2026-07-19"),
     ev("Rally di Finlandia", "Rally Finland", "Jyväskylä", "Finlandia", "2026-07-30", "2026-08-02"),
     ev("Rally del Paraguay", "Rally del Paraguay", "Encarnación", "Paraguay", "2026-08-27", "2026-08-30"),
@@ -93,8 +114,8 @@ WRC_EVENTS = [
 
 F2_EVENTS = [
     ev("Melbourne", "Melbourne", "Albert Park", "Australia", "2026-03-06", "2026-03-08"),
-    ev("Sakhir", "Sakhir", "Bahrain International Circuit", "Bahrain", "2026-04-10", "2026-04-12"),
-    ev("Jeddah", "Jeddah", "Jeddah Corniche Circuit", "Arabia Saudita", "2026-04-17", "2026-04-19"),
+    ev("Miami", "Miami", "Miami International Autodrome", "USA", "2026-05-01", "2026-05-03"),
+    ev("Montréal", "Montreal", "Circuit Gilles Villeneuve", "Canada", "2026-05-22", "2026-05-24"),
     ev("Monte Carlo", "Monte Carlo", "Circuit de Monaco", "Monaco", "2026-06-04", "2026-06-07"),
     ev("Barcellona", "Barcelona", "Circuit de Barcelona-Catalunya", "Spagna", "2026-06-12", "2026-06-14"),
     ev("Spielberg", "Spielberg", "Red Bull Ring", "Austria", "2026-06-26", "2026-06-28"),
@@ -103,7 +124,7 @@ F2_EVENTS = [
     ev("Budapest", "Budapest", "Hungaroring", "Ungheria", "2026-07-24", "2026-07-26"),
     ev("Monza", "Monza", "Autodromo Nazionale Monza", "Italia", "2026-09-04", "2026-09-06"),
     ev("Madrid", "Madrid", "Madrid", "Spagna", "2026-09-11", "2026-09-13"),
-    ev("Baku", "Baku", "Baku City Circuit", "Azerbaigian", "2026-09-25", "2026-09-27"),
+    ev("Baku", "Baku", "Baku City Circuit", "Azerbaigian", "2026-09-24", "2026-09-26"),
     ev("Lusail", "Lusail", "Lusail International Circuit", "Qatar", "2026-11-27", "2026-11-29"),
     ev("Yas Marina", "Yas Marina", "Yas Marina Circuit", "Emirati Arabi Uniti", "2026-12-04", "2026-12-06"),
 ]
@@ -136,7 +157,8 @@ WORLDSBK_EVENTS = [
 ]
 
 
-def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None):
+def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None,
+           standings=None, last_result=None, class_data=None, source=None):
     return {
         "slug": slug,
         "name": name,
@@ -144,27 +166,72 @@ def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None):
         "kind": kind,
         "season": 2026,
         "classes": classes or [],
-        "standings": {"drivers": None, "teams": None},
-        "results": None,
+        "standings": standings,
+        "last_result": last_result,
+        "class_data": class_data,
         "note": note,
+        "source": source,
         "events": events,
     }
 
 
-# Moto2/Moto3 support every MotoGP weekend (same official calendar structure).
 def _support_events():
     return [dict(e) for e in MOTOGP_EVENTS]
 
 
+MOTOGP_SOURCE = src("motogp.com", "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478")
+
 CHAMPIONSHIPS = [
-    _champ("f1", "Formula 1", "Campionato Mondiale FIA di Formula 1", "FIA Formula 1 World Championship", "single-seater", F1_EVENTS),
-    _champ("wec", "WEC", "Campionato Mondiale Endurance FIA", "FIA World Endurance Championship", "endurance", WEC_EVENTS, classes=["Hypercar", "LMGT3"]),
-    _champ("wrc", "WRC", "Campionato Mondiale Rally FIA", "FIA World Rally Championship", "rally", WRC_EVENTS, classes=["Rally1", "WRC2", "WRC3"]),
-    _champ("motogp", "MotoGP", "Campionato Mondiale MotoGP", "MotoGP World Championship", "moto", MOTOGP_EVENTS),
-    _champ("moto2", "Moto2", "Campionato Mondiale Moto2", "Moto2 World Championship", "moto", _support_events(), note={"it": "Gli stessi weekend della MotoGP", "en": "Same weekends as MotoGP"}),
-    _champ("moto3", "Moto3", "Campionato Mondiale Moto3", "Moto3 World Championship", "moto", _support_events(), note={"it": "Gli stessi weekend della MotoGP", "en": "Same weekends as MotoGP"}),
-    _champ("worldsbk", "WorldSBK", "Campionato Mondiale Superbike", "FIM Superbike World Championship", "moto", WORLDSBK_EVENTS),
-    _champ("f2", "Formula 2", "Campionato FIA di Formula 2", "FIA Formula 2 Championship", "single-seater", F2_EVENTS),
-    _champ("f3", "Formula 3", "Campionato FIA di Formula 3", "FIA Formula 3 Championship", "single-seater", F3_EVENTS),
-    _champ("formula-regional", "Formula Regional", "Formula Regional European Championship", "Formula Regional European Championship", "single-seater", []),
+    _champ(
+        "f1", "Formula 1", "Campionato Mondiale FIA di Formula 1", "FIA Formula 1 World Championship",
+        "single-seater", F1_EVENTS,
+        source=src("formula1.com", "https://www.formula1.com/en/racing/2026"),
+    ),
+    _champ(
+        "wec", "WEC", "Campionato Mondiale Endurance FIA", "FIA World Endurance Championship",
+        "endurance", WEC_EVENTS, classes=["Hypercar", "LMGT3"],
+        class_data={
+            "Hypercar": {"standings": None, "last_result": None},
+            "LMGT3": {"standings": None, "last_result": None},
+        },
+        source=src("fiawec.com", "https://www.fiawec.com/en/page/official-programme"),
+    ),
+    _champ(
+        "wrc", "WRC", "Campionato Mondiale Rally FIA", "FIA World Rally Championship",
+        "rally", WRC_EVENTS, classes=["Rally1", "WRC2", "WRC3"],
+        source=src("fia.com", "https://www.fia.com/events/world-rally-championship/season-2026/fia-world-rally-championship-2026"),
+    ),
+    _champ(
+        "motogp", "MotoGP", "Campionato Mondiale MotoGP", "MotoGP World Championship",
+        "moto", MOTOGP_EVENTS, source=MOTOGP_SOURCE,
+    ),
+    _champ(
+        "moto2", "Moto2", "Campionato Mondiale Moto2", "Moto2 World Championship",
+        "moto", _support_events(), note={"it": "Gli stessi weekend della MotoGP", "en": "Same weekends as MotoGP"},
+        source=MOTOGP_SOURCE,
+    ),
+    _champ(
+        "moto3", "Moto3", "Campionato Mondiale Moto3", "Moto3 World Championship",
+        "moto", _support_events(), note={"it": "Gli stessi weekend della MotoGP", "en": "Same weekends as MotoGP"},
+        source=MOTOGP_SOURCE,
+    ),
+    _champ(
+        "worldsbk", "WorldSBK", "Campionato Mondiale Superbike", "FIM Superbike World Championship",
+        "moto", WORLDSBK_EVENTS,
+        source=src("worldsbk.com", "https://www.worldsbk.com/en/calendar"),
+    ),
+    _champ(
+        "f2", "Formula 2", "Campionato FIA di Formula 2", "FIA Formula 2 Championship",
+        "single-seater", F2_EVENTS,
+        source=src("fiaformula2.com", "https://www.fiaformula2.com/Calendar?seasonid=183"),
+    ),
+    _champ(
+        "f3", "Formula 3", "Campionato FIA di Formula 3", "FIA Formula 3 Championship",
+        "single-seater", F3_EVENTS,
+        source=src("fiaformula3.com", "https://www.fiaformula3.com/en/racing/2026"),
+    ),
+    _champ(
+        "formula-regional", "Formula Regional", "Formula Regional European Championship", "Formula Regional European Championship",
+        "single-seater", [],
+    ),
 ]

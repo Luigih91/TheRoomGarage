@@ -21,8 +21,8 @@ function SpecBar({ label, value, ratio, delay }) {
 export function AutomotiveSection({ articles }) {
   const { t, pick } = useLanguage();
   const feature = articles.find((a) => a.stats) ?? articles[0];
-  const rest = articles.filter((a) => a.slug !== feature.slug);
   if (!feature) return null;
+  const rest = articles.filter((a) => a.slug !== feature.slug);
 
   return (
     <section id="automotive" data-testid="automotive-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10 bg-surface">
@@ -39,12 +39,14 @@ export function AutomotiveSection({ articles }) {
             <div className="flex flex-col p-6">
               <h3 className="font-display text-2xl font-bold uppercase tracking-tight leading-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{pick(feature.title)}</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400 line-clamp-4">{pick(feature.excerpt)}</p>
-              <div className="mt-auto pt-6 grid gap-4" data-testid="automotive-spec-bar">
-                <SpecBar label={t("specPower")} value={feature.stats.power} ratio={0.86} delay={0.1} />
-                <SpecBar label={t("specWeight")} value={feature.stats.weight} ratio={0.62} delay={0.18} />
-                <SpecBar label={t("specAccel")} value={feature.stats.accel} ratio={0.9} delay={0.26} />
-                <SpecBar label={t("specSound")} value={feature.stats.sound} ratio={0.78} delay={0.34} />
-              </div>
+              {feature.stats && (
+                <div className="mt-auto pt-6 grid gap-4" data-testid="automotive-spec-bar">
+                  <SpecBar label={t("specPower")} value={feature.stats.power} ratio={0.86} delay={0.1} />
+                  <SpecBar label={t("specWeight")} value={feature.stats.weight} ratio={0.62} delay={0.18} />
+                  <SpecBar label={t("specAccel")} value={feature.stats.accel} ratio={0.9} delay={0.26} />
+                  <SpecBar label={t("specSound")} value={feature.stats.sound} ratio={0.78} delay={0.34} />
+                </div>
+              )}
             </div>
           </Link>
         </Reveal>
