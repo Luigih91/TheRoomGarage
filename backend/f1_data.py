@@ -241,3 +241,107 @@ async def cron_f1_refresh_handler(request, db):
         return {"accepted": True, "duplicate": True}
     asyncio.create_task(refresh_f1(db))
     return {"accepted": True, "run_id": run_id}
+
+
+ALPHA_BASE = "https://api.jolpi.ca/f1/alpha"
+SESSION_ORDER = ["FP1", "FP2", "FP3", "SQ", "SR", "Q", "R"]
+WEEKEND_REFRESH = timedelta(hours=6)
+FINAL_REFRESH = timedelta(days=7)
+ROUNDS_REFRESH = timedelta(days=7)
+
+
+def _as_utc(dt):
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+async def _alpha_get(client, path):
+    resp = await client.get(f"{ALPHA_BASE}{path}", timeout=15)
+    if resp.status_code == 429:
+        raise RuntimeError("jolpica rate limit reached")
+    if resp.status_code in (400, 404):
+        return None
+    resp.raise_for_status()
+    return resp.json().get("data")
+
+
+async def _round_id_map(db, client):
+    key = f"rounds:{SEASON}"
+    doc = await db.f1_cache.find_one({"key": key})
+    if doc and _now() - _as_utc(doc["fetched_at"]) < ROUNDS_REFRESH:
+        return doc["data"]
+    data = await _alpha_get(client, f"/core/rounds/?year={SEASON}")
+    rounds = {str(r["number"]): r["id"] for r in (data or []) if r.get("number") and not r.get("is_cancelled")}
+    if rounds:
+        await db.f1_cache.update_one({"key": key}, {"$set": {"key": key, "data": rounds, "fetched_at": _now()}}, upsert=True)
+        return rounds
+    return doc["data"] if doc else {}
+
+
+def _session_rows(code, data):
+    rows = []
+    for item in (data or {}).get("results") or []:
+        driver = item.get("driver") or {}
+        team = item.get("team") or {}
+        comps = item.get("components") or {}
+        value = item.get("time") or item.get("status") or ""
+        if code in ("Q", "SQ"):
+            value = ((comps.get("Q3") or comps.get("Q2") or comps.get("Q1")) or {}).get("time") or value
+        rows.append({
+            "pos": item.get("position"),
+            "name": f"{driver.get('given_name', '')} {driver.get('family_name', '')}".strip(),
+            "team": team.get("name", ""),
+            "value": value,
+            "points": item.get("points"),
+            "grid": (comps.get("GRID") or {}).get("position"),
+        })
+    rows.sort(key=lambda r: (r["pos"] is None, r["pos"] or 999))
+    return [r for r in rows if r["name"]]
+
+
+def _weekend_payload(data, fetched_at, stale):
+    return {"sessions": data["sessions"], "stale": stale, "updated": fetched_at.isoformat()}
+
+
+async def get_race_weekend(db, round_num):
+    """Full session results (FP/SQ/SR/Q/R) for one round, lazily cached.
+    6h refresh while the race is not cached yet, 7 days once it is.
+    Failures keep and flag the last valid cached copy."""
+    key = f"weekend:{SEASON}:{round_num}"
+    cached = await db.f1_cache.find_one({"key": key})
+    if cached:
+        has_race = any(s["code"] == "R" for s in cached["data"]["sessions"])
+        ttl = FINAL_REFRESH if has_race else WEEKEND_REFRESH
+        if _now() - _as_utc(cached["fetched_at"]) < ttl:
+            return _weekend_payload(cached["data"], _as_utc(cached["fetched_at"]), False)
+    try:
+        async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT, "Accept": "application/json"}) as client:
+            rounds = await _round_id_map(db, client)
+            round_id = rounds.get(str(round_num))
+            if not round_id:
+                return None
+            avail = await _alpha_get(client, f"/results/{round_id}/") or {}
+            sessions = []
+            for item in avail.get("available_results") or []:
+                code = item.get("code")
+                if code not in SESSION_ORDER:
+                    continue
+                sdata = await _alpha_get(client, f"/results/{round_id}/{code}/")
+                await asyncio.sleep(0.35)  # stay under the 4 req/s upstream burst limit
+                rows = _session_rows(code, sdata)
+                if rows:
+                    sessions.append({"code": code, "rows": rows})
+            sessions.sort(key=lambda s: SESSION_ORDER.index(s["code"]))
+            if sessions:
+                payload = {"sessions": sessions}
+                now = _now()
+                await db.f1_cache.update_one(
+                    {"key": key},
+                    {"$set": {"key": key, "data": payload, "fetched_at": now, "upstream": f"{ALPHA_BASE}/results/{round_id}/"}},
+                    upsert=True,
+                )
+                return _weekend_payload(payload, now, False)
+    except Exception as exc:
+        log.warning("race weekend fetch failed for round %s: %s", round_num, exc)
+    if cached:
+        return _weekend_payload(cached["data"], _as_utc(cached["fetched_at"]), True)
+    return None

@@ -151,6 +151,11 @@ export const UI = {
   sourceLabel: { it: "Fonte", en: "Source" },
   updatedPrefix: { it: "aggiornato al", en: "updated" },
   winnerLabel: { it: "Vincitore", en: "Winner" },
+  sessionsTitle: { it: "Risultati per sessione", en: "Session results" },
+  roundLabel: { it: "Round", en: "Round" },
+  colDriver: { it: "Pilota", en: "Driver" },
+  colTime: { it: "Tempo / Gap", en: "Time / Gap" },
+  colPoints: { it: "Punti", en: "Points" },
   gridLabel: { it: "Griglia di partenza", en: "Starting grid" },
   staleData: { it: "ultimo dato valido · aggiornamento in corso", en: "last valid data · update in progress" },
 };

@@ -10,8 +10,8 @@ import logging
 from pathlib import Path
 
 from seed_data import ARTICLES, AUTHORS, CATEGORIES, TICKER_ITEMS
-from sports_data import CHAMPIONSHIPS
-from f1_data import refresh_f1, build_live_champ, cron_f1_refresh_handler
+from sports_data import CHAMPIONSHIPS, F1_EVENTS
+from f1_data import refresh_f1, build_live_champ, cron_f1_refresh_handler, get_race_weekend
 from ocb_data import SERIES as OCB_SERIES, build_ocb_champ, refresh_ocb, cron_ocb_refresh_handler
 
 ROOT_DIR = Path(__file__).parent
@@ -165,6 +165,26 @@ async def cron_f1_refresh(request: Request):
 @api_router.post("/cron/ocb-refresh")
 async def cron_ocb_refresh(request: Request):
     return await cron_ocb_refresh_handler(request, db)
+
+
+@api_router.get("/f1/races/{round_num}")
+async def get_f1_race(round_num: int):
+    if round_num < 1 or round_num > len(F1_EVENTS):
+        raise HTTPException(status_code=404, detail="Round not found")
+    ev = F1_EVENTS[round_num - 1]
+    base = {
+        "round": round_num,
+        "name": ev["name"],
+        "circuit": ev["circuit"],
+        "country": ev["country"],
+        "start": ev["start"],
+        "end": ev["end"],
+        "source": {"label": "Jolpica-F1", "url": "https://jolpi.ca", "license": "CC BY-NC-SA 4.0"},
+    }
+    weekend = await get_race_weekend(db, round_num)
+    if not weekend:
+        return {**base, "sessions": [], "stale": False, "updated": None}
+    return {**base, **weekend}
 
 
 @api_router.get("/podcast/episodes")

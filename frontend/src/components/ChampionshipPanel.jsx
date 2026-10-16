@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { RefreshCw, Trophy, CalendarDays, Flag, Medal } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -267,7 +268,13 @@ export function ChampionshipPanel({ champ }) {
                     <span className="flex min-w-0 items-center gap-3">
                       <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isNext ? "bg-red-500" : isPast ? "bg-zinc-700" : "bg-zinc-500"}`} />
                       <span className="min-w-0">
-                        <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200">{pick(e.name)}</span>
+                        {champ.slug === "f1" && e.round ? (
+                          <Link to={`/gran-premio/${e.round}`} data-testid={`champ-event-link-f1-${i}`} className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200 hover:text-red-400 transition-colors">
+                            {pick(e.name)}
+                          </Link>
+                        ) : (
+                          <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200">{pick(e.name)}</span>
+                        )}
                         {e.result && (
                           <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500" data-testid={`champ-event-winner-${champ.slug}-${i}`}>
                             {t("winnerLabel")}: {e.result.winner} · {e.result.team}

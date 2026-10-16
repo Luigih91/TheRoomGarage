@@ -28,3 +28,6 @@ export const fetchChampionships = () =>
 
 export const fetchChampionship = (slug) =>
   axios.get(`${API}/championships/${slug}`).then((r) => r.data);
+
+export const fetchRace = (round) =>
+  axios.get(`${API}/f1/races/${round}`).then((r) => r.data);
