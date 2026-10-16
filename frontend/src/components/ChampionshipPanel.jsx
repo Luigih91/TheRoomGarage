@@ -17,19 +17,47 @@ export function fmtEventDates(ev, lang) {
 
 function fmtUpdated(iso, lang) {
   const locale = lang === "it" ? "it-IT" : "en-GB";
+  if (iso.includes("T")) {
+    return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  }
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T12:00:00`));
 }
 
-export function SourceLine({ source, updated, testid }) {
+export function SourceLink({ source, testid }) {
+  const { t } = useLanguage();
+  if (!source?.url) return null;
+  return (
+    <a
+      href={source.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-testid={testid}
+      className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors"
+    >
+      {t("officialSource")}: {source.label}
+    </a>
+  );
+}
+
+export function SourceLine({ source, updated, testid, sourceUrl, stale }) {
   const { t, lang } = useLanguage();
   return (
-    <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-600" data-testid={testid}>
-      {t("sourceLabel")}: {source} · {t("updatedPrefix")} {fmtUpdated(updated, lang)}
+    <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-600" data-testid={testid}>
+      <span>{t("sourceLabel")}:</span>
+      {sourceUrl ? (
+        <a href={sourceUrl} target="_blank" rel="noopener noreferrer" data-testid={`${testid}-link`} className="underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">{source}</a>
+      ) : (
+        <span>{source}</span>
+      )}
+      <span>· {t("updatedPrefix")} {fmtUpdated(updated, lang)}</span>
+      {stale && (
+        <span className="border border-amber-500/40 px-1.5 py-0.5 text-amber-400" data-testid={`${testid}-stale`}>{t("staleData")}</span>
+      )}
     </p>
   );
 }
 
-export function StandingsTable({ table, compact = false, testid }) {
+export function StandingsTable({ table, compact = false, testid, stale = false }) {
   const { pick } = useLanguage();
   const rows = compact ? table.rows.slice(0, 5) : table.rows;
   return (
@@ -53,25 +81,9 @@ export function StandingsTable({ table, compact = false, testid }) {
         ))}
       </ol>
       <div className="border-t border-white/5 px-5 py-2.5">
-        <SourceLine source={table.source} updated={table.updated} testid={`${testid}-source`} />
+        <SourceLine source={table.source} sourceUrl={table.source_url} updated={table.updated} stale={stale} testid={`${testid}-source`} />
       </div>
     </div>
-  );
-}
-
-export function SourceLink({ source, testid }) {
-  const { t } = useLanguage();
-  if (!source?.url) return null;
-  return (
-    <a
-      href={source.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-testid={testid}
-      className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors"
-    >
-      {t("officialSource")}: {source.label}
-    </a>
   );
 }
 
@@ -104,7 +116,7 @@ function InfoCard({ icon: Icon, label, children, testid }) {
   );
 }
 
-function LastResult({ result, testid, source }) {
+function LastResult({ result, testid, source, stale = false }) {
   const { t, pick } = useLanguage();
   if (!result) return <UpdatingCard label={t("lastResultLabel")} testid={testid} source={source} />;
   return (
@@ -122,7 +134,7 @@ function LastResult({ result, testid, source }) {
         ))}
       </ol>
       {result.note && <p className="mt-3 font-mono text-[10px] leading-relaxed text-zinc-400">{pick(result.note)}</p>}
-      <SourceLine source={result.source} updated={result.updated} testid={`${testid}-source`} />
+      <SourceLine source={result.source} sourceUrl={result.source_url} updated={result.updated} stale={stale} testid={`${testid}-source`} />
     </div>
   );
 }
@@ -132,6 +144,7 @@ export function ChampionshipPanel({ champ }) {
   const [activeClass, setActiveClass] = useState(champ.classes[0] ?? null);
   const today = new Date().toISOString().slice(0, 10);
   const hasEvents = champ.events && champ.events.length > 0;
+  const stale = champ.live?.stale ?? false;
 
   const classData = activeClass ? champ.class_data?.[activeClass] : null;
   const tables = classData ? classData.standings : champ.standings;
@@ -198,14 +211,14 @@ export function ChampionshipPanel({ champ }) {
               </p>
             )}
           </InfoCard>
-          <LastResult result={lastResult} testid={`champ-result-${champ.slug}`} source={champ.source} />
+          <LastResult result={lastResult} testid={`champ-result-${champ.slug}`} source={champ.source} stale={stale} />
         </div>
 
         <div className="border-t border-white/10 p-5 lg:p-7">
           {tables && tables.length > 0 ? (
             <div className="grid gap-5 lg:grid-cols-2" data-testid={`champ-standings-${champ.slug}`}>
               {tables.map((table, i) => (
-                <StandingsTable key={i} table={table} testid={`standings-table-${champ.slug}-${i}`} />
+                <StandingsTable key={i} table={table} stale={stale} testid={`standings-table-${champ.slug}-${i}`} />
               ))}
             </div>
           ) : (
@@ -230,7 +243,14 @@ export function ChampionshipPanel({ champ }) {
                   >
                     <span className="flex min-w-0 items-center gap-3">
                       <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isNext ? "bg-red-500" : isPast ? "bg-zinc-700" : "bg-zinc-500"}`} />
-                      <span className="truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200">{pick(e.name)}</span>
+                      <span className="min-w-0">
+                        <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200">{pick(e.name)}</span>
+                        {e.result && (
+                          <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500" data-testid={`champ-event-winner-${champ.slug}-${i}`}>
+                            {t("winnerLabel")}: {e.result.winner} · {e.result.team}
+                          </span>
+                        )}
+                      </span>
                     </span>
                     <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
                       {e.circuit} · {fmtEventDates(e, lang)}

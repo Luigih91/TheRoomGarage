@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Response
+from fastapi import FastAPI, APIRouter, HTTPException, Response, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -11,6 +11,7 @@ from pathlib import Path
 
 from seed_data import ARTICLES, AUTHORS, CATEGORIES, TICKER_ITEMS
 from sports_data import CHAMPIONSHIPS
+from f1_data import refresh_f1, build_live_champ, cron_f1_refresh_handler
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -128,7 +129,24 @@ async def get_championship(slug: str):
     champ = next((c for c in CHAMPIONSHIPS if c["slug"] == slug), None)
     if not champ:
         raise HTTPException(status_code=404, detail="Championship not found")
+    if slug == "f1":
+        docs = {d["key"]: d async for d in db.f1_cache.find({})}
+        live = build_live_champ(docs)
+        if live:
+            merged = {**champ}
+            for key in ("events", "standings", "last_result"):
+                if key in live:
+                    merged[key] = live[key]
+            merged["source"] = {"label": live["live"]["label"], "url": live["live"]["url"]}
+            out = with_progress(merged)
+            out["live"] = live["live"]
+            return out
     return with_progress(champ)
+
+
+@api_router.post("/cron/f1-refresh")
+async def cron_f1_refresh(request: Request):
+    return await cron_f1_refresh_handler(request, db)
 
 
 @api_router.get("/podcast/episodes")
@@ -332,6 +350,12 @@ async def seed_content():
     )
     for slug, category in CATEGORY_REMAP.items():
         await db.articles.update_one({"slug": slug}, {"$set": {"category": category}})
+    await db.f1_cache.create_index("key", unique=True)
+    await db.cron_runs.create_index("run_id", unique=True)
+    if await db.f1_cache.count_documents({}) == 0:
+        import asyncio
+
+        asyncio.create_task(refresh_f1(db))
 
 
 app.include_router(api_router)

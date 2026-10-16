@@ -36,7 +36,7 @@ export function F1Section({ articles, champ }) {
           {tables.length > 0 ? (
             tables.map((table, i) => (
               <Reveal key={i} delay={0.1 + i * 0.05}>
-                <StandingsTable table={table} compact testid={`f1-standings-${i === 0 ? "drivers" : "constructors"}`} />
+                <StandingsTable table={table} compact stale={champ?.live?.stale ?? false} testid={`f1-standings-${i === 0 ? "drivers" : "constructors"}`} />
               </Reveal>
             ))
           ) : (

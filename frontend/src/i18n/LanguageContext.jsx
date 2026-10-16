@@ -157,6 +157,8 @@ export const UI = {
   lastResultLabel: { it: "Ultimo evento — risultato", en: "Latest event — result" },
   sourceLabel: { it: "Fonte", en: "Source" },
   updatedPrefix: { it: "aggiornato al", en: "updated" },
+  winnerLabel: { it: "Vincitore", en: "Winner" },
+  staleData: { it: "ultimo dato valido · aggiornamento in corso", en: "last valid data · update in progress" },
 };
 
 export function LanguageProvider({ children }) {

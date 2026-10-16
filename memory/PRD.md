@@ -91,9 +91,18 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 - Verified: all championship endpoints curl-tested (correct last/next per series on 2026-10-08), code scan shows zero invented driver/team/points data, category pages render panels (WEC classes, WRC concluded, F2/F3/FREC, Moto2/3/WorldSBK), mobile menu navigates correctly, F1 countdown dynamic (Singapore, ~12h)
 
 ## Next tasks
-1. Deploy to production domain + SEO toggle + live verification
-2. Integrate a verified live sports data API for standings/results (Phase 2 — awaits explicit user authorization)
+1. Deploy to production domain + SEO toggle + live verification (crons.yml syncs automatically at deploy)
+2. Extend live data to other series (WEC/WRC/MotoGP) — only after explicit user authorization
 3. Real video player for Garage Cinema
+
+## Implemented (2026-10-16, batch 11 — PHASE 2: LIVE F1 DATA VIA JOLPICA-F1)
+- Provider evaluation (Fase A): Jolpica-F1 (api.jolpi.ca, Ergast-compatible) tested live — real 2026 season data (23-race calendar, driver/constructor standings at round 17, per-round results). Free, no API key, limits 4 req/s + 500 req/h. License CC BY-NC-SA 4.0 (non-commercial): user explicitly confirmed the project is non-commercial at this stage and approved integration with attribution + link in every data block
+- backend/f1_data.py (new): async refresh_f1() fetches calendar, driver standings, constructor standings and results for all completed rounds; only valid non-empty payloads overwrite the MongoDB f1_cache collection (failures never destroy valid data); build_live_champ() maps cache to the existing championship model (standings tables, last-result podium, per-race winners attached to calendar events, Italian GP names preserved via static round map); cron_f1_refresh_handler with constant-time Bearer auth (WEBHOOK_CRON_SECRET in backend/.env) + run_id idempotency (cron_runs collection), work enqueued via asyncio.create_task
+- .emergent/crons.yml (new): platform cron "f1-data-refresh" every 6 hours (7 */6 * * *, UTC) → POST /api/cron/f1-refresh; cadence is prod-safe (>15 min)
+- server.py: /api/championships/f1 merges live data when cached (adds `live` meta: label, url, license, last-successful-update ISO, stale flag when older than 12h); static Phase-1 data remains the fallback when cache is empty ("Dati in aggiornamento"); startup seeds the cache in background when empty
+- Frontend (no design changes): SourceLine renders linked attribution "Jolpica-F1 · CC BY-NC-SA 4.0" + update timestamp (with time) + amber "ultimo dato valido · aggiornamento in corso" badge when stale; calendar rows show race winners; RaceCalendar strip source becomes Jolpica-F1 when live
+- Verified: cron endpoint 401 without token / accepted with token / duplicate run_id idempotent; startup refresh cached 20 docs with 0 failures; stale simulation (fetched_at -2 days) → stale:true with last valid data retained, auto-restored by refresh; /api/championships/f1 returns real standings (Antonelli 340, Mercedes 578), Singapore podium (Verstappen/Leclerc/Antonelli), 17 races with winners; browser check: homepage + /categoria/f1 attribution links (jolpi.ca), timestamps, winners, legal note intact, responsive 375/768/1366
+- Limits to note: Jolpica is community-maintained, no SLA; data license must be re-checked before any future commercial use; other series remain on Phase-1 state (static verified calendars + "Dati in aggiornamento")
 
 ## Implemented (2026-10-16, batch 10 — PHASE 1: SPORTS DATA INTEGRITY + LEGAL NOTE)
 - Reference date verified against system clock: 16 October 2026 (UTC)
