@@ -63,6 +63,8 @@ async def _store(db, client, report, key, path, has_data):
         report["failed"].append(key)
         log.warning("jolpica fetch failed for %s: %s", key, exc)
         return None
+    finally:
+        await asyncio.sleep(0.35)  # stay under the 4 req/s upstream burst limit
 
 
 async def refresh_f1(db):
@@ -82,6 +84,10 @@ async def refresh_f1(db):
         for rnd in range(1, last_round + 1):
             await _store(db, client, report, f"results:{SEASON}:{rnd}", f"{SEASON}/{rnd}/results/",
                          lambda d: bool(_races(d) and _races(d)[0].get("Results")))
+        next_round = last_round + 1
+        if next_round <= len(F1_EVENTS):
+            await _store(db, client, report, f"qualifying:{SEASON}:{next_round}", f"{SEASON}/{next_round}/qualifying/",
+                         lambda d: bool(_races(d) and _races(d)[0].get("QualifyingResults")))
     log.info("f1 refresh: %s ok, %s empty, %s failed", len(report["ok"]), len(report["empty"]), len(report["failed"]))
     return report
 
@@ -177,6 +183,27 @@ def build_live_champ(docs):
             })
     if tables:
         out["standings"] = tables
+
+    if drv_doc:
+        next_round = int(_standings_list(drv_doc["data"]).get("round", 0) or 0) + 1
+        qdoc = docs.get(f"qualifying:{SEASON}:{next_round}")
+        if qdoc and out.get("events"):
+            qraces = _races(qdoc["data"])
+            if qraces and qraces[0].get("QualifyingResults"):
+                grid = {
+                    "rows": [
+                        {"pos": int(q["position"]), "name": _driver_name(q["Driver"]),
+                         "team": q["Constructor"]["name"]}
+                        for q in qraces[0]["QualifyingResults"]
+                    ],
+                    "source": f"{SOURCE_LABEL} · {LICENSE}",
+                    "source_url": SOURCE_URL,
+                    "updated": qdoc["fetched_at"].isoformat(),
+                }
+                for ev in out["events"]:
+                    if ev.get("round") == next_round:
+                        ev["grid"] = grid
+                        break
 
     if drv_doc:
         last_round = int(_standings_list(drv_doc["data"]).get("round", 0) or 0)

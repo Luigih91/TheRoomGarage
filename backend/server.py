@@ -12,6 +12,7 @@ from pathlib import Path
 from seed_data import ARTICLES, AUTHORS, CATEGORIES, TICKER_ITEMS
 from sports_data import CHAMPIONSHIPS
 from f1_data import refresh_f1, build_live_champ, cron_f1_refresh_handler
+from ocb_data import SERIES as OCB_SERIES, build_ocb_champ, refresh_ocb, cron_ocb_refresh_handler
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -141,12 +142,29 @@ async def get_championship(slug: str):
             out = with_progress(merged)
             out["live"] = live["live"]
             return out
+    if slug in OCB_SERIES:
+        docs = {d["key"]: d async for d in db.ocb_cache.find({"key": {"$regex": f"^{slug}:"}})}
+        live = build_ocb_champ(docs, slug)
+        if live:
+            merged = {**champ}
+            for key in ("events", "standings", "last_result"):
+                if key in live:
+                    merged[key] = live[key]
+            merged["source"] = {"label": live["live"]["label"], "url": live["live"]["url"]}
+            out = with_progress(merged)
+            out["live"] = live["live"]
+            return out
     return with_progress(champ)
 
 
 @api_router.post("/cron/f1-refresh")
 async def cron_f1_refresh(request: Request):
     return await cron_f1_refresh_handler(request, db)
+
+
+@api_router.post("/cron/ocb-refresh")
+async def cron_ocb_refresh(request: Request):
+    return await cron_ocb_refresh_handler(request, db)
 
 
 @api_router.get("/podcast/episodes")
@@ -351,6 +369,7 @@ async def seed_content():
     for slug, category in CATEGORY_REMAP.items():
         await db.articles.update_one({"slug": slug}, {"$set": {"category": category}})
     await db.f1_cache.create_index("key", unique=True)
+    await db.ocb_cache.create_index("key", unique=True)
     await db.cron_runs.create_index("run_id", unique=True)
     if await db.f1_cache.count_documents({}) == 0:
         import asyncio

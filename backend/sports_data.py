@@ -2,9 +2,12 @@
 # Reference date for this revision: 2026-10-16.
 # Calendars: cross-checked against official series announcements (FIA, formula1.com,
 # motogp.com, fiawec.com, fia.com, worldsbk.com, fiaformula2.com, fiaformula3.com).
-# Standings and race results are intentionally NOT published: without a verifiable
-# official source per figure they are replaced by the "Dati in aggiornamento" state.
-# Each championship carries a link to the official page supporting its calendar.
+# Standings and race results are intentionally NOT published here: without a
+# verifiable source per figure they are replaced by the "Dati in aggiornamento"
+# state. F1 data is served live from the Jolpica-F1 cache (see f1_data.py);
+# MotoGP/WEC/WRC will be served from the Blacktop Data cache (see ocb_data.py)
+# once activated. Each championship carries links to the official calendar page
+# and to the official standings page (URLs verified 2026-10-16).
 
 
 def ev(name_it, name_en, circuit, country, start, end=None):
@@ -156,9 +159,18 @@ WORLDSBK_EVENTS = [
     ev("Jerez", "Jerez", "Circuito de Jerez – Ángel Nieto", "Spagna", "2026-10-16", "2026-10-18"),
 ]
 
+STANDINGS_URLS = {
+    "fia-wec": "https://www.fia.com/events/world-endurance-championship/season-2026/standings",
+    "fia-wrc": "https://www.fia.com/events/world-rally-championship/season-2026/standings",
+    "motogp": "https://www.motogp.com/en/world-standing",
+    "worldsbk": "https://www.worldsbk.com/en/standings",
+    "f2": "https://www.fiaformula2.com/en/standings/2026/drivers",
+    "f3": "https://www.fiaformula3.com/en/standings/2026/drivers",
+}
+
 
 def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None,
-           standings=None, last_result=None, class_data=None, source=None):
+           standings=None, last_result=None, class_data=None, source=None, standings_url=None):
     return {
         "slug": slug,
         "name": name,
@@ -171,6 +183,7 @@ def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None,
         "class_data": class_data,
         "note": note,
         "source": source,
+        "standings_url": standings_url,
         "events": events,
     }
 
@@ -195,40 +208,45 @@ CHAMPIONSHIPS = [
             "LMGT3": {"standings": None, "last_result": None},
         },
         source=src("fiawec.com", "https://www.fiawec.com/en/page/official-programme"),
+        standings_url=STANDINGS_URLS["fia-wec"],
     ),
     _champ(
         "wrc", "WRC", "Campionato Mondiale Rally FIA", "FIA World Rally Championship",
         "rally", WRC_EVENTS, classes=["Rally1", "WRC2", "WRC3"],
         source=src("fia.com", "https://www.fia.com/events/world-rally-championship/season-2026/fia-world-rally-championship-2026"),
+        standings_url=STANDINGS_URLS["fia-wrc"],
     ),
     _champ(
         "motogp", "MotoGP", "Campionato Mondiale MotoGP", "MotoGP World Championship",
-        "moto", MOTOGP_EVENTS, source=MOTOGP_SOURCE,
+        "moto", MOTOGP_EVENTS, source=MOTOGP_SOURCE, standings_url=STANDINGS_URLS["motogp"],
     ),
     _champ(
         "moto2", "Moto2", "Campionato Mondiale Moto2", "Moto2 World Championship",
         "moto", _support_events(), note={"it": "Gli stessi weekend della MotoGP", "en": "Same weekends as MotoGP"},
-        source=MOTOGP_SOURCE,
+        source=MOTOGP_SOURCE, standings_url=STANDINGS_URLS["motogp"],
     ),
     _champ(
         "moto3", "Moto3", "Campionato Mondiale Moto3", "Moto3 World Championship",
         "moto", _support_events(), note={"it": "Gli stessi weekend della MotoGP", "en": "Same weekends as MotoGP"},
-        source=MOTOGP_SOURCE,
+        source=MOTOGP_SOURCE, standings_url=STANDINGS_URLS["motogp"],
     ),
     _champ(
         "worldsbk", "WorldSBK", "Campionato Mondiale Superbike", "FIM Superbike World Championship",
         "moto", WORLDSBK_EVENTS,
         source=src("worldsbk.com", "https://www.worldsbk.com/en/calendar"),
+        standings_url=STANDINGS_URLS["worldsbk"],
     ),
     _champ(
         "f2", "Formula 2", "Campionato FIA di Formula 2", "FIA Formula 2 Championship",
         "single-seater", F2_EVENTS,
         source=src("fiaformula2.com", "https://www.fiaformula2.com/Calendar?seasonid=183"),
+        standings_url=STANDINGS_URLS["f2"],
     ),
     _champ(
         "f3", "Formula 3", "Campionato FIA di Formula 3", "FIA Formula 3 Championship",
         "single-seater", F3_EVENTS,
         source=src("fiaformula3.com", "https://www.fiaformula3.com/en/racing/2026"),
+        standings_url=STANDINGS_URLS["f3"],
     ),
     _champ(
         "formula-regional", "Formula Regional", "Formula Regional European Championship", "Formula Regional European Championship",

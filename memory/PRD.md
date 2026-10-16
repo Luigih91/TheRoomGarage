@@ -92,8 +92,17 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 
 ## Next tasks
 1. Deploy to production domain + SEO toggle + live verification (crons.yml syncs automatically at deploy)
-2. Extend live data to other series (WEC/WRC/MotoGP) — only after explicit user authorization
+2. ACTIVATION (blocked, awaits user): register at ocblacktop.com, set BLACKTOP_API_KEY in backend/.env, confirm publication-rights clearance for championship data → live MotoGP/Moto2/Moto3/WEC/WRC data activates with no further code changes (mapper in ocb_data.py to be validated against a real response at first activation)
 3. Real video player for Garage Cinema
+
+## Implemented (2026-10-16, batch 12 — F1 STARTING GRID + OCB PREPARATION)
+- F1 starting grid: refresh_f1 also fetches next-round qualifying results (empty responses skipped, never overwrite); when qualifying exists, the F1 category page shows a "Griglia di partenza — GP" card (3-col list, pole in red) with Jolpica-F1 attribution + update time; appears automatically after qualifying, hidden before; verified with a temporary test injection (deleted immediately after) at 375/768/1366
+- Fixed: Jolpica refresh hit the 4 req/s burst limit — added 0.35s throttle between upstream requests (refresh now 20 ok / 1 expected empty / 0 failed)
+- Official standings links (user-approved): verified URLs (HTTP 200 checks) added next to every "Dati in aggiornamento" card — WEC and WRC → fia.com season standings pages, MotoGP/Moto2/Moto3 → motogp.com/en/world-standing, WorldSBK → worldsbk.com/en/standings, F2/F3 → official standings pages; i18n key officialStandings
+- backend/ocb_data.py (new, PREPARATION ONLY, DISABLED): Blacktop Data provider module verified against public docs (api.ocblacktop.com, x-api-key header, /v1/moto-gp|moto2|moto3|wec|wrc events + standings, /v1/wec/standings Hypercar/LMGT3 tables, session results endpoint); env config BLACKTOP_API_KEY (empty = disabled, no upstream request ever made, logged as skipped); ocb_cache MongoDB collection with same never-overwrite-valid-data policy, stale meta and idempotent authenticated cron handler; build_ocb_champ maps the documented events shape and tolerantly normalizes standings (mapper to validate against a real response at activation); get_championship merges live OCB data for motogp/moto2/moto3/wec/wrc only when cache exists
+- .emergent/crons.yml: second cron "ocb-data-refresh" (37 */6 * * *) → /api/cron/ocb-refresh; disabled mode costs zero requests; free-tier budget at activation ≈ 40 calls/day ≈ 1,200/month of 7,500
+- Verified: OCB cron 401 without token / accepted with enabled:false / log confirms "integration disabled, no request"; WEC/MotoGP/WRC pages unchanged except the new official standings links; F1 live data and grid unaffected; no deploy
+- PENDING before activation (user action): OCB account + API key; written clarification of publication rights for championship data (OCB explicitly states API access does not grant those rights); validation of the standings mapper against a real payload
 
 ## Implemented (2026-10-16, batch 11 — PHASE 2: LIVE F1 DATA VIA JOLPICA-F1)
 - Provider evaluation (Fase A): Jolpica-F1 (api.jolpi.ca, Ergast-compatible) tested live — real 2026 season data (23-race calendar, driver/constructor standings at round 17, per-round results). Free, no API key, limits 4 req/s + 500 req/h. License CC BY-NC-SA 4.0 (non-commercial): user explicitly confirmed the project is non-commercial at this stage and approved integration with attribution + link in every data block

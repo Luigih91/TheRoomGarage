@@ -147,6 +147,7 @@ export const UI = {
   calendarLabel: { it: "Calendario", en: "Calendar" },
   officialDates: { it: "Date ufficiali", en: "Official dates" },
   officialSource: { it: "Fonte ufficiale", en: "Official source" },
+  officialStandings: { it: "Classifica ufficiale", en: "Official standings" },
   seriesEyebrow: { it: "Oltre la Formula 1", en: "Beyond Formula 1" },
   seriesTitle: { it: "Le altre serie", en: "The other series" },
   editorialPrep: { it: "Contenuti editoriali in preparazione", en: "Editorial content in preparation" },
@@ -158,6 +159,7 @@ export const UI = {
   sourceLabel: { it: "Fonte", en: "Source" },
   updatedPrefix: { it: "aggiornato al", en: "updated" },
   winnerLabel: { it: "Vincitore", en: "Winner" },
+  gridLabel: { it: "Griglia di partenza", en: "Starting grid" },
   staleData: { it: "ultimo dato valido · aggiornamento in corso", en: "last valid data · update in progress" },
 };
 

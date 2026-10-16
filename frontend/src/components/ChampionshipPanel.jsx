@@ -87,7 +87,7 @@ export function StandingsTable({ table, compact = false, testid, stale = false }
   );
 }
 
-export function UpdatingCard({ label, testid, source }) {
+export function UpdatingCard({ label, testid, source, standingsUrl }) {
   const { t } = useLanguage();
   return (
     <div className="border border-dashed border-white/15 bg-carbon p-5" data-testid={testid}>
@@ -98,8 +98,13 @@ export function UpdatingCard({ label, testid, source }) {
         <RefreshCw size={11} /> {t("updating")}
       </p>
       <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-600">{t("updatingNote")}</p>
-      <div className="mt-3">
+      <div className="mt-3 flex flex-col items-start gap-1.5">
         <SourceLink source={source} testid={`${testid}-source-link`} />
+        {standingsUrl && (
+          <a href={standingsUrl} target="_blank" rel="noopener noreferrer" data-testid={`${testid}-standings-link`} className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
+            {t("officialStandings")}
+          </a>
+        )}
       </div>
     </div>
   );
@@ -214,6 +219,24 @@ export function ChampionshipPanel({ champ }) {
           <LastResult result={lastResult} testid={`champ-result-${champ.slug}`} source={champ.source} stale={stale} />
         </div>
 
+        {champ.next_event?.grid && (
+          <div className="border-t border-white/10 p-5 lg:p-7" data-testid={`champ-grid-${champ.slug}`}>
+            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+              <Flag size={12} className="text-red-500" /> {t("gridLabel")} — {pick(champ.next_event.name)}
+            </p>
+            <ol className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {champ.next_event.grid.rows.map((r) => (
+                <li key={r.pos} className="flex items-baseline gap-3 border-b border-white/5 py-1.5">
+                  <span className={`w-5 shrink-0 font-display text-sm font-extrabold ${r.pos === 1 ? "text-red-500" : "text-zinc-500"}`}>{r.pos}</span>
+                  <span className="min-w-0 truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
+                  <span className="ml-auto shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{r.team}</span>
+                </li>
+              ))}
+            </ol>
+            <SourceLine source={champ.next_event.grid.source} sourceUrl={champ.next_event.grid.source_url} updated={champ.next_event.grid.updated} stale={stale} testid={`champ-grid-${champ.slug}-source`} />
+          </div>
+        )}
+
         <div className="border-t border-white/10 p-5 lg:p-7">
           {tables && tables.length > 0 ? (
             <div className="grid gap-5 lg:grid-cols-2" data-testid={`champ-standings-${champ.slug}`}>
@@ -222,7 +245,7 @@ export function ChampionshipPanel({ champ }) {
               ))}
             </div>
           ) : (
-            <UpdatingCard label={t("driversStandings")} testid={`champ-standings-empty-${champ.slug}`} source={champ.source} />
+            <UpdatingCard label={t("driversStandings")} testid={`champ-standings-empty-${champ.slug}`} source={champ.source} standingsUrl={champ.standings_url} />
           )}
         </div>
 

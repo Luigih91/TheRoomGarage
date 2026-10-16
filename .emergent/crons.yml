@@ -6,3 +6,10 @@ crons:
     endpoint: "{{BASE_URL}}/api/cron/f1-refresh"
     method: POST
     enabled: true
+  # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+  - name: ocb-data-refresh
+    description: "Ogni 6 ore aggiorna MotoGP, WEC e WRC da Blacktop Data; resta inattivo finche manca la API key"
+    cron: "37 */6 * * *"
+    endpoint: "{{BASE_URL}}/api/cron/ocb-refresh"
+    method: POST
+    enabled: true
