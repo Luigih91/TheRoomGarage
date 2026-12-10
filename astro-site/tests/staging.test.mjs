@@ -12,7 +12,7 @@ const env = {
 const request = (path, init) => new Request(origin + path, init);
 
 test("staging chiuso prima di interrogare asset, feed, admin e OAuth", async () => {
-  for (const path of ["/", "/admin/", "/admin/decap.js", "/media/trofeo.webp", "/oauth/auth", "/api/rss.xml"]) {
+  for (const path of ["/", "/admin/", "/admin/decap.js", "/media/trofeo.webp", "/oauth/auth", "/api/rss.xml", "/sitemap.xml", "/articolo/dentro-la-notte-di-suzuka"]) {
     const response = await worker.fetch(request(path, { headers: { "Cf-Access-Authenticated-User-Email": "editor@example.invalid" } }), env);
     assert.equal(response.status, 403, path);
     assert.match(response.headers.get("cache-control"), /no-store/);
@@ -23,14 +23,14 @@ test("staging chiuso prima di interrogare asset, feed, admin e OAuth", async () 
 
 test("Access richiede firma, issuer, audience, e-mail, scadenza e host corretti", async () => {
   const { privateKey, publicKey } = await generateKeyPair("RS256");
-  const sign = ({ aud = env.ACCESS_AUD, issuer = env.ACCESS_ISSUER, expiry = "1h", email = "owner@example.invalid" } = {}) =>
+  const sign = ({ aud = env.ACCESS_AUD, issuer = env.ACCESS_ISSUER, expiry = "1h", issued = Math.floor(Date.now() / 1000), email = "owner@example.invalid" } = {}) =>
     new SignJWT({ email }).setProtectedHeader({ alg: "RS256" }).setSubject("editor")
-      .setIssuedAt().setIssuer(issuer).setAudience(aud).setExpirationTime(expiry).sign(privateKey);
+      .setIssuedAt(issued).setIssuer(issuer).setAudience(aud).setExpirationTime(expiry).sign(privateKey);
   const verify = token => verifyAccess(request("/", { headers: { "Cf-Access-Jwt-Assertion": token } }), env, () => publicKey);
   const good = await sign();
   assert.equal((await verify(good)).sub, "editor");
   for (const invalid of [good + "broken", await sign({ aud: "another" }),
-    await sign({ issuer: "https://other.cloudflareaccess.com" }), await sign({ expiry: 1 }), await sign({ email: "" })]) {
+    await sign({ issuer: "https://other.cloudflareaccess.com" }), await sign({ expiry: 1 }), await sign({ issued: Math.floor(Date.now() / 1000) - 25 * 3600 }), await sign({ email: "" })]) {
     assert.equal(await verify(invalid), null);
   }
   assert.equal(await verifyAccess(new Request("https://alt.example.invalid/"), env), null);
@@ -39,6 +39,7 @@ test("Access richiede firma, issuer, audience, e-mail, scadenza e host corretti"
 test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo server-side", async () => {
   let exchange = 0;
   let subject = "editor";
+  let scope = "public_repo";
   const fake = createWorker({
     authenticate: async () => ({ sub: subject }),
     getToken: async (target, options) => {
@@ -47,11 +48,15 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
       assert.equal(options.body.get("code"), "example-code");
       assert.match(options.body.get("code_verifier"), /^[A-Za-z0-9_-]{43}$/);
       assert.equal(options.body.get("redirect_uri"), origin + "/oauth/callback");
-      return Response.json({ access_token: "mock-token", scope: "public_repo" });
+      return Response.json({ access_token: "mock-token", scope });
     },
   });
   assert.equal((await fake.fetch(request("/oauth/auth"), { ...env, GITHUB_CLIENT_SECRET: undefined })).status, 503);
   assert.equal((await fake.fetch(request("/media/upload.html"), env)).status, 404);
+  assert.equal((await fake.fetch(request("/%6dedia/upload.html"), env)).status, 404);
+  assert.equal((await fake.fetch(request("/media/other%2Fcover.webp"), env)).status, 400);
+  assert.equal((await fake.fetch(request("/media/cover.webp"), env)).status, 404);
+  assert.equal((await fake.fetch(request("/oauth/auth", { method: "HEAD" }), env)).status, 405);
   assert.equal((await fake.fetch(request("/api/rss.xml"), env)).status, 200);
   const auth = await fake.fetch(request("/oauth/auth?scope=repo&redirect_uri=https://external.invalid"), env);
   assert.equal(auth.status, 302);
@@ -67,6 +72,9 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
   assert.equal((await fake.fetch(request(path + "wrong", { headers }), env)).status, 400);
   subject = "another";
   assert.equal((await fake.fetch(request(path, { headers }), env)).status, 400);
+  const parts = headers.Cookie.split(".");
+  parts[3] = String(Number(parts[3]) + 120);
+  assert.equal((await fake.fetch(request(path, { headers: { Cookie: parts.join(".") } }), env)).status, 400);
   assert.equal(exchange, 0);
   subject = "editor";
   const result = await fake.fetch(request(path, { headers }), env);
@@ -77,4 +85,21 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
   assert.doesNotMatch(body, /fixture-only/);
   assert.match(result.headers.get("content-security-policy"), /nonce-/);
   assert.match(result.headers.get("set-cookie"), /Max-Age=0/);
+  scope = "public_repo,repo";
+  const excessive = await fake.fetch(request(path, { headers }), env);
+  assert.equal(excessive.status, 400);
+  assert.doesNotMatch(await excessive.text(), /mock-token/);
+});
+
+
+test("CSP editoriale e pubblica senza script inline non verificati", async () => {
+  const local = createWorker({ authenticate: async () => ({ sub: "editor" }) });
+  const cms = await local.fetch(request("/admin/"), env);
+  const csp = cms.headers.get("content-security-policy");
+  assert.match(csp, /script-src 'self';/);
+  assert.match(csp, /connect-src 'self' https:\/\/api.github.com/);
+  const site = await local.fetch(request("/"), env);
+  assert.match(site.headers.get("content-security-policy"), /script-src 'self' 'sha256-/);
+  assert.equal(site.headers.get("cross-origin-resource-policy"), "same-origin");
+  assert.match(site.headers.get("cache-control"), /private, no-store/);
 });

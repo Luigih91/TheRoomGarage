@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "node scripts/check-content.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "dev": "node scripts/astro-cli.mjs dev",
+    "build": "node scripts/check-content.mjs && node scripts/astro-cli.mjs build && node scripts/build-csp.mjs",
+    "preview": "node scripts/astro-cli.mjs preview",
     "test": "node --test tests/*.test.mjs"
   },
   "engines": {
@@ -32,5 +32,9 @@
     "tailwindcss": "3.4.17",
     "tailwindcss-animate": "^1.0.7",
     "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "@hapi/joi": "npm:joi@18.3.2"
   }
 }

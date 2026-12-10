@@ -1,9 +1,27 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
+import inlineScripts from "./csp-inline.generated.js";
 
 const issuerPattern = /^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/;
 const noncePattern = /^[A-Za-z0-9_-]{43}$/;
 const cookieName = "__Host-trg-oauth";
 const keys = new Map();
+const oauthLifetime = 600;
+const mediaTypes = {
+  avif: "image/avif", gif: "image/gif", jpg: "image/jpeg", jpeg: "image/jpeg",
+  mp3: "audio/mpeg", png: "image/png", webp: "image/webp",
+};
+
+function contentPolicy(admin = false) {
+  const scriptSrc = ["'self'", ...(admin ? [] : inlineScripts)].join(" ");
+  const connectSrc = admin ? "'self' https://api.github.com" : "'self'";
+  const imageSrc = admin ? "'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com" : "'self' data:";
+  return [
+    "default-src 'none'", `script-src ${scriptSrc}`, "style-src 'self' 'unsafe-inline'",
+    `img-src ${imageSrc}`, "font-src 'self'", `connect-src ${connectSrc}`, "media-src 'self' blob:",
+    "frame-src 'self' blob:", "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'",
+    "form-action 'self'", "frame-ancestors 'self'",
+  ].join("; ");
+}
 
 function privateResponse(body, { status = 200, headers = {} } = {}) {
   const result = new Headers(headers);
@@ -13,7 +31,12 @@ function privateResponse(body, { status = 200, headers = {} } = {}) {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "X-Frame-Options": "SAMEORIGIN",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   })) result.set(name, value);
+  if (!result.has("Content-Security-Policy")) {
+    result.set("Content-Security-Policy", "default-src 'none'; base-uri 'none'; frame-ancestors 'none'");
+  }
   return new Response(body, { status, headers: result });
 }
 
@@ -35,9 +58,10 @@ export async function verifyAccess(request, env, keyResolver = jwks) {
       issuer: ACCESS_ISSUER,
       audience: ACCESS_AUD,
       algorithms: ["RS256"],
+      maxTokenAge: "24h",
       requiredClaims: ["sub", "exp", "iat", "email"],
     });
-    return typeof payload.email === "string" && payload.email ? payload : null;
+    return typeof payload.email === "string" && payload.email && payload.sub ? payload : null;
   } catch {
     return null;
   }
@@ -49,6 +73,10 @@ function base64Url(bytes) {
 
 const random = () => base64Url(crypto.getRandomValues(new Uint8Array(32)));
 const digest = async text => base64Url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))));
+const cookieKey = secret => crypto.subtle.importKey("raw",
+  new TextEncoder().encode(`trg-oauth-cookie-v1:${secret}`), { name: "HMAC", hash: "SHA-256" },
+  false, ["sign", "verify"]);
+
 const cookie = (value, age) => `${cookieName}=${value}; Path=/; Max-Age=${age}; Secure; HttpOnly; SameSite=Lax`;
 
 function encodedJSON(value) {
@@ -89,21 +117,31 @@ async function startOAuth(env, subject) {
     code_challenge: await digest(verifier),
     code_challenge_method: "S256",
   });
+  const expires = Math.floor(Date.now() / 1000) + oauthLifetime;
+  const value = [state, verifier, await digest(subject), expires].join(".");
+  const signature = await crypto.subtle.sign("HMAC", await cookieKey(env.GITHUB_CLIENT_SECRET), new TextEncoder().encode(value));
   return privateResponse(null, { status: 302, headers: {
     Location: url.href,
-    "Set-Cookie": cookie([state, verifier, await digest(subject)].join("."), 600),
+    "Set-Cookie": cookie(`${value}.${base64Url(new Uint8Array(signature))}`, oauthLifetime),
   } });
 }
 
 async function finishOAuth(request, env, subject, getToken) {
   const url = new URL(request.url);
   const stored = request.headers.get("Cookie")?.split(/;\s*/).find(part => part.startsWith(`${cookieName}=`));
-  const [state, verifier, binding] = (stored?.slice(cookieName.length + 1) ?? "").split(".");
+  const parts = (stored?.slice(cookieName.length + 1) ?? "").split(".");
+  const [state, verifier, binding, expiry, signature] = parts;
   const code = url.searchParams.get("code");
   const failure = () => popup(env.STAGING_ORIGIN, "error", { message: "Autorizzazione GitHub non riuscita. Riprova dal pannello." }, 400);
   if (!noncePattern.test(state) || !noncePattern.test(verifier) ||
       url.searchParams.get("state") !== state || !code || !/^[a-zA-Z0-9_-]{1,256}$/.test(code) ||
-      binding !== await digest(subject)) return failure();
+      parts.length !== 5 || !noncePattern.test(signature) || !/^\d{10}$/.test(expiry) ||
+      Number(expiry) <= Math.floor(Date.now() / 1000) || binding !== await digest(subject)) return failure();
+  const rawSignature = Uint8Array.from(atob(signature.replaceAll("-", "+").replaceAll("_", "/")), c => c.charCodeAt(0));
+  const signedValue = new TextEncoder().encode(parts.slice(0, 4).join("."));
+  if (!await crypto.subtle.verify("HMAC", await cookieKey(env.GITHUB_CLIENT_SECRET), rawSignature, signedValue)) {
+    return failure();
+  }
   try {
     const response = await getToken("https://github.com/login/oauth/access_token", {
       method: "POST",
@@ -120,7 +158,8 @@ async function finishOAuth(request, env, subject, getToken) {
     if (!response.ok) return failure();
     const data = await response.json();
     if (typeof data.access_token !== "string" || !data.access_token ||
-        !/(^|,)public_repo(,|$)/.test(data.scope ?? "")) return failure();
+        typeof data.scope !== "string" || data.scope.trim() !== "public_repo" ||
+        (data.expires_in !== undefined && (!Number.isFinite(data.expires_in) || data.expires_in <= 0))) return failure();
     return popup(env.STAGING_ORIGIN, "success", { token: data.access_token, provider: "github" });
   } catch {
     return failure();
@@ -133,19 +172,33 @@ export function createWorker({ authenticate = verifyAccess, getToken = fetch } =
       const identity = await authenticate(request, env);
       if (!identity) return privateResponse("Accesso riservato", { status: 403 });
       if (!["GET", "HEAD"].includes(request.method)) return privateResponse(null, { status: 405 });
-      const { pathname } = new URL(request.url);
+      const rawPath = new URL(request.url).pathname;
+      let pathname;
+      try {
+        if (/%(?:2f|5c|00)/i.test(rawPath)) return privateResponse(null, { status: 400 });
+        pathname = decodeURIComponent(rawPath);
+      } catch {
+        return privateResponse(null, { status: 400 });
+      }
       if (pathname === "/oauth/auth" || pathname === "/oauth/callback") {
+        if (request.method !== "GET") return privateResponse(null, { status: 405 });
         if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
           return privateResponse("OAuth GitHub da configurare", { status: 503 });
         }
         return pathname === "/oauth/auth" ? startOAuth(env, identity.sub)
           : finishOAuth(request, env, identity.sub, getToken);
       }
-      if (pathname.startsWith("/media/") && !/\.(avif|gif|jpe?g|mp3|png|webp)$/i.test(pathname)) {
+      const mediaPath = pathname.startsWith("/media/");
+      const mediaType = mediaPath ? mediaTypes[pathname.split(".").at(-1)?.toLowerCase()] : undefined;
+      if (mediaPath && !mediaType) return privateResponse(null, { status: 404 });
+      const asset = await env.ASSETS.fetch(request);
+      if (mediaType && asset.ok && asset.headers.get("Content-Type")?.split(";")[0] !== mediaType) {
         return privateResponse(null, { status: 404 });
       }
-      const asset = await env.ASSETS.fetch(request);
-      return privateResponse(asset.body, { status: asset.status, headers: asset.headers });
+      const headers = new Headers(asset.headers);
+      const admin = pathname === "/admin" || pathname.startsWith("/admin/");
+      headers.set("Content-Security-Policy", contentPolicy(admin));
+      return privateResponse(asset.body, { status: asset.status, headers });
     },
   };
 }

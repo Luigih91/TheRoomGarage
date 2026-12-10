@@ -18,3 +18,5 @@ Per il collaudo browser, servire `dist/` con `npm run preview`, installare Chrom
 ## Pannello editoriale e staging
 
 Il pannello Decap viene servito da `/admin`, con bundle locale, anteprime bilingui e workflow editoriale GitHub sul solo ramo di migrazione. La build valida lo schema e rifiuta riferimenti multimediali fuori dal perimetro previsto. L'anteprima online richiede un Worker con Cloudflare Access e l'OAuth App GitHub del proprietario. Per configurazione, costi, test e prova locale consultare [Collaudo privato](../migration/private-staging.md). Per una verifica axe e un confronto dei byte JavaScript caricati in due anteprime, usare `node tests/quality.mjs <origine-nuova> <origine-baseline>`.
+
+Per il Worker già configurato, seguire la [procedura PowerShell e rollback](../migration/deploy-windows.md) e consultare l'[audit delle dipendenze e del bundle distribuito](../migration/security-audit.md). La build genera gli hash degli script Astro usati dalla CSP del Worker. Dopo modifiche alla build, eseguire nuovamente `npm run build` prima dei test del Worker o di Wrangler.
