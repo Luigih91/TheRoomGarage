@@ -1,62 +1,66 @@
-# The Room Garage — Audit dati Formula 1 e piano di correzione
+# Piano — Note Legali, Privacy & Cookie Policy, e prossimi passi dati live
 
-Rapporto di analisi sui dati sportivi di TheRoomGarage.it e piano d'intervento per rendere le informazioni F1 accurate, attribuite e aggiornabili. Nessuna modifica è stata eseguita: questa fase è solo analisi.
+The Room Garage aggiunge le pagine legali richieste per un progetto editoriale personale e non commerciale: una pagina «Note legali» e una pagina «Privacy & Cookie Policy» conformi al GDPR (Reg. UE 2016/679), al Codice Privacy italiano e alle Linee guida cookie del Garante del 10 giugno 2021. In parallelo resta pronta l'attivazione dei dati live per MotoGP, WEC e Rally, in attesa della API key.
 
-## A chi si rivolge
+## Per chi è
 
-Al proprietario della testata (area SPORT di CLDIVULGO), che deve decidere come portare i dati sportivi del sito a standard pubblicabile prima del go-live.
+- Il proprietario del progetto, per trasparenza e adempimenti di base verso lettori e iscritti.
+- I lettori del sito, che potranno capire natura del progetto, uso dei marchi di terzi e fonti dei dati.
+- Gli iscritti alla newsletter, che troveranno finalità, diritti GDPR e modalità di revoca del consenso.
 
-## Esito dell'analisi (stato attuale)
+## Funzionalità principali ed esperienza
 
-1. Gestione attuale dei dati F1
-- Tutti i dati sportivi (F1 e altre serie) vivono in un unico file backend statico, scritto a mano nel codice.
-- Il calendario F1 2026 è una lista fissa di 22 eventi. Il backend calcola "ultima gara" e "prossima gara" confrontando quelle date con la data del server; il countdown in homepage è calcolato dal browser sulla data del prossimo evento.
-- Classifiche piloti/costruttori e "ultimo risultato" sono tabelle statiche inserite manualmente, ciascuna con un'etichetta di fonte testuale e una data di aggiornamento.
-- Non esistono risultati per singolo evento: c'è solo un "ultimo risultato" complessivo; il calendario non ha esiti collegati.
+**Pagina «Note legali» (/note-legali)**
+- Testo integrale Legge n. 62 del 7.03.2001 (testata giornalistica), già presente nel footer.
+- Natura del progetto: personale, indipendente, amatoriale, divulgativo, attualmente senza finalità commerciali.
+- Assenza di affiliazione ufficiale con Formula 1, FIA, team e campionati; marchi di terzi dei rispettivi titolari, usati a fini identificativi.
+- Fonti dei dati sportivi: Jolpica-F1 (licenza CC BY-NC-SA 4.0) per la F1; link alle classifiche ufficiali per le altre serie; nota che l'accesso tecnico ai dati non equivale a certificazione di conformità legale.
+- Rimando alla Privacy & Cookie Policy.
 
-2. Natura dei dati
-- Statici e manuali al 100%. Nessun dato proviene da fonti esterne in automatico.
-- Criticità grave: le tabelle F1 riportano "aggiornato al 26 settembre 2026", il WRC "4 ottobre 2026" — date future rispetto a oggi (luglio 2026). I risultati descrivono gare che, secondo il calendario pubblicato sul sito stesso, non si sono ancora disputate. Incoerenza interna e dati non verificabili.
-- Le fonti sono citate solo come nome (es. "RaceFans · GPFans"), senza link e non ufficiali.
-- Moto2, Moto3 e Formula Regional mostrano correttamente lo stato "dati in aggiornamento".
+**Pagina «Privacy & Cookie Policy» (/privacy)**
+- Titolare del trattamento: il progetto The Room Garage, contatto info@theroomgarage.it (come fornito).
+- Unico dato personale raccolto: indirizzo email e consenso della newsletter «The Paddock Dispatch» — finalità di invio, base giuridica consenso (art. 6.1.a GDPR), conservazione fino a revoca, nessuna comunicazione a terzi né trasferimento fuori UE.
+- Diritti dell'interessato (artt. 15–22 GDPR: accesso, rettifica, cancellazione, limitazione, portabilità, opposizione), revoca del consenso in ogni momento, reclamo al Garante per la protezione dei dati personali.
+- Cookie policy: il sito usa esclusivamente storage tecnici (preferenza lingua IT/EN) e nessun cookie di profilazione, analytics o terze parti; elenco puntuale con nome, finalità e durata; di conseguenza nessun banner cookie è richiesto (Linee guida Garante 2021). Se in futuro verranno aggiunti servizi di terze parti, policy e consenso andranno aggiornati prima dell'attivazione.
+- Nota trasparente: le pagine sono informative e non costituiscono certificazione legale né consulenza.
 
-3. API o integrazioni esistenti
-- Nessuna integrazione con provider di dati sportivi. Nessuna chiave o token sportivo presente in configurazione (presenti solo le variabili di piattaforma: database e URL del sito).
-- Esiste già un endpoint interno che serve classifiche/calendari al frontend: la sorgente dati è sostituibile senza rifare il sito.
-
-4. Fonti ufficiali o autorizzate valutabili
-- jolpica-f1 (successore di Ergast): gratuito, open source, senza chiave. Copre calendario, risultati per gara e classifiche F1. Progetto community non affiliato a F1/FIA; termini per uso commerciale da verificare.
-- OpenF1: gratuito per dati storici, a pagamento per il tempo reale; orientato a uso non commerciale; solo F1.
-- Sportradar F1 API: dati ufficiali con licenza commerciale e prezzi su misura (trattativa con sales, trial disponibile).
-- Formula1.com e FIA: nessuna API pubblica; scraping escluso per vincolo.
-- MotoGP, WRC, WEC, WorldSBK: nessuna API gratuita equivalente; opzioni: provider a pagamento (Sportradar) oppure curatela manuale con citazione delle fonti ufficiali (fiawec.com, wrc.com, motogp.com, worldsbk.com).
-
-## Funzionalità ed esperienza proposte
-
-- F1: classifiche e risultati per singolo evento aggiornati automaticamente da fonte gratuita, con fonte e data di aggiornamento sempre visibili.
-- Ogni dato non verificabile non viene mostrato come reale: appare lo stato "dati in aggiornamento".
-- Le altre serie mantengono la struttura attuale, con dati solo se verificabili e fonti ufficiali linkate.
+**Collegamenti reali**
+- Il footer oggi ha voci finte («Privacy & Cookie Policy» e «Contatti di redazione» puntano a #top): la voce Privacy punterà alla pagina reale, e sarà aggiunta la voce «Note legali». Nessun contatto inventato.
+- Le due pagine entrano nella navigazione del sito e nella sitemap.
 
 ## Flusso utente
 
-Il visitatore apre homepage o pagina categoria e vede classifiche, risultati e prossima gara con fonte e data visibili; dove un dato non è disponibile vede un'esplicita indicazione di aggiornamento in corso, mai un dato inventato.
+1. Il lettore scorre in fondo a una pagina qualsiasi e trova le note nel footer più i link «Note legali» e «Privacy & Cookie Policy».
+2. Apre la pagina legale di interesse e legge testi chiari, in italiano, con la stessa veste grafica sobria del sito.
+3. L'iscritto alla newsletter scopre come esercitare diritti o revocare il consenso scrivendo a info@theroomgarage.it.
+
+## UI/UX
+
+- Stessa identità dark cinematografica già approvata: tipografia display/mono, accenti rossi, reveal discreti, nessun componente o animazione nuova.
+- Pagine testuali sobrie e leggibili: titoli gerarchici corretti, sezioni con bordo rosso laterale come in «Chi siamo», responsive mobile-first.
+- Testi legali in italiano (riferimento normativo italiano); la versione inglese del sito mostrerà gli stessi testi italiani.
 
 ## Fasi di implementazione
 
-- Fase 1 (MVP, da costruire dopo approvazione): correzione di integrità. Rimozione o marcatura "dati in aggiornamento" di tutto ciò che è futuro o non verificabile, allineamento del "ultimo risultato" al calendario reale, aggiunta dei link alle fonti. Nessuna integrazione esterna.
-- Fase 2: aggiornamento automatico F1 via jolpica-f1 (gratuito), con sincronizzazione schedulata e salvataggio su database, inclusi risultati per singolo Gran Premio.
-- Fase 3: estensione alle altre serie — curatela manuale con fonti ufficiali oppure provider a pagamento, a seconda della scelta del proprietario.
+**Fase 1 — MVP (realizzata ora): pagine legali**
+- Creazione di /note-legali e /privacy con i contenuti sopra descritti.
+- Footer: link reali alle due pagine; voce «Contatti di redazione» rimossa o resa coerente (nessun contatto fittizio).
+- Sitemap aggiornata con le nuove rotte.
+- Verifica in anteprima: rendering desktop/mobile, link funzionanti, testi esatti.
 
-## Stima consumo crediti
+**Fase 2 — Dati e confronto (quando possibile)**
+- Attivazione OCB per MotoGP/Moto2/Moto3, WEC e WRC: l'utente registrerà l'account, inserirà la API key tramite card sicura e confermerà i diritti di pubblicazione; solo allora il modulo già predisposto si attiverà senza nuovo codice, con validazione del mapper su una risposta reale.
+- Confronto Piloti: nella pagina di ogni GP, confronto testa a testa tra due piloti a scelta sulla stessa sessione (solo dati Jolpica-F1 già licenziati).
 
-- Fase 1: intervento contenuto (pochi crediti).
-- Fase 2: intervento medio (integrazione + task schedulato + verifica).
-- Fase 3: variabile; un eventuale provider a pagamento comporta un abbonamento esterno non incluso nei crediti.
-Non è possibile garantire un importo ECU esatto in anticipo: gli ordini di grandezza sopra sono la stima onesta possibile oggi.
+**Fase 3 — In stand-by (esplicitamente rimandata dall'utente)**
+- Immagine di condivisione OG 1200x630 dedicata al brand.
 
-## Assunzioni
+## Ipotesi assunte
 
-- La priorità resta accuratezza dei dati su design e nuove funzionalità.
-- Lo scraping di siti F1/FIA resta escluso in ogni fase.
-- Il design e la struttura del sito non vengono toccati.
-- La nota legale non viene aggiunta fino a esplicita richiesta.
+- «Fase 1 e 2» è interpretato così: pagine legali subito; poi attivazione OCB (appena disponibile la chiave) e Confronto Piloti; immagine OG in stand-by come fase 3.
+- Titolare del trattamento indicato come progetto The Room Garage con email info@theroomgarage.it, esattamente come fornito; nessun nome di persona o altro contatto inventato.
+- Il sito non usa analytics né cookie di profilazione/terze parti: unico storage è la preferenza lingua; questo sarà verificato durante la build e la cookie policy rifletterà solo ciò che esiste davvero.
+- La newsletter è l'unico trattamento di dati personali del sito.
+- Testi legali solo in italiano; non rappresentano consulenza legale né garanzia di conformità automatica.
+- OCB: nessuna chiamata autenticata finché chiave e diritti non sono confermati; nessun costo esterno attivato.
+- Nessun deploy senza approvazione esplicita.

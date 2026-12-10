@@ -56,6 +56,7 @@ export const UI = {
   newsInvalid: { it: "Inserisci un'email valida e accetta la privacy.", en: "Enter a valid email and accept the privacy policy." },
   footerSections: { it: "Sezioni", en: "Sections" },
   footerLegal: { it: "Note legali", en: "Legal" },
+  footerLegalNotes: { it: "Note legali", en: "Legal notes" },
   footerPrivacy: { it: "Privacy & Cookie Policy", en: "Privacy & Cookie Policy" },
   footerContacts: { it: "Contatti di redazione", en: "Editorial contacts" },
   footerPublisher: {

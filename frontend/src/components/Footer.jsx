@@ -43,8 +43,8 @@ export function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-zinc-400">
             <li><Link to="/redazione" data-testid="footer-newsroom-link" className="hover:text-red-400 transition-colors">{t("newsroom")}</Link></li>
             <li><Link to="/chi-siamo" data-testid="footer-about-link" className="hover:text-red-400 transition-colors">{t("aboutTitle")}</Link></li>
-            <li><a href="#top" data-testid="footer-privacy-link" className="hover:text-red-400 transition-colors">{t("footerPrivacy")}</a></li>
-            <li><a href="#top" data-testid="footer-contacts-link" className="hover:text-red-400 transition-colors">{t("footerContacts")}</a></li>
+            <li><Link to="/note-legali" data-testid="footer-legal-link" className="hover:text-red-400 transition-colors">{t("footerLegalNotes")}</Link></li>
+            <li><Link to="/privacy" data-testid="footer-privacy-link" className="hover:text-red-400 transition-colors">{t("footerPrivacy")}</Link></li>
             <li>
               <a href="/api/rss.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-link" className="inline-flex items-center gap-2 hover:text-red-400 transition-colors">
                 <Rss size={13} /> RSS

@@ -257,14 +257,55 @@ ARTICLES = [
         "published_at": "2026-07-03T17:00:00+00:00",
         "tags": ["factory", "documentario"],
     },
+    {
+        "slug": "antonelli-mercedes-campioni-2026",
+        "category": "f1",
+        "kind": "article",
+        "featured": True,
+        "title": {
+            "it": "Kimi Antonelli è campione del mondo: la stagione perfetta della Mercedes",
+            "en": "Kimi Antonelli Is World Champion: Mercedes' Perfect Season",
+        },
+        "excerpt": {
+            "it": "A 20 anni e 68 giorni è il più giovane iridato nella storia della Formula 1. Dieci vittorie, 442 punti e il titolo costruttori conquistato in Brasile: il racconto della doppietta Mercedes, dati e fonti.",
+            "en": "At 20 years and 68 days he is the youngest champion in Formula 1 history. Ten wins, 442 points and a constructors' title clinched in Brazil: the story of the Mercedes double, with data and sources.",
+        },
+        "image_url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": EDITORIAL_BYLINE,
+        "author_role": EDITORIAL_ROLE,
+        "read_time": "6 min",
+        "published_at": "2026-12-10T08:00:00+00:00",
+        "tags": ["antonelli", "mercedes", "campione del mondo", "f1 2026"],
+    },
+    {
+        "slug": "test-abu-dhabi-2026-hadjar",
+        "category": "f1",
+        "kind": "article",
+        "featured": False,
+        "title": {
+            "it": "Test di Abu Dhabi: Hadjar chiude il 2026 davanti a tutti, guai per la Ferrari",
+            "en": "Abu Dhabi Test: Hadjar Ends 2026 on Top, Trouble for Ferrari",
+        },
+        "excerpt": {
+            "it": "Il test post-stagionale di Yas Marina apre l'era delle gomme 2027: Hadjar il più veloce in 1:24.870, problemi alla power unit Ferrari, 152 giri per Beganovic. Tutti i dati, con le fonti.",
+            "en": "Yas Marina's post-season test opens the 2027 tyre era: Hadjar fastest in 1:24.870, Ferrari power unit problems, 152 laps for Beganovic. All the data, with sources.",
+        },
+        "image_url": "https://images.unsplash.com/photo-1614949194403-9602bdc14a3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": EDITORIAL_BYLINE,
+        "author_role": EDITORIAL_ROLE,
+        "read_time": "5 min",
+        "published_at": "2026-12-09T17:00:00+00:00",
+        "tags": ["test", "abu dhabi", "pirelli", "f1 2027"],
+    },
 ]
 
 TICKER_ITEMS = [
+    {"it": "F1 — Kimi Antonelli è campione del mondo 2026: doppietta iridata Mercedes", "en": "F1 — Kimi Antonelli is the 2026 World Champion: Mercedes championship double"},
+    {"it": "F1 — Test di Abu Dhabi: Hadjar il più veloce, i dati del test gomme 2027", "en": "F1 — Abu Dhabi test: Hadjar fastest, 2027 tyre test data"},
     {"it": "SUZUKA — Il dossier sull'effetto suolo è online", "en": "SUZUKA — Our ground-effect dossier is live"},
     {"it": "F1 — Guerra di telemetrie: il dossier sui cordoli è online", "en": "F1 — Telemetry Wars: the kerb dossier is live"},
     {"it": "MOTOGP — 64 gradi di piega: la fisica dell'avantreno", "en": "MOTOGP — 64 degrees of lean: front-end physics"},
     {"it": "WEC — Le Mans: l'alba a Tertre Rouge, il nostro racconto", "en": "WEC — Le Mans: dawn at Tertre Rouge, our story"},
-    {"it": "GARAGE CINEMA — Onboard Silverstone con telemetria vettoriale", "en": "GARAGE CINEMA — Silverstone onboard with vector telemetry"},
     {"it": "THE PADDOCK DISPATCH — Ogni giovedì sera, in anteprima", "en": "THE PADDOCK DISPATCH — Every Thursday evening, first"},
 ]
 

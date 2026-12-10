@@ -12,6 +12,8 @@ import NewsroomPage from "@/pages/NewsroomPage";
 import AboutPage from "@/pages/AboutPage";
 import PodcastPage from "@/pages/PodcastPage";
 import GrandPrixPage from "@/pages/GrandPrixPage";
+import LegalNotesPage from "@/pages/LegalNotesPage";
+import PrivacyPage from "@/pages/PrivacyPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -52,6 +54,8 @@ function App() {
           <Route path="/chi-siamo" element={<AboutPage />} />
           <Route path="/podcast" element={<PodcastPage />} />
           <Route path="/gran-premio/:round" element={<GrandPrixPage />} />
+          <Route path="/note-legali" element={<LegalNotesPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </BrowserRouter>

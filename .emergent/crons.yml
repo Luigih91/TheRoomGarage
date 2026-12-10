@@ -2,7 +2,7 @@ crons:
   # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
   - name: f1-data-refresh
     description: "Aggiorna ogni 6 ore calendario, classifiche e risultati F1 da Jolpica-F1 nella cache MongoDB"
-    cron: "7 */6 * * *"
+    cron: "7 */3 * * *"
     endpoint: "{{BASE_URL}}/api/cron/f1-refresh"
     method: POST
     enabled: true

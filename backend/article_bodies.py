@@ -143,4 +143,36 @@ BODIES = {
             "18 minutes inside the factory of Italian speed, to understand that precision is not a goal: it is an identity.",
         ],
     },
+    "antonelli-mercedes-campioni-2026": {
+        "it": [
+            "Yas Marina, 6 dicembre 2026. Quando si spegne il semaforo dell'ultimo Gran Premio dell'anno, la classifica dice qualcosa che la Formula 1 non aveva mai scritto: Andrea Kimi Antonelli è campione del mondo a 20 anni e 68 giorni, il più giovane iridato nella storia di questo sport. Al secondo anno nel circus, il pilota di Bologna chiude la stagione con 442 punti e 10 vittorie.",
+            "Il titolo piloti era arrivato già in Messico, con due gare di anticipo. Dietro di lui, Max Verstappen chiude secondo con 341 punti, mentre George Russell completa la festa Mercedes al terzo posto con 294: due frecce d'argento nei primi tre della classifica piloti.",
+            "La doppietta è completa perché il costruttori era stato aritmetico già a San Paolo, in Brasile: la Mercedes chiude con 736 punti, davanti a Ferrari (545), Red Bull (485) e McLaren (484). È il nono titolo costruttori per la Stella, il primo dal 2021, e permette a Toto Wolff di raggiungere Sir Frank Williams come team principal più titolato di sempre.",
+            "Nel primo anno delle nuove regole 2026, tra power unit ibride evolute e aerodinamica attiva, la squadra di Brackley ha interpretato meglio di chiunque il cambiamento. E il 2027 è già cominciato: il paddock è rimasto ad Abu Dhabi per il test post-stagionale, primo assaggio delle nuove gomme Pirelli.",
+            "Fonti: formula1.com, Mercedes-AMG PETRONAS F1 Team, motorsport.com, crash.net — dati aggiornati al 10 dicembre 2026.",
+        ],
+        "en": [
+            "Yas Marina, 6 December 2026. When the lights go out on the final Grand Prix of the year, the standings say something Formula 1 had never written before: Andrea Kimi Antonelli is World Champion at 20 years and 68 days, the youngest title winner in the history of the sport. In just his second season, the Bologna-born driver closes the year with 442 points and 10 victories.",
+            "The drivers' title had already been sealed in Mexico, with two races to spare. Behind him, Max Verstappen finishes second on 341 points, while George Russell completes the Mercedes party in third on 294: two Silver Arrows in the top three of the drivers' standings.",
+            "The double is complete because the constructors' crown had become mathematical in São Paulo, Brazil: Mercedes closes on 736 points, ahead of Ferrari (545), Red Bull (485) and McLaren (484). It is a ninth constructors' title for the Three-Pointed Star, the first since 2021, and it allows Toto Wolff to draw level with Sir Frank Williams as the most successful team principal ever.",
+            "In the first year of the new 2026 regulations — evolved hybrid power units, active aerodynamics — the Brackley squad interpreted the change better than anyone. And 2027 has already begun: the paddock stayed in Abu Dhabi for the post-season test, a first taste of Pirelli's new tyres.",
+            "Sources: formula1.com, Mercedes-AMG PETRONAS F1 Team, motorsport.com, crash.net — data as of 10 December 2026.",
+        ],
+    },
+    "test-abu-dhabi-2026-hadjar": {
+        "it": [
+            "Due giorni dopo la bandiera a scacchi del Gran Premio di Abu Dhabi, l'8 dicembre Yas Marina si è riempita di nuovo per l'ultimo appuntamento in pista del 2026: il test post-stagionale. Tutte le undici squadre in azione con due vetture ciascuna: una dedicata allo sviluppo delle gomme Pirelli 2027, l'altra al test dei giovani piloti.",
+            "Il più veloce della giornata è stato Isack Hadjar (Red Bull) in 1:24.870. Alle sue spalle Lando Norris (McLaren, 1:25.452), Frederik Vesti (Mercedes, 1:25.476), Ayumu Iwasa (Red Bull, 1:25.506) e Oscar Piastri (McLaren, 1:25.568). Max Verstappen è stato l'unico pilota titolare a saltare completamente l'appuntamento.",
+            "Per Pirelli oltre 14.000 chilometri di raccolta dati sulle mescole 2027, dalla C3 alla sperimentale C6 — quest'ultima penalizzata dalle alte temperature dell'asfalto — in vista dell'omologazione prevista per il 15 dicembre.",
+            "Giornata complicata in casa Ferrari: problemi alla power unit hanno limitato il programma di Charles Leclerc e Lewis Hamilton, fermo a soli 20 giri. Il pilota più attivo è stato invece Dino Beganovic (Ferrari) con 152 giri. Tra i giovani in pista anche Gabriele Minì (Alpine), Freddie Slater (Audi) e Felipe Drugovich (Cadillac).",
+            "Il prossimo appuntamento in pista è già fissato: i test pre-stagionali 2027 in Bahrain, dal 24 al 27 febbraio. Fonti: formula1.com, motorsport.com, Pirelli, Sky Sports F1, racingnews365 — dati aggiornati al 10 dicembre 2026.",
+        ],
+        "en": [
+            "Two days after the chequered flag of the Abu Dhabi Grand Prix, on 8 December Yas Marina filled up again for the final on-track appointment of 2026: the post-season test. All eleven teams in action with two cars each — one dedicated to Pirelli's 2027 tyre development programme, the other to the young driver test.",
+            "Fastest of the day was Isack Hadjar (Red Bull) with a 1:24.870. Behind him Lando Norris (McLaren, 1:25.452), Frederik Vesti (Mercedes, 1:25.476), Ayumu Iwasa (Red Bull, 1:25.506) and Oscar Piastri (McLaren, 1:25.568). Max Verstappen was the only race driver to skip the test entirely.",
+            "For Pirelli, more than 14,000 kilometres of data gathered on the 2027 compounds, from C3 to the experimental C6 — the latter limited by high track temperatures — ahead of homologation scheduled for 15 December.",
+            "A difficult day at Ferrari: power unit problems limited the programmes of Charles Leclerc and Lewis Hamilton, who stopped at just 20 laps. The most active driver was Dino Beganovic (Ferrari) with 152 laps. Among the young drivers on track were Gabriele Minì (Alpine), Freddie Slater (Audi) and Felipe Drugovich (Cadillac).",
+            "The next on-track appointment is already set: the 2027 pre-season test in Bahrain, 24–27 February. Sources: formula1.com, motorsport.com, Pirelli, Sky Sports F1, racingnews365 — data as of 10 December 2026.",
+        ],
+    },
 }

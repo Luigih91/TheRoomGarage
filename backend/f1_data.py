@@ -113,7 +113,8 @@ def build_live_champ(docs):
     or None when no cached data exists (caller keeps the static fallback)."""
     if f"calendar:{SEASON}" not in docs and f"drivers:{SEASON}" not in docs:
         return None
-    fetched = [d["fetched_at"] for d in docs.values() if d.get("fetched_at")]
+    core_prefixes = ("calendar:", "drivers:", "constructors:", "results:")
+    fetched = [d["fetched_at"] for k, d in docs.items() if k.startswith(core_prefixes) and d.get("fetched_at")]
     fetched = [f if f.tzinfo else f.replace(tzinfo=timezone.utc) for f in fetched]
     oldest = min(fetched) if fetched else None
     stale = bool(oldest and _now() - oldest > STALE_AFTER)
