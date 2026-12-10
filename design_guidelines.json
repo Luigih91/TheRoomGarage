@@ -1,244 +1,46 @@
 {
-  "project_name": "TheRoomGarage.it",
-  "editorial_entity": "CLDIVULGO (discreet publisher attribution)",
-  "app_type": "editorial_media_homepage",
-  "design_direction": "Dark, Cinematic Motorsport Editorial (Awwwards-grade)",
-  "design_archetype": "The Performance Pro / Editorial Dark Cinema",
-  "persona_summary": "Fusion of haute horlogerie editorial precision, telemetry data aesthetic, and gritty tarmac documentary photography. Avoids generic tech-blue gradients, bootstrap cards, and AI slop.",
-  "language_support": {
-    "default": "it",
-    "supported": ["it", "en"],
-    "selector_type": "Minimalist header toggle [IT | EN]"
-  },
   "typography": {
-    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Cinzel:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
-    "font_families": {
-      "headline_display": "'Barlow Condensed', sans-serif",
-      "serif_editorial": "'Cinzel', serif",
-      "body": "'Plus Jakarta Sans', sans-serif",
-      "mono_data": "'IBM Plex Mono', monospace"
-    },
-    "hierarchy_rules": {
-      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold leading-[0.92]",
-      "h2_section": "text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight font-bold leading-[1.05]",
-      "h3_story": "text-xl sm:text-2xl font-bold tracking-tight leading-snug",
-      "h4_card": "text-lg sm:text-xl font-semibold leading-tight",
-      "eyebrow_mono": "font-mono text-xs uppercase tracking-[0.25em] text-red-500 font-semibold",
-      "body_editorial": "text-base leading-relaxed text-zinc-300 font-normal",
-      "caption_telemetry": "font-mono text-xs text-zinc-500 tracking-wide uppercase"
-    }
+    "primary_font": "Barlow Condensed, sans-serif",
+    "body_font": "DM Sans, sans-serif",
+    "mono_font": "JetBrains Mono, monospace"
   },
   "colors": {
-    "theme": "dark_cinematic",
-    "background_base": "#08090B",
-    "background_surface": "#0F1115",
-    "background_elevated": "#15181F",
-    "border_subtle": "rgba(255, 255, 255, 0.08)",
-    "border_active": "rgba(239, 68, 68, 0.4)",
-    "primary_kinetic": "#EF4444",
-    "primary_kinetic_glow": "rgba(239, 68, 68, 0.25)",
-    "accent_telemetry_amber": "#F59E0B",
-    "text_primary": "#F4F4F6",
-    "text_secondary": "#9CA3AF",
-    "text_muted": "#6B7280",
-    "contrast_notice": "High contrast WCAG AA+ compliant: text-white/90 on #08090B exceeds 14:1 ratio."
+    "background": "#0A0A0A",
+    "surface": "#141414",
+    "primary_accent": "#E10600",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A3A3A3",
+    "border": "rgba(255, 255, 255, 0.1)"
   },
-  "brand_identity": {
-    "brand_name": "The Room Garage",
-    "domain": "TheRoomGarage.it",
-    "wordmark_concept": "Geometric racing monogram 'TRG' intersecting a red apex apex-kerb tick mark + bold condensed wordmark 'THE ROOM GARAGE' with sub-eyebrow 'MAGAZINE / CLDIVULGO VERTICAL'. SVG logo component included.",
-    "publisher_badge": "A CLDIVULGO Editorial Publication",
-    "tagline_it": "Velocità, Ingegneria e Cultura del Motorsport",
-    "tagline_en": "Speed, Engineering & Motorsport Culture"
-  },
-  "curated_media_assets": {
-    "hero_cover_story": {
-      "image_url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
-      "title_it": "Dentro la notte di Suzuka: il limite invisibile dell'aerodinamica ad effetto suolo",
-      "title_en": "Inside the Suzuka Night: The Invisible Edge of Ground-Effect Aero",
-      "category": "FORMULA 1 / DEEP DIVE",
-      "read_time": "8 min read",
-      "author": "Marco Riva",
-      "author_role": "Chief F1 Technical Editor"
+  "image_urls": {
+    "championship_cover_story": {
+      "article_title": "Kimi Antonelli is World Champion: Mercedes' perfect season",
+      "category": "editorial_cover_story",
+      "image_url": "https://images.unsplash.com/photo-1706193589333-da530df63ecf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxwb2RpdW0lMjB0cm9waHklMjBjZWxlYnJhdGlvbiUyMHJhY2luZ3xlbnwwfHx8fDE3OTY4OTUzNTl8MA&ixlib=rb-4.1.0&q=85&auto=format&fit=crop&w=1600&h=900",
+      "alt_text": "Silver championship motorsport trophy illuminated in high-contrast cinematic lighting on dark background",
+      "description": "Dramatic, high-contrast silver championship trophy celebrating world title victory without recognizable driver faces to keep editorial authenticity intact."
     },
-    "formula_1_feature": {
-      "image_url": "https://images.unsplash.com/photo-1614949194403-9602bdc14a3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
-      "title_it": "Guerra di telemetrie: come i micro-dati dei cordoli decidono una qualifica",
-      "title_en": "Telemetry Wars: How Kerb Micro-Data Decides a Qualifying Lap",
-      "category": "FORMULA 1"
-    },
-    "formula_1_secondary": {
-      "image_url": "https://images.unsplash.com/photo-1632726144626-6f6a8876e35d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
-      "title_it": "Monza 2026: il futuro delle Power Unit tra sostenibilità e decibel perduti",
-      "title_en": "Monza 2026: The Power Unit Future Between Green Fuels and Lost Decibels",
-      "category": "FORMULA 1"
-    },
-    "motogp_feature": {
-      "image_url": "https://images.unsplash.com/photo-1775433379532-f5a103022889?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
-      "title_it": "64 Gradi di Piega: la fisica quantistica dell'avantreno moderno in MotoGP",
-      "title_en": "64 Degrees of Lean: Modern MotoGP Front-End Physics Decoded",
-      "category": "MOTOGP"
-    },
-    "motogp_grid": {
-      "image_url": "https://images.unsplash.com/photo-1775433415596-d2df33bd67b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
-      "title_it": "I duelli all'ultimo centimetro: aerodinamica delle ali sulle due ruote",
-      "title_en": "Wheel-to-Wheel Duels: Aerodynamic Wings on Two Wheels",
-      "category": "MOTOGP"
-    },
-    "motogp_paddock": {
-      "image_url": "https://images.unsplash.com/photo-1786712402005-759af56756d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
-      "title_it": "Nel paddock di Borgo Panigale: anatomia di un prototipo campione del mondo",
-      "title_en": "Inside the Borgo Panigale Paddock: Anatomy of a Championship Prototype",
-      "category": "MOTORSPORT PADDOCK"
-    },
-    "automotive_supercar": {
-      "image_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
-      "title_it": "Guida pura nella nebbia di Goodwood: la rinascita dell'analogico moderno",
-      "title_en": "Pure Driving in Goodwood Mist: The Modern Analogue Revival",
-      "category": "AUTOMOTIVE"
-    },
-    "automotive_details": {
-      "image_url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
-      "title_it": "Freni carboceramici e fibra nuda: l'ipertecnologia trasferita su strada",
-      "title_en": "Carbon Ceramics and Raw Weave: Track Hyper-Tech Delivered to the Street",
-      "category": "ROAD CARS"
-    },
-    "video_thumbnail_1": {
-      "image_url": "https://images.unsplash.com/photo-1699138346782-8a8b211c3da2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
-      "title_it": "ONBOARD TELEMETRY: Giro di qualifica a Silverstone con analisi vettoriale",
-      "title_en": "ONBOARD TELEMETRY: Silverstone Qualifying Lap with Vector Analysis",
-      "duration": "12:40",
-      "category": "ORIGINAL DOC"
-    },
-    "wec_endurance": {
-      "image_url": "https://images.unsplash.com/photo-1766867517823-5771153d79c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
-      "title_it": "24 Ore di Le Mans: l'alba a Tertre Rouge quando l'uomo vince la fatica",
-      "title_en": "24 Hours of Le Mans: Dawn at Tertre Rouge When Willpower Defeats Fatigue",
-      "category": "WEC / ENDURANCE"
+    "post_season_test_story": {
+      "article_title": "Abu Dhabi post-season test",
+      "category": "editorial_article_cover",
+      "image_url": "https://images.unsplash.com/photo-1700770956485-87150c75ad65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxyYWNlJTIwY2FyJTIwdHJhY2slMjBwaXQlMjBsYW5lfGVufDB8fHx8MTc5Njg5NTM1OXww&ixlib=rb-4.1.0&q=85&auto=format&fit=crop&w=1600&h=900",
+      "alt_text": "Formula racing mechanics and engineers working on open-wheel race car inside the circuit pit garage during daytime testing",
+      "description": "Atmospheric garage and pit team working around open-wheel single-seater race car during track testing session."
     }
   },
-  "homepage_architecture": {
-    "sections": [
-      {
-        "id": "editorial-masthead",
-        "name": "Masthead / Global Editorial Navigation",
-        "test_id": "editorial-masthead",
-        "features": [
-          "Discreet top bar: Date, Live Weather at Monza Circuit, Edition indicator, CLDIVULGO badge",
-          "Main bar: Custom SVG TheRoomGarage brand wordmark, Primary Category links (Formula 1, Motorsport, Automotive, Video, Dossier)",
-          "Interactive utilities: Bilingual toggle [IT | EN], Live Race Status pill (LIVE / NEXT RACE: GP d'Italia), Quick search trigger, Newsletter quick button",
-          "Backdrop: Solid dark glass with border-b border-white/10 (backdrop-blur-xl bg-[#08090B]/90)"
-        ]
-      },
-      {
-        "id": "breaking-ticker",
-        "name": "Slow Editorial Marquee / Telemetry Ticker",
-        "test_id": "editorial-marquee-ticker",
-        "features": [
-          "Continuous smooth drift of race weekend updates, track temperatures, and editorial briefs",
-          "Mono font, telemetry indicators (red status dots, delta times, lap records)"
-        ]
-      },
-      {
-        "id": "hero-cover-story",
-        "name": "Hero Featured Cover Story (Cinematic Impact)",
-        "test_id": "hero-featured-story",
-        "features": [
-          "Asymmetric layout: 65% dominant cinematic visual + 35% editorial narrative card",
-          "Masked kinetic headline with fluid typography clamp (Barlow Condensed 900)",
-          "Telemetry metadata badge: Category, Read time, Author, Date, Lap telemetry coordinate",
-          "Interactive 'Leggi il Dossier' (Read Feature) CTA with hover slide arrow",
-          "Hero overlay: Soft directional gradient (from-[#08090B] via-black/40 to-transparent), never muddy"
-        ]
-      },
-      {
-        "id": "latest-articles-grid",
-        "name": "Latest Articles Editorial Grid (Tetris Mode)",
-        "test_id": "latest-articles-grid",
-        "features": [
-          "Non-uniform Bento / Tetris arrangement: 1 dominant tall story + 2 stacked medium cards + 1 telemetry stat box",
-          "Subtle hover image scale (scale-105 transition-transform duration-700 ease-out)",
-          "Category filter pills [Tutti, Formula 1, Motorsport, Automotive, Inchieste]"
-        ]
-      },
-      {
-        "id": "formula-1-vertical",
-        "name": "Dedicated Formula 1 Editorial Section",
-        "test_id": "formula-1-section",
-        "features": [
-          "Red kinetic border accents (#EF4444)",
-          "Championship standings snapshot mini-widget (Verstappen, Norris, Leclerc points table)",
-          "Deep technical breakdowns: Ground effect, tire degradation thermal maps, aerodynamics",
-          "Audio / Dispatch quote module from the pit wall"
-        ]
-      },
-      {
-        "id": "motorsport-vertical",
-        "name": "Motorsport Section (MotoGP, WEC, Rally)",
-        "test_id": "motorsport-section",
-        "features": [
-          "Sub-tabs for MotoGP, WEC (24h Le Mans), and WRC Rally",
-          "Full bleed imagery with high-contrast caption overlays",
-          "Speed / G-Force telemetry metadata stamps"
-        ]
-      },
-      {
-        "id": "automotive-vertical",
-        "name": "Automotive & Road Cars (Supercars & Culture)",
-        "test_id": "automotive-section",
-        "features": [
-          "Editorial review format: 'The Driving Room' test drive dossier",
-          "Specification bar: Power, Weight, 0-100 km/h, Sound dB rating",
-          "Focus on mechanical craftsmanship and analogue heritage"
-        ]
-      },
-      {
-        "id": "multimedia-strip",
-        "name": "The Garage Cinema / Video & Multimedia Strip",
-        "test_id": "multimedia-strip",
-        "features": [
-          "Horizontal filmstrip styling with subtle film grain",
-          "Interactive video card preview modal / player lightbox trigger",
-          "Sound track badge / Onboard telemetry timestamp markers"
-        ]
-      },
-      {
-        "id": "newsletter-block",
-        "name": "The Paddock Dispatch (Newsletter Signup)",
-        "test_id": "newsletter-signup-block",
-        "features": [
-          "Dark industrial carbon aesthetic with 1px tactile border",
-          "Value proposition: 'Ogni giovedì sera: analisi telemetriche inedite, retroscena dal box e racconti d'archivio'",
-          "Form with email input, Italian privacy consent checkbox, instant feedback state via Sonner toast",
-          "Social proof counter: 'Oltre 18.400 appassionati e ingegneri di pista'"
-        ]
-      },
-      {
-        "id": "editorial-footer",
-        "name": "Master Editorial Footer",
-        "test_id": "editorial-footer",
-        "features": [
-          "Massive oversized outline watermark logo 'THE ROOM GARAGE'",
-          "Discreet publisher credit: 'Una produzione editoriale indipendente CLDIVULGO. Tutti i diritti riservati.'",
-          "Future architectural breadcrumb: 'Piattaforma Club & F1 Fantasy Game in arrivo nel 2027'",
-          "Bilingual footer links, RSS feed link, Legal notes, Cookie policy, P.IVA CLDIVULGO placeholder"
-        ]
-      }
+  "instructions_to_main_agent": [
+    "Do NOT redesign or modify TheRoomGarage.it visual identity (dark cinematic aesthetic, red accents, display/mono typography).",
+    "Update the cover story for 'Kimi Antonelli is World Champion: Mercedes' perfect season' using image_urls.championship_cover_story.image_url.",
+    "Update the article image for 'Abu Dhabi post-season test' using image_urls.post_season_test_story.image_url.",
+    "Ensure each article has a distinct cover image and no articles share the same photo.",
+    "Always include data-testid attributes on key interactive and visual editorial elements."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "rules": [
+      "Keep existing approved dark cinematic theme intact.",
+      "Never use generic centered layouts or unstyled default components.",
+      "Ensure text contrast meets APCA/WCAG standards on dark backgrounds.",
+      "Use explicit alt text and data-testid attributes for testing compatibility."
     ]
-  },
-  "backend_integration_spec": {
-    "api_endpoint": "/api/articles",
-    "categories_endpoint": "/api/categories",
-    "newsletter_endpoint": "/api/newsletter/subscribe",
-    "standings_endpoint": "/api/standings/f1",
-    "fallback_data": "If backend is offline or loading, immediate graceful fallback to rich mock editorial database ensures zero UI flickering or empty states."
-  },
-  "general_ui_ux_guidelines": [
-    "Strictly avoid generic AI templates: No centered SaaS cards with generic blue shadows",
-    "All headings MUST use Barlow Condensed or Cinzel (NEVER Inter, Roboto, or standard sans)",
-    "Every interactive element MUST include data-testid with kebab-case conventions",
-    "Navigation bar must remain sticky with frosted glass background (never transparent)",
-    "Maintain strict dark theme contrast (text-zinc-100 on #08090B with red-500 kinetic accents)",
-    "Ensure complete responsive mobile-first behavior with dedicated mobile drawer menu"
-  ]
+  }
 }

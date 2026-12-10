@@ -170,7 +170,8 @@ STANDINGS_URLS = {
 
 
 def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None,
-           standings=None, last_result=None, class_data=None, source=None, standings_url=None):
+           standings=None, last_result=None, class_data=None, source=None, standings_url=None,
+           next_season=None):
     return {
         "slug": slug,
         "name": name,
@@ -184,6 +185,7 @@ def _champ(slug, name, full_it, full_en, kind, events, classes=None, note=None,
         "note": note,
         "source": source,
         "standings_url": standings_url,
+        "next_season": next_season,
         "events": events,
     }
 
@@ -199,6 +201,11 @@ CHAMPIONSHIPS = [
         "f1", "Formula 1", "Campionato Mondiale FIA di Formula 1", "FIA Formula 1 World Championship",
         "single-seater", F1_EVENTS,
         source=src("formula1.com", "https://www.formula1.com/en/racing/2026"),
+        next_season={
+            "season": 2027,
+            "event": ev("GP del Bahrain", "Bahrain GP", "Bahrain International Circuit, Sakhir", "Bahrain", "2027-03-12", "2027-03-14"),
+            "source": src("formula1.com", "https://www.formula1.com/en/racing/2027"),
+        },
     ),
     _champ(
         "wec", "WEC", "Campionato Mondiale Endurance FIA", "FIA World Endurance Championship",

@@ -211,6 +211,14 @@ export function ChampionshipPanel({ champ }) {
                   {champ.next_event.circuit} · {fmtEventDates(champ.next_event, lang)}
                 </p>
               </>
+            ) : champ.next_season ? (
+              <>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-telemetry">{t("seasonRestart")} · {t("seasonLabel")} {champ.next_season.season}</p>
+                <p className="mt-1 font-display text-lg font-bold uppercase tracking-tight text-red-400">{pick(champ.next_season.event.name)}</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                  {champ.next_season.event.circuit} · {fmtEventDates(champ.next_season.event, lang)}
+                </p>
+              </>
             ) : (
               <p className="font-mono text-xs uppercase tracking-[0.15em] text-telemetry">
                 {hasEvents ? t("seasonEnded") : t("calendarUpdating")}

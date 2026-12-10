@@ -129,6 +129,7 @@ export const UI = {
   lastEvent: { it: "Ultimo evento", en: "Latest event" },
   nextEvent: { it: "Prossimo evento", en: "Next event" },
   seasonEnded: { it: "Stagione 2026 conclusa", en: "2026 season concluded" },
+  seasonRestart: { it: "Si riparte", en: "We race again" },
   updating: { it: "Dati in aggiornamento", en: "Data being updated" },
   updatingNote: {
     it: "Classifiche e risultati saranno pubblicati da una fonte ufficiale verificata.",

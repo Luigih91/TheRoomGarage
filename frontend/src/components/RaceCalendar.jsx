@@ -25,11 +25,13 @@ export function RaceCalendar() {
   if (!champ) return null;
 
   const next = champ.next_event;
+  const seasonRestart = !next && champ.next_season ? champ.next_season.event : null;
+  const targetEv = next ?? seasonRestart;
   const last = champ.last_event;
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = (champ.events || []).filter((e) => e.end >= today).slice(0, 6);
 
-  const target = next ? new Date(`${next.start}T00:00:00`).getTime() : 0;
+  const target = targetEv ? new Date(`${targetEv.start}T00:00:00`).getTime() : 0;
   const diff = Math.max(0, target - now);
   const cells = [
     { v: pad(Math.floor(diff / 86400000)), l: t("calDays"), id: "days" },
@@ -56,13 +58,18 @@ export function RaceCalendar() {
               {t("lastEvent")}: {pick(last.name)} · {last.circuit} · {fmtEventDates(last, lang)}
             </p>
           )}
-          {next ? (
+          {targetEv ? (
             <>
+              {seasonRestart && (
+                <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-telemetry" data-testid="calendar-season-restart">
+                  {t("seasonRestart")} · {t("seasonLabel")} {champ.next_season.season}
+                </p>
+              )}
               <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="calendar-next-race-name">
-                {pick(next.name)}
+                {pick(targetEv.name)}
               </h2>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500" data-testid="calendar-next-race-circuit">
-                {next.circuit} · {next.country} · {fmtEventDates(next, lang)}
+                {targetEv.circuit} · {targetEv.country} · {fmtEventDates(targetEv, lang)}
               </p>
               <div className="mt-6 grid grid-cols-4 max-w-md border border-white/10 divide-x divide-white/10" data-testid="race-countdown">
                 {cells.map((c) => (
