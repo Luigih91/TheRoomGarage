@@ -1,0 +1,140 @@
+{
+  "css_url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Cinzel:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "families": {
+    "Barlow Condensed": {
+      "archive": "barlowcondensed.zip",
+      "sha256": "da6654b77bf1a28407dba664ac3746e4c757a3e4570aaef450f47bb739c61829",
+      "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/OFL.txt",
+      "original_urls": {
+        "barlowcondensed-01.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTx3L3I-JCGChYJ8VI-L6OO_au7B6x7T2kn3.woff2",
+        "barlowcondensed-02.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTx3L3I-JCGChYJ8VI-L6OO_au7B6xHT2g.woff2",
+        "barlowcondensed-03.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTx3L3I-JCGChYJ8VI-L6OO_au7B6x_T2kn3.woff2",
+        "barlowcondensed-04.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B45L0z3bWuQ.woff2",
+        "barlowcondensed-05.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B45L0z3jWuZEC.woff2",
+        "barlowcondensed-06.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B45L0z3nWuZEC.woff2",
+        "barlowcondensed-07.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2",
+        "barlowcondensed-08.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3jWuZEC.woff2",
+        "barlowcondensed-09.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3nWuZEC.woff2",
+        "barlowcondensed-10.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2",
+        "barlowcondensed-11.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3jWuZEC.woff2",
+        "barlowcondensed-12.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3nWuZEC.woff2",
+        "barlowcondensed-13.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2",
+        "barlowcondensed-14.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3jWuZEC.woff2",
+        "barlowcondensed-15.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3nWuZEC.woff2",
+        "barlowcondensed-16.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrW3bmtIkGUrs.woff2",
+        "barlowcondensed-17.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrW3bmtYkGUrs.woff2",
+        "barlowcondensed-18.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrW3bmu4kG.woff2",
+        "barlowcondensed-19.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrY3TmtIkGUrs.woff2",
+        "barlowcondensed-20.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrY3TmtYkGUrs.woff2",
+        "barlowcondensed-21.woff2": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxyL3I-JCGChYJ8VI-L6OO_au7B6xTrY3Tmu4kG.woff2"
+      },
+      "entries": {
+        "OFL.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+        "barlowcondensed-01.woff2": "9e7e7207af0d66872b3d480231a7f767fbc3424d42c46b41d372b40c3f0b423a",
+        "barlowcondensed-02.woff2": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4",
+        "barlowcondensed-03.woff2": "1eb62753e2922d13801bed22f0a35af396035da04958d4d7fcead522fbaae4ea",
+        "barlowcondensed-04.woff2": "aa01966de3f608a765a172237a3ffc6161fe4c7e3870b1a904dc6437e54c4e24",
+        "barlowcondensed-05.woff2": "62fc8c02419c40cbccb8aff2de806999b1c4015936f4371d7055f7f223882f07",
+        "barlowcondensed-06.woff2": "92a1a5a866f6a16935b798f5f676f55a45dc66df2b05c416fab1951e6fa7467e",
+        "barlowcondensed-07.woff2": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
+        "barlowcondensed-08.woff2": "9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5",
+        "barlowcondensed-09.woff2": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2",
+        "barlowcondensed-10.woff2": "2515494e8cc2ca07c86ea78766cfa104b796aa6ed5d66821c01d51dbb0b52bce",
+        "barlowcondensed-11.woff2": "22539b785b3cbcee08e0722ff37fa16a18e71e4482d9078f7da79da1258e7614",
+        "barlowcondensed-12.woff2": "87b35049bcb491c02a45d740cb88abd709e73cda023fbe5e28eefbff6649cdfe",
+        "barlowcondensed-13.woff2": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+        "barlowcondensed-14.woff2": "aef7edf54f79a5329fbca9c065b56dcec3852c680d58cf89a9ef2db6940ca4b3",
+        "barlowcondensed-15.woff2": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890",
+        "barlowcondensed-16.woff2": "f27f32c2e7b4112d8127eebcc4073d21e8a65923b30b5664499b41912de584bf",
+        "barlowcondensed-17.woff2": "4d2d6112763c79c3af29c2ab35e42185d41b235dc3e02f301750e43bb60ebd7d",
+        "barlowcondensed-18.woff2": "b58672f4b405724353d140e19cfead74fefc9004271e846d4884cd9b76f36dbf",
+        "barlowcondensed-19.woff2": "41897978bd2693a8137492963623e2db14398b6a4b9d5eb9b71ce6b299a9431b",
+        "barlowcondensed-20.woff2": "3ce6b38d5662777ce6e36adbe7ed4b953e0659ed44c13e6e56559239c356321a",
+        "barlowcondensed-21.woff2": "3e91132781a58039c31d419b741d75de86107897428f95680323ff5ce279fee6",
+        "fonts.css": "325eda5bda741f29758a7fd718a818f05b6f2cdd725cdacaf194d740bda6daba"
+      }
+    },
+    "Cinzel": {
+      "archive": "cinzel.zip",
+      "sha256": "5686218a06d1001f278e3b70bc0f5cd9c7859b9c2032138dc638ecf21afcd67f",
+      "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/OFL.txt",
+      "original_urls": {
+        "cinzel-01.woff2": "https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt7-GT7LEc.woff2",
+        "cinzel-02.woff2": "https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7.woff2"
+      },
+      "entries": {
+        "OFL.txt": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83",
+        "cinzel-01.woff2": "8fc2606f8ae6c569f444e138dba052d9a6e3f0657f9031796503bbb94eced600",
+        "cinzel-02.woff2": "09941fb1c169c38fd414536b37690057fc01b3117a5c63dd6571186540c8f370",
+        "fonts.css": "75edd43f5067951f860ca09b7e43ee813cbf1d8e870e029ccda29e5fb501162c"
+      }
+    },
+    "IBM Plex Mono": {
+      "archive": "ibmplexmono.zip",
+      "sha256": "a2f1344190bca45e2420907bb3e2c992f0b98b1d626f122d723ddf96b54b7694",
+      "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+      "original_urls": {
+        "ibmplexmono-01.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+        "ibmplexmono-02.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iAq129k.woff2",
+        "ibmplexmono-03.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iEq129k.woff2",
+        "ibmplexmono-04.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iIq129k.woff2",
+        "ibmplexmono-05.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1isq129k.woff2",
+        "ibmplexmono-06.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1pUL8lJdhg.woff2",
+        "ibmplexmono-07.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgtIU.woff2",
+        "ibmplexmono-08.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgtIU.woff2",
+        "ibmplexmono-09.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgtIU.woff2",
+        "ibmplexmono-10.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2",
+        "ibmplexmono-11.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgtIU.woff2",
+        "ibmplexmono-12.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwupkp-8tFQ.woff2",
+        "ibmplexmono-13.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwl1FgtIU.woff2",
+        "ibmplexmono-14.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwl5FgtIU.woff2",
+        "ibmplexmono-15.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwl9FgtIU.woff2",
+        "ibmplexmono-16.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgg.woff2",
+        "ibmplexmono-17.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlRFgtIU.woff2",
+        "ibmplexmono-18.woff2": "https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3vAOwupkp-8tFQ.woff2"
+      },
+      "entries": {
+        "OFL.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+        "fonts.css": "9d1289f34a2a5d322a5758f33fdd75f0d781d28c84eafe2e5dd475c99622f58e",
+        "ibmplexmono-01.woff2": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+        "ibmplexmono-02.woff2": "aeaa5b49508dca08599d12f8782b5d24366418d8dfc57d391589458dbe8b0d77",
+        "ibmplexmono-03.woff2": "7ba7a2b0f611cda114878d9412ed356481ee5232c7b188ac2fad4d01dd6c4263",
+        "ibmplexmono-04.woff2": "f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe",
+        "ibmplexmono-05.woff2": "1431edf60f08a3d3c88c83a2919cfce1b53149939375adb2ac4f587efeed80af",
+        "ibmplexmono-06.woff2": "afe2b708d2857614368aaa41aff592e2eac2395ca40efc101381741f141bc5be",
+        "ibmplexmono-07.woff2": "3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a",
+        "ibmplexmono-08.woff2": "18f641271b1393a07e1cc09e3528b1abcf4eb7294b454c8a3561d1455abb12c6",
+        "ibmplexmono-09.woff2": "c634bd5a48b1b2891f1ceab494f4322229ca28a36ff2e49e75e88f0defb902be",
+        "ibmplexmono-10.woff2": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+        "ibmplexmono-11.woff2": "ef2d8c602770429638da4674c489da3375542ec5c9b856d0623060025831b59c",
+        "ibmplexmono-12.woff2": "a0e4fc6b0fbad87effb4dcf57955b5b5112ab7c7c07c3722d47cb50b4f8f32ef",
+        "ibmplexmono-13.woff2": "83109cdd4f8665b475dfc11d61bd44da328bf7e6eab3d3953d39c49b1b9f6015",
+        "ibmplexmono-14.woff2": "9203938fd230cf46d99e63f962b78fcdbe42dddf0937b64c69cb2c693916dc10",
+        "ibmplexmono-15.woff2": "858d2e209a29fc620bf146a897a76d48bb16ba77804da03029fc21ad0d385912",
+        "ibmplexmono-16.woff2": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+        "ibmplexmono-17.woff2": "8789b11d9afc3f686c023ed7ff411f7f3bc838be0b0933685cfb278313cf7e78",
+        "ibmplexmono-18.woff2": "5cd1570b419f46b36069f21c1bab17f4db08c25f174dcf3f0f15e9b82e4f2488"
+      }
+    },
+    "Plus Jakarta Sans": {
+      "archive": "plusjakartasans.zip",
+      "sha256": "55070b4940d1422f4c35761ffbe40a7d6ecf3678ea7df870ea780fbf1a8d6ea2",
+      "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt",
+      "original_urls": {
+        "plusjakartasans-01.woff2": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+        "plusjakartasans-02.woff2": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+        "plusjakartasans-03.woff2": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+        "plusjakartasans-04.woff2": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2"
+      },
+      "entries": {
+        "OFL.txt": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+        "fonts.css": "60306e55af286ceca46f3de99e8e32f313e132b85b0f1428279501c2f7058796",
+        "plusjakartasans-01.woff2": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+        "plusjakartasans-02.woff2": "38e3b8fd8045048eb311d90170a4429ed2c8f405852dc3d91b5af8452758703f",
+        "plusjakartasans-03.woff2": "b275d1258601dda240fc6a1d4a6cad56e691d898f5cdf1b0e4fd6ca0022d8e40",
+        "plusjakartasans-04.woff2": "c46a510ab43925a55ecfe6c2d5fad0ce1902cd48ab276621d41f7afa42e4daee"
+      }
+    }
+  }
+}

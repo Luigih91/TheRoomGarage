@@ -1,0 +1,3130 @@
+{
+  "source_commit": "8e6e6826b0a98f77f0c4028d400fc94fb0e39bd2",
+  "seed": {
+    "articles": [
+      {
+        "slug": "dentro-la-notte-di-suzuka",
+        "category": "f1",
+        "kind": "article",
+        "featured": true,
+        "title": {
+          "it": "Dentro la notte di Suzuka: il limite invisibile dell'aerodinamica a effetto suolo",
+          "en": "Inside the Suzuka Night: The Invisible Edge of Ground-Effect Aero"
+        },
+        "excerpt": {
+          "it": "Sotto i riflettori dello scenario più tecnico del calendario, l'effetto suolo torna a dettare legge. Un'analisi esclusiva tra flussi, porpoising e il coraggio di chi affronta la 130R in pieno.",
+          "en": "Under the lights of the calendar's most technical stage, ground effect writes the rules again. An exclusive analysis of airflow, porpoising and the bravery it takes to stay flat through 130R."
+        },
+        "image_url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "8 min",
+        "published_at": "2026-07-07T09:00:00+00:00",
+        "tags": [
+          "aerodinamica",
+          "suzuka",
+          "effetto suolo"
+        ],
+        "body": {
+          "it": [
+            "Suzuka, ore 21:47. Quando il paddock si svuota e i generatori abbassano il loro ronzio, le monoposto restano sotto i teli come animali in letargo. È in queste ore che gli ingegneri rileggono i dati del venerdì e scoprono che il limite non è mai dove lo avevano lasciato.",
+            "L'effetto suolo, nella sua terza era regolamentare, è tornato a essere la variabile decisiva. Il fondo delle vetture 2026 genera oltre il 60% del carico aerodinamico totale, ma lo fa in una finestra di altezze così stretta che ogni cordolo affrontato con troppo entusiasmo rischia di trasformare il carico in porpoising. «È come camminare su una lama», ci racconta un ingegnere di pista che preferisce restare anonimo.",
+            "La 130R resta l'esame finale. Affrontarla in pieno non è più una questione di coraggio, ma di fiducia matematica: il pilota deve credere alla simulazione più di quanto creda ai propri istinti. E forse è questo, più di ogni altra cosa, il ritratto della Formula 1 contemporanea."
+          ],
+          "en": [
+            "Suzuka, 9:47 PM. When the paddock empties and the generators lower their hum, the cars rest under their covers like hibernating animals. It is in these hours that engineers re-read Friday's data and discover the limit is never where they left it.",
+            "Ground effect, in its third regulatory era, is once again the decisive variable. The 2026 floors generate over 60% of total downforce, but within a ride-height window so narrow that every kerb taken with too much enthusiasm risks turning load into porpoising. 'It's like walking on a blade,' a track engineer who prefers to remain anonymous tells us.",
+            "130R remains the final exam. Taking it flat is no longer a matter of courage, but of mathematical faith: the driver must trust the simulation more than their own instincts. And perhaps that, more than anything else, is the portrait of contemporary Formula 1."
+          ]
+        }
+      },
+      {
+        "slug": "guerra-di-telemetrie",
+        "category": "f1",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Guerra di telemetrie: come i micro-dati dei cordoli decidono una qualifica",
+          "en": "Telemetry Wars: How Kerb Micro-Data Decides a Qualifying Lap"
+        },
+        "excerpt": {
+          "it": "Millesimi raccolti a 300 km/h. Dentro la battaglia invisibile dei sensori che trasforma un cordolo in un vantaggio da pole position.",
+          "en": "Thousandths captured at 300 km/h. Inside the invisible sensor battle that turns a kerb into a pole-position advantage."
+        },
+        "image_url": "https://images.unsplash.com/photo-1614949194403-9602bdc14a3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "6 min",
+        "published_at": "2026-07-06T15:30:00+00:00",
+        "tags": [
+          "telemetria",
+          "qualifiche"
+        ],
+        "body": {
+          "it": [
+            "Ogni monoposto moderna trasmette oltre un milione di punti dati al secondo. Ma a decidere una qualifica, spesso, non è la potenza di calcolo: è il centimetro esatto in cui la ruota anteriore bacia il cordolo.",
+            "I sensori di pressione e i potenziometri delle sospensioni raccontano ai muretti box come la vettura digerisce i cordoli di ogni curva. Un assorbimento troppo violento costa carico aerodinamico; uno troppo morbido costa tempo sul giro. La pole position vive in questo compromesso.",
+            "Le squadre lo sanno, e per questo proteggono i propri modelli di telemetria come segreti industriali. La guerra dei cordoli si vince in fabbrica, molto prima che il semaforo si spenga."
+          ],
+          "en": [
+            "Every modern Formula 1 car transmits over a million data points per second. Yet what decides a qualifying lap is often not computing power: it is the exact centimetre where the front wheel kisses the kerb.",
+            "Pressure sensors and suspension potentiometers tell the pit wall how the car digests the kerbs of every corner. Too violent an absorption costs downforce; too soft costs lap time. Pole position lives inside this compromise.",
+            "The teams know it, which is why they guard their telemetry models like industrial secrets. The kerb war is won in the factory, long before the lights go out."
+          ]
+        }
+      },
+      {
+        "slug": "monza-2026-power-unit",
+        "category": "f1",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Monza 2026: il futuro delle Power Unit tra sostenibilità e decibel perduti",
+          "en": "Monza 2026: The Power Unit Future Between Green Fuels and Lost Decibels"
+        },
+        "excerpt": {
+          "it": "Il tempio della velocità si interroga sulla nuova era ibrida. Cosa guadagna lo spettacolo e cosa rischia di perdere per sempre.",
+          "en": "The temple of speed questions the new hybrid era. What the show gains, and what it risks losing forever."
+        },
+        "image_url": "https://images.unsplash.com/photo-1632726144626-6f6a8876e35d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "7 min",
+        "published_at": "2026-07-05T10:00:00+00:00",
+        "tags": [
+          "monza",
+          "power unit"
+        ],
+        "body": {
+          "it": [
+            "C'è un suono che a Monza non sentirete più: il grido puro del motore termico senza filtri. La nuova generazione di Power Unit 2026, con il suo equilibrio quasi paritario tra termico ed elettrico, ha riscritto anche la colonna sonora del tempio della velocità.",
+            "I numeri raccontano un'efficienza straordinaria: oltre 1.000 cavalli complessivi con un consumo di carburante sostenibile ridotto drasticamente. Ma gli appassionati misurano il progresso con un'altra unità di misura: i brividi.",
+            "Il dibattito è aperto e legittimo. La Formula 1 ha scelto la strada della rilevanza industriale; a Monza, sotto la Sopraelevata, sarà il pubblico a decidere se il prezzo pagato in decibel è stato ripagato dallo spettacolo."
+          ],
+          "en": [
+            "There is a sound you will no longer hear at Monza: the pure scream of the unfiltered combustion engine. The new 2026 Power Unit generation, with its near-even split between combustion and electric power, has rewritten the soundtrack of the temple of speed.",
+            "The numbers tell of extraordinary efficiency: over 1,000 combined horsepower with drastically reduced sustainable fuel consumption. But the fans measure progress with another unit: goosebumps.",
+            "The debate is open and legitimate. Formula 1 has chosen the road of industrial relevance; at Monza, beneath the banking, the crowd will decide whether the price paid in decibels was repaid by the show."
+          ]
+        }
+      },
+      {
+        "slug": "64-gradi-di-piega",
+        "category": "motogp",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "64 gradi di piega: la fisica dell'avantreno moderno in MotoGP",
+          "en": "64 Degrees of Lean: Modern MotoGP Front-End Physics Decoded"
+        },
+        "excerpt": {
+          "it": "Oltre il limite dell'aderenza: come gomme, elettronica e coraggio umano riscrivono ogni weekend le leggi della fisica.",
+          "en": "Beyond the limit of grip: how tyres, electronics and human bravery rewrite the laws of physics every weekend."
+        },
+        "image_url": "https://images.unsplash.com/photo-1775433379532-f5a103022889?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "9 min",
+        "published_at": "2026-07-04T12:00:00+00:00",
+        "tags": [
+          "motogp",
+          "fisica"
+        ],
+        "body": {
+          "it": [
+            "Sessantaquattro gradi. È l'angolo di piega che separa la fisica classica dalla fede. A quell'inclinazione, il pneumatico anteriore di una MotoGP lavora su una superficie di contatto grande quanto una moneta.",
+            "L'avantreno moderno è un capolavoro di compromessi: forcelle in carbonio, geometrie variabili, elettronica predittiva che legge il grip centinaia di volte al secondo. Eppure l'ultima parola spetta sempre al polso del pilota.",
+            "I tecnici parlano di 'feeling' come di una grandezza misurabile, ma nessun sensore ha ancora trovato il modo di quantificarlo davvero. Forse è giusto così: il limite, in MotoGP, resta una questione profondamente umana."
+          ],
+          "en": [
+            "Sixty-four degrees. That is the lean angle separating classical physics from faith. At that inclination, a MotoGP front tyre works on a contact patch the size of a coin.",
+            "The modern front end is a masterpiece of compromises: carbon forks, variable geometries, predictive electronics reading grip hundreds of times per second. Yet the final word always belongs to the rider's wrist.",
+            "Engineers speak of 'feeling' as if it were a measurable quantity, but no sensor has yet found a way to truly quantify it. Perhaps that is right: in MotoGP, the limit remains a deeply human matter."
+          ]
+        }
+      },
+      {
+        "slug": "duelli-ultimo-centimetro",
+        "category": "motogp",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Duelli all'ultimo centimetro: l'aerodinamica delle ali sulle due ruote",
+          "en": "Wheel-to-Wheel Duels: Aerodynamic Wings on Two Wheels"
+        },
+        "excerpt": {
+          "it": "Appendici sempre più estreme, carichi sempre più spinti. La MotoGP interroga i propri limiti tra spettacolo e sicurezza.",
+          "en": "Ever more extreme winglets, ever higher loads. MotoGP questions its own limits between spectacle and safety."
+        },
+        "image_url": "https://images.unsplash.com/photo-1775433415596-d2df33bd67b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "5 min",
+        "published_at": "2026-07-03T09:30:00+00:00",
+        "tags": [
+          "motogp",
+          "aerodinamica"
+        ],
+        "body": {
+          "it": [
+            "Le ali sulle carene delle MotoGP hanno cambiato il modo di correre in gruppo. Il carico generato permette staccate impossibili, ma produce turbolenze che rendono ogni sorpasso un calcolo al millimetro.",
+            "I piloti si dividono: c'è chi chiede limiti regolamentari e chi rivendica la libertà tecnica. La verità, come sempre, sta nel mezzo: lo spettacolo dei duelli all'ultimo centimetro non ha prezzo, ma la sicurezza non si negozia.",
+            "Si studiano già le regole del 2027. La scommessa è mantenere intatta la magia dei corpo a corpo riducendo la dipendenza dall'aerodinamica. Una sfida ingegneristica che vale un campionato."
+          ],
+          "en": [
+            "Wings on MotoGP fairings have changed the way riders race in a pack. The downforce they generate allows impossible braking, but produces turbulence that turns every overtake into a millimetre calculation.",
+            "The riders are split: some ask for regulatory limits, others defend technical freedom. The truth, as always, lies in between: the spectacle of wheel-to-wheel duels is priceless, but safety is not negotiable.",
+            "The 2027 rules are already being studied. The bet is to keep the magic of close combat intact while reducing aerodynamic dependency. An engineering challenge worth a championship."
+          ]
+        }
+      },
+      {
+        "slug": "paddock-borgo-panigale",
+        "category": "motogp",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Nel paddock di Borgo Panigale: anatomia di un prototipo campione del mondo",
+          "en": "Inside the Borgo Panigale Paddock: Anatomy of a Championship Prototype"
+        },
+        "excerpt": {
+          "it": "Accesso esclusivo dove nasce la velocità italiana: carbonio, ossessione per il dettaglio e la cultura della corsa.",
+          "en": "Exclusive access to where Italian speed is born: carbon fibre, obsession with detail and racing culture."
+        },
+        "image_url": "https://images.unsplash.com/photo-1786712402005-759af56756d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "10 min",
+        "published_at": "2026-07-02T14:00:00+00:00",
+        "tags": [
+          "paddock",
+          "motogp"
+        ],
+        "body": {
+          "it": [
+            "A Borgo Panigale la velocità non si costruisce: si coltiva. Tra i reparti dove il carbonio viene tagliato al laser e le sale dove ogni bullone viene pesato, l'ossessione per il dettaglio è una religione laica.",
+            "Il prototipo che abbiamo potuto osservare da vicino è la somma di mille piccole crudeltà verso il peso e la resistenza aerodinamica. Ogni componente ha una storia, ogni storia ha un responsabile, ogni responsabile ha un perché.",
+            "Uscendo dal paddock resta una certezza: i campionati si vincono in pista, ma si preparano qui, in queste stanze illuminate a giorno dove nessuno pronuncia mai la parola 'abbastanza'."
+          ],
+          "en": [
+            "At Borgo Panigale, speed is not built: it is cultivated. Between the departments where carbon is laser-cut and the rooms where every bolt is weighed, the obsession with detail is a secular religion.",
+            "The prototype we were allowed to observe up close is the sum of a thousand small cruelties inflicted on weight and drag. Every component has a story, every story has an owner, every owner has a reason.",
+            "Leaving the paddock, one certainty remains: championships are won on track, but they are prepared here, in these daylight-lit rooms where no one ever says the word 'enough'."
+          ]
+        }
+      },
+      {
+        "slug": "le-mans-alba-tertre-rouge",
+        "category": "wec",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "24 Ore di Le Mans: l'alba a Tertre Rouge, quando la volontà vince la fatica",
+          "en": "24 Hours of Le Mans: Dawn at Tertre Rouge, When Willpower Defeats Fatigue"
+        },
+        "excerpt": {
+          "it": "Alle 5:47 del mattino la corsa cambia volto. Il racconto della notte più lunga del motorsport, tra fari, nebbia e resistenza umana.",
+          "en": "At 5:47 in the morning the race changes face. The story of motorsport's longest night, through headlights, mist and human endurance."
+        },
+        "image_url": "https://images.unsplash.com/photo-1766867517823-5771153d79c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "11 min",
+        "published_at": "2026-07-01T08:00:00+00:00",
+        "tags": [
+          "le mans",
+          "wec",
+          "endurance"
+        ],
+        "body": {
+          "it": [
+            "Alle 5:47 del mattino, a Tertre Rouge, la 24 Ore cambia volto. I fari si spengono uno a uno nella luce che nasce e la classifica racconta chi ha saputo sopravvivere alla notte.",
+            "La fatica, a quell'ora, è una presenza fisica: negli occhi dei meccanici, nelle mani dei piloti che scendono dalla vettura dopo quattro ore di stint, nel silenzio irreale dei box tra un rifornimento e l'altro.",
+            "Le Mans non si vince con il giro più veloce, ma con l'errore in meno. È questa la sua crudeltà e la sua bellezza: ventiquattro ore in cui la volontà conta quanto l'ingegneria."
+          ],
+          "en": [
+            "At 5:47 in the morning, at Tertre Rouge, the 24 Hours changes face. The headlights fade one by one into the rising light and the classification tells who survived the night.",
+            "Fatigue, at that hour, is a physical presence: in the mechanics' eyes, in the hands of drivers stepping out after a four-hour stint, in the unreal silence of the pits between one refuelling and the next.",
+            "Le Mans is not won with the fastest lap, but with one less mistake. That is its cruelty and its beauty: twenty-four hours in which willpower counts as much as engineering."
+          ]
+        }
+      },
+      {
+        "slug": "goodwood-rinascita-analogico",
+        "category": "automotive",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Guida pura nella nebbia di Goodwood: la rinascita dell'analogico moderno",
+          "en": "Pure Driving in the Goodwood Mist: The Modern Analogue Revival"
+        },
+        "excerpt": {
+          "it": "Tre pedali, un volante sottile, nessun filtro. Il nostro dossier sul ritorno delle supercar che rimettono l'uomo al centro.",
+          "en": "Three pedals, a thin steering wheel, no filters. Our dossier on the return of supercars that put the driver back at the centre."
+        },
+        "image_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "8 min",
+        "published_at": "2026-06-30T11:00:00+00:00",
+        "tags": [
+          "supercar",
+          "goodwood"
+        ],
+        "stats": {
+          "power": "640 CV",
+          "weight": "1.295 kg",
+          "accel": "3,1 s",
+          "sound": "98 dB"
+        },
+        "body": {
+          "it": [
+            "La nebbia di Goodwood ha un suono preciso: quello di un V8 che respira senza turbine né filtri. È qui, tra le colline del Sussex, che abbiamo ritrovato il piacere di guida nella sua forma più pura.",
+            "Tre pedali, un cambio manuale con la leva corta, un volante sottile che restituisce tutto. Niente modalità di guida, niente sintetizzatori audio: solo 640 cavalli da gestire con il proprio piede destro e la propria sensibilità.",
+            "La rinascita dell'analogico moderno non è nostalgia: è una risposta. In un mercato di supercar sempre più digitali, c'è chi sceglie di rimettere l'uomo al centro. E il risultato, tra queste curve, è una lezione di equilibrio."
+          ],
+          "en": [
+            "The Goodwood mist has a precise sound: that of a V8 breathing without turbos or filters. It is here, among the Sussex hills, that we rediscovered driving pleasure in its purest form.",
+            "Three pedals, a short-throw manual gearbox, a thin steering wheel that gives everything back. No drive modes, no audio synthesizers: just 640 horsepower to be managed with your own right foot and your own sensitivity.",
+            "The modern analogue revival is not nostalgia: it is an answer. In a market of ever more digital supercars, some choose to put the human back at the centre. And the result, through these corners, is a lesson in balance."
+          ]
+        }
+      },
+      {
+        "slug": "freni-carboceramici-fibra-nuda",
+        "category": "automotive",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Freni carboceramici e fibra nuda: l'ipertecnologia trasferita su strada",
+          "en": "Carbon Ceramics and Raw Weave: Track Hyper-Tech Delivered to the Street"
+        },
+        "excerpt": {
+          "it": "Dalla pista alla strada senza compromessi: il trasferimento tecnologico che porta la Formula 1 nel vostro garage.",
+          "en": "From track to road without compromise: the technology transfer that brings Formula 1 into your garage."
+        },
+        "image_url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "6 min",
+        "published_at": "2026-06-29T09:00:00+00:00",
+        "tags": [
+          "tecnologia",
+          "road cars"
+        ],
+        "body": {
+          "it": [
+            "I dischi carboceramici di ultima generazione discendono direttamente dalla Formula 1: stessa filosofia costruttiva, stesse temperature di esercizio, stessa ossessione per le masse non sospese.",
+            "Il trasferimento tecnologico dalla pista alla strada non è mai stato così diretto. Pinze monoblocco, fibra di carbonio a vista, condotti di raffreddamento disegnati in galleria del vento: la supercar moderna è una monoposto con la targa.",
+            "Resta la domanda di sempre: serve davvero tutta questa tecnologia su strada? Forse no. Ma l'ingegneria non risponde alla domanda 'serve?': risponde alla domanda 'è possibile?'."
+          ],
+          "en": [
+            "The latest-generation carbon-ceramic discs descend directly from Formula 1: same construction philosophy, same operating temperatures, same obsession with unsprung masses.",
+            "The technology transfer from track to road has never been so direct. Monobloc calipers, exposed carbon fibre, wind-tunnel-designed cooling ducts: the modern supercar is a single-seater with a number plate.",
+            "The eternal question remains: is all this technology really needed on the road? Perhaps not. But engineering does not answer 'is it needed?': it answers 'is it possible?'."
+          ]
+        }
+      },
+      {
+        "slug": "onboard-silverstone-telemetria",
+        "category": "video",
+        "kind": "video",
+        "featured": false,
+        "title": {
+          "it": "Onboard Telemetry: giro di qualifica a Silverstone con analisi vettoriale",
+          "en": "Onboard Telemetry: Silverstone Qualifying Lap with Vector Analysis"
+        },
+        "excerpt": {
+          "it": "Ogni curva scomposta in dati: velocità, forze laterali e punti di staccata nel giro più veloce del weekend.",
+          "en": "Every corner broken down into data: speed, lateral forces and braking points on the fastest lap of the weekend."
+        },
+        "image_url": "https://images.unsplash.com/photo-1699138346782-8a8b211c3da2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "12 min",
+        "duration": "12:40",
+        "published_at": "2026-07-06T18:00:00+00:00",
+        "tags": [
+          "onboard",
+          "silverstone"
+        ],
+        "body": {
+          "it": [
+            "Copse, Maggotts, Becketts: tre curve, tre verità. Nel nostro onboard con telemetria vettoriale, ogni traiettoria di Silverstone viene scomposta in velocità, forze laterali e punti di staccata.",
+            "Il dato che sorprende di più? La differenza tra un buon giro e un grande giro non si misura nelle curve veloci, ma nei 40 metri di staccata prima della chicane finale.",
+            "Guardate il video con attenzione: nel grafico del delta-tempo si legge la storia di un giro che cresce curva dopo curva. La perfezione, a Silverstone, è questione di millimetri e di millisecondi."
+          ],
+          "en": [
+            "Copse, Maggotts, Becketts: three corners, three truths. In our onboard with vector telemetry, every Silverstone line is broken down into speed, lateral forces and braking points.",
+            "The most surprising data point? The difference between a good lap and a great lap is not measured in the fast corners, but in the 40 metres of braking before the final chicane.",
+            "Watch the video carefully: the delta-time graph tells the story of a lap that grows corner after corner. Perfection at Silverstone is a matter of millimetres and milliseconds."
+          ]
+        }
+      },
+      {
+        "slug": "suzuka-night-il-film",
+        "category": "video",
+        "kind": "video",
+        "featured": false,
+        "title": {
+          "it": "Suzuka Night: il film — dietro le quinte del weekend",
+          "en": "Suzuka Night: The Film — Behind the Scenes of the Weekend"
+        },
+        "excerpt": {
+          "it": "Un documentario originale The Room Garage: 24 minuti dentro il box, tra meccanici, ingegneri e la notte giapponese.",
+          "en": "A The Room Garage original documentary: 24 minutes inside the garage, among mechanics, engineers and the Japanese night."
+        },
+        "image_url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "24 min",
+        "duration": "24:10",
+        "published_at": "2026-07-05T20:00:00+00:00",
+        "tags": [
+          "documentario",
+          "suzuka"
+        ],
+        "body": {
+          "it": [
+            "Abbiamo passato una notte intera dentro il box di Suzuka, con le telecamere accese e i microfoni aperti. Ne è nato un documentario che racconta il Gran Premio dalla prospettiva di chi non sale mai sul podio.",
+            "Meccanici che cenano in piedi alle tre del mattino, ingegneri che discutono di pressioni davanti a monitor accesi, piloti che ripassano le traiettorie a occhi chiusi: questa è la vera notte di Suzuka.",
+            "24 minuti senza voce fuori campo, perché certi rumori — l'impatto delle pistole pneumatiche, il ronzio delle coperte termiche — sono già la colonna sonora perfetta."
+          ],
+          "en": [
+            "We spent an entire night inside the Suzuka garage, cameras rolling and microphones open. The result is a documentary that tells the Grand Prix from the perspective of those who never step on the podium.",
+            "Mechanics eating standing up at three in the morning, engineers arguing over pressures in front of glowing monitors, drivers rehearsing lines with their eyes closed: this is the real Suzuka night.",
+            "24 minutes with no voiceover, because certain sounds — the impact of wheel guns, the hum of tyre blankets — are already the perfect soundtrack."
+          ]
+        }
+      },
+      {
+        "slug": "inside-factory-borgo-panigale",
+        "category": "video",
+        "kind": "video",
+        "featured": false,
+        "title": {
+          "it": "Inside the Factory: Borgo Panigale come non l'avete mai vista",
+          "en": "Inside the Factory: Borgo Panigale Like You've Never Seen It"
+        },
+        "excerpt": {
+          "it": "Dalle linee di assemblaggio al reparto corse: il viaggio visivo nel cuore produttivo della velocità italiana.",
+          "en": "From the assembly lines to the racing department: a visual journey into the productive heart of Italian speed."
+        },
+        "image_url": "https://images.unsplash.com/photo-1786712402005-759af56756d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "18 min",
+        "duration": "18:05",
+        "published_at": "2026-07-03T17:00:00+00:00",
+        "tags": [
+          "factory",
+          "documentario"
+        ],
+        "body": {
+          "it": [
+            "Le porte del reparto corse di Borgo Panigale si aprono raramente per le telecamere. Noi ci siamo entrati, e abbiamo raccontato tutto: dalle linee di assemblaggio alle stanze dove nascono le geometrie delle carene.",
+            "Ogni prototipo attraversa decine di mani prima di vedere la pista. In questo documentario seguiamo il percorso completo, dal blocco di alluminio al primo avvio al banco.",
+            "18 minuti dentro la fabbrica della velocità italiana, per capire che la precisione non è un obiettivo: è un'identità."
+          ],
+          "en": [
+            "The doors of the Borgo Panigale racing department rarely open for cameras. We went in, and we told the whole story: from the assembly lines to the rooms where fairing geometries are born.",
+            "Every prototype passes through dozens of hands before it sees the track. In this documentary we follow the complete journey, from the aluminium block to the first fire-up on the bench.",
+            "18 minutes inside the factory of Italian speed, to understand that precision is not a goal: it is an identity."
+          ]
+        }
+      },
+      {
+        "slug": "antonelli-mercedes-campioni-2026",
+        "category": "f1",
+        "kind": "article",
+        "featured": true,
+        "title": {
+          "it": "Kimi Antonelli è campione del mondo: la stagione perfetta della Mercedes",
+          "en": "Kimi Antonelli Is World Champion: Mercedes' Perfect Season"
+        },
+        "excerpt": {
+          "it": "A 20 anni e 68 giorni è il più giovane iridato nella storia della Formula 1. Dieci vittorie, 442 punti e il titolo costruttori conquistato in Brasile: il racconto della doppietta Mercedes, dati e fonti.",
+          "en": "At 20 years and 68 days he is the youngest champion in Formula 1 history. Ten wins, 442 points and a constructors' title clinched in Brazil: the story of the Mercedes double, with data and sources."
+        },
+        "image_url": "https://images.unsplash.com/photo-1706193589333-da530df63ecf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxwb2RpdW0lMjB0cm9waHklMjBjZWxlYnJhdGlvbiUyMHJhY2luZ3xlbnwwfHx8fDE3OTY4OTUzNTl8MA&ixlib=rb-4.1.0&q=85&auto=format&fit=crop&w=1600&h=900",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "6 min",
+        "published_at": "2026-12-10T08:00:00+00:00",
+        "tags": [
+          "antonelli",
+          "mercedes",
+          "campione del mondo",
+          "f1 2026"
+        ],
+        "body": {
+          "it": [
+            "Yas Marina, 6 dicembre 2026. Quando si spegne il semaforo dell'ultimo Gran Premio dell'anno, la classifica dice qualcosa che la Formula 1 non aveva mai scritto: Andrea Kimi Antonelli è campione del mondo a 20 anni e 68 giorni, il più giovane iridato nella storia di questo sport. Al secondo anno nel circus, il pilota di Bologna chiude la stagione con 442 punti e 10 vittorie.",
+            "Il titolo piloti era arrivato già in Messico, con due gare di anticipo. Dietro di lui, Max Verstappen chiude secondo con 341 punti, mentre George Russell completa la festa Mercedes al terzo posto con 294: due frecce d'argento nei primi tre della classifica piloti.",
+            "La doppietta è completa perché il costruttori era stato aritmetico già a San Paolo, in Brasile: la Mercedes chiude con 736 punti, davanti a Ferrari (545), Red Bull (485) e McLaren (484). È il nono titolo costruttori per la Stella, il primo dal 2021, e permette a Toto Wolff di raggiungere Sir Frank Williams come team principal più titolato di sempre.",
+            "Nel primo anno delle nuove regole 2026, tra power unit ibride evolute e aerodinamica attiva, la squadra di Brackley ha interpretato meglio di chiunque il cambiamento. E il 2027 è già cominciato: il paddock è rimasto ad Abu Dhabi per il test post-stagionale, primo assaggio delle nuove gomme Pirelli.",
+            "Fonti: formula1.com, Mercedes-AMG PETRONAS F1 Team, motorsport.com, crash.net — dati aggiornati al 10 dicembre 2026."
+          ],
+          "en": [
+            "Yas Marina, 6 December 2026. When the lights go out on the final Grand Prix of the year, the standings say something Formula 1 had never written before: Andrea Kimi Antonelli is World Champion at 20 years and 68 days, the youngest title winner in the history of the sport. In just his second season, the Bologna-born driver closes the year with 442 points and 10 victories.",
+            "The drivers' title had already been sealed in Mexico, with two races to spare. Behind him, Max Verstappen finishes second on 341 points, while George Russell completes the Mercedes party in third on 294: two Silver Arrows in the top three of the drivers' standings.",
+            "The double is complete because the constructors' crown had become mathematical in São Paulo, Brazil: Mercedes closes on 736 points, ahead of Ferrari (545), Red Bull (485) and McLaren (484). It is a ninth constructors' title for the Three-Pointed Star, the first since 2021, and it allows Toto Wolff to draw level with Sir Frank Williams as the most successful team principal ever.",
+            "In the first year of the new 2026 regulations — evolved hybrid power units, active aerodynamics — the Brackley squad interpreted the change better than anyone. And 2027 has already begun: the paddock stayed in Abu Dhabi for the post-season test, a first taste of Pirelli's new tyres.",
+            "Sources: formula1.com, Mercedes-AMG PETRONAS F1 Team, motorsport.com, crash.net — data as of 10 December 2026."
+          ]
+        }
+      },
+      {
+        "slug": "test-abu-dhabi-2026-hadjar",
+        "category": "f1",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Test di Abu Dhabi: Hadjar chiude il 2026 davanti a tutti, guai per la Ferrari",
+          "en": "Abu Dhabi Test: Hadjar Ends 2026 on Top, Trouble for Ferrari"
+        },
+        "excerpt": {
+          "it": "Il test post-stagionale di Yas Marina apre l'era delle gomme 2027: Hadjar il più veloce in 1:24.870, problemi alla power unit Ferrari, 152 giri per Beganovic. Tutti i dati, con le fonti.",
+          "en": "Yas Marina's post-season test opens the 2027 tyre era: Hadjar fastest in 1:24.870, Ferrari power unit problems, 152 laps for Beganovic. All the data, with sources."
+        },
+        "image_url": "https://images.unsplash.com/photo-1700770956485-87150c75ad65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxyYWNlJTIwY2FyJTIwdHJhY2slMjBwaXQlMjBsYW5lfGVufDB8fHx8MTc5Njg5NTM1OXww&ixlib=rb-4.1.0&q=85&auto=format&fit=crop&w=1600&h=900",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "5 min",
+        "published_at": "2026-12-09T17:00:00+00:00",
+        "tags": [
+          "test",
+          "abu dhabi",
+          "pirelli",
+          "f1 2027"
+        ],
+        "body": {
+          "it": [
+            "Due giorni dopo la bandiera a scacchi del Gran Premio di Abu Dhabi, l'8 dicembre Yas Marina si è riempita di nuovo per l'ultimo appuntamento in pista del 2026: il test post-stagionale. Tutte le undici squadre in azione con due vetture ciascuna: una dedicata allo sviluppo delle gomme Pirelli 2027, l'altra al test dei giovani piloti.",
+            "Il più veloce della giornata è stato Isack Hadjar (Red Bull) in 1:24.870. Alle sue spalle Lando Norris (McLaren, 1:25.452), Frederik Vesti (Mercedes, 1:25.476), Ayumu Iwasa (Red Bull, 1:25.506) e Oscar Piastri (McLaren, 1:25.568). Max Verstappen è stato l'unico pilota titolare a saltare completamente l'appuntamento.",
+            "Per Pirelli oltre 14.000 chilometri di raccolta dati sulle mescole 2027, dalla C3 alla sperimentale C6 — quest'ultima penalizzata dalle alte temperature dell'asfalto — in vista dell'omologazione prevista per il 15 dicembre.",
+            "Giornata complicata in casa Ferrari: problemi alla power unit hanno limitato il programma di Charles Leclerc e Lewis Hamilton, fermo a soli 20 giri. Il pilota più attivo è stato invece Dino Beganovic (Ferrari) con 152 giri. Tra i giovani in pista anche Gabriele Minì (Alpine), Freddie Slater (Audi) e Felipe Drugovich (Cadillac).",
+            "Il prossimo appuntamento in pista è già fissato: i test pre-stagionali 2027 in Bahrain, dal 24 al 27 febbraio. Fonti: formula1.com, motorsport.com, Pirelli, Sky Sports F1, racingnews365 — dati aggiornati al 10 dicembre 2026."
+          ],
+          "en": [
+            "Two days after the chequered flag of the Abu Dhabi Grand Prix, on 8 December Yas Marina filled up again for the final on-track appointment of 2026: the post-season test. All eleven teams in action with two cars each — one dedicated to Pirelli's 2027 tyre development programme, the other to the young driver test.",
+            "Fastest of the day was Isack Hadjar (Red Bull) with a 1:24.870. Behind him Lando Norris (McLaren, 1:25.452), Frederik Vesti (Mercedes, 1:25.476), Ayumu Iwasa (Red Bull, 1:25.506) and Oscar Piastri (McLaren, 1:25.568). Max Verstappen was the only race driver to skip the test entirely.",
+            "For Pirelli, more than 14,000 kilometres of data gathered on the 2027 compounds, from C3 to the experimental C6 — the latter limited by high track temperatures — ahead of homologation scheduled for 15 December.",
+            "A difficult day at Ferrari: power unit problems limited the programmes of Charles Leclerc and Lewis Hamilton, who stopped at just 20 laps. The most active driver was Dino Beganovic (Ferrari) with 152 laps. Among the young drivers on track were Gabriele Minì (Alpine), Freddie Slater (Audi) and Felipe Drugovich (Cadillac).",
+            "The next on-track appointment is already set: the 2027 pre-season test in Bahrain, 24–27 February. Sources: formula1.com, motorsport.com, Pirelli, Sky Sports F1, racingnews365 — data as of 10 December 2026."
+          ]
+        }
+      }
+    ],
+    "authors": [
+      {
+        "slug": "la-redazione",
+        "name": "La Redazione",
+        "institutional": true,
+        "role": {
+          "it": "Redazione di The Room Garage",
+          "en": "The Room Garage Editorial Team"
+        },
+        "bio": {
+          "it": "The Room Garage è un brand editoriale autonomo dedicato a Formula 1, motorsport e cultura automotive, parte dell'area SPORT dell'ecosistema CLDIVULGO. I contenuti di questa fase sono firmati collettivamente dalla redazione.",
+          "en": "The Room Garage is an independent editorial brand covering Formula 1, motorsport and automotive culture, part of the SPORT area of the CLDIVULGO ecosystem. Content at this stage is collectively bylined by the editorial team."
+        }
+      }
+    ],
+    "categories": [
+      {
+        "slug": "f1",
+        "label": {
+          "it": "Formula 1",
+          "en": "Formula 1"
+        }
+      },
+      {
+        "slug": "wec",
+        "label": {
+          "it": "WEC / Endurance",
+          "en": "WEC / Endurance"
+        }
+      },
+      {
+        "slug": "rally",
+        "label": {
+          "it": "Rally",
+          "en": "Rally"
+        }
+      },
+      {
+        "slug": "formule-minori",
+        "label": {
+          "it": "Formule Minori",
+          "en": "Junior Formulae"
+        }
+      },
+      {
+        "slug": "motogp",
+        "label": {
+          "it": "MotoGP",
+          "en": "MotoGP"
+        }
+      },
+      {
+        "slug": "motobike",
+        "label": {
+          "it": "Motobike",
+          "en": "Motobike"
+        }
+      },
+      {
+        "slug": "automotive",
+        "label": {
+          "it": "Automotive",
+          "en": "Automotive"
+        }
+      },
+      {
+        "slug": "video",
+        "label": {
+          "it": "Garage Cinema",
+          "en": "Garage Cinema"
+        }
+      }
+    ],
+    "ticker": [
+      {
+        "it": "F1 — Kimi Antonelli è campione del mondo 2026: doppietta iridata Mercedes",
+        "en": "F1 — Kimi Antonelli is the 2026 World Champion: Mercedes championship double"
+      },
+      {
+        "it": "F1 — Test di Abu Dhabi: Hadjar il più veloce, i dati del test gomme 2027",
+        "en": "F1 — Abu Dhabi test: Hadjar fastest, 2027 tyre test data"
+      },
+      {
+        "it": "SUZUKA — Il dossier sull'effetto suolo è online",
+        "en": "SUZUKA — Our ground-effect dossier is live"
+      },
+      {
+        "it": "F1 — Guerra di telemetrie: il dossier sui cordoli è online",
+        "en": "F1 — Telemetry Wars: the kerb dossier is live"
+      },
+      {
+        "it": "MOTOGP — 64 gradi di piega: la fisica dell'avantreno",
+        "en": "MOTOGP — 64 degrees of lean: front-end physics"
+      },
+      {
+        "it": "WEC — Le Mans: l'alba a Tertre Rouge, il nostro racconto",
+        "en": "WEC — Le Mans: dawn at Tertre Rouge, our story"
+      },
+      {
+        "it": "THE PADDOCK DISPATCH — Ogni giovedì sera, in anteprima",
+        "en": "THE PADDOCK DISPATCH — Every Thursday evening, first"
+      }
+    ]
+  },
+  "fallback": {
+    "articles": [
+      {
+        "slug": "dentro-la-notte-di-suzuka",
+        "category": "f1",
+        "kind": "article",
+        "featured": true,
+        "title": {
+          "it": "Dentro la notte di Suzuka: il limite invisibile dell'aerodinamica a effetto suolo",
+          "en": "Inside the Suzuka Night: The Invisible Edge of Ground-Effect Aero"
+        },
+        "excerpt": {
+          "it": "Sotto i riflettori dello scenario più tecnico del calendario, l'effetto suolo torna a dettare legge. Un'analisi esclusiva tra flussi, porpoising e il coraggio di chi affronta la 130R in pieno.",
+          "en": "Under the lights of the calendar's most technical stage, ground effect writes the rules again. An exclusive analysis of airflow, porpoising and the bravery it takes to stay flat through 130R."
+        },
+        "image_url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "8 min",
+        "published_at": "2026-07-07T09:00:00+00:00"
+      },
+      {
+        "slug": "guerra-di-telemetrie",
+        "category": "f1",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Guerra di telemetrie: come i micro-dati dei cordoli decidono una qualifica",
+          "en": "Telemetry Wars: How Kerb Micro-Data Decides a Qualifying Lap"
+        },
+        "excerpt": {
+          "it": "Millesimi raccolti a 300 km/h. Dentro la battaglia invisibile dei sensori che trasforma un cordolo in un vantaggio da pole position.",
+          "en": "Thousandths captured at 300 km/h. Inside the invisible sensor battle that turns a kerb into a pole-position advantage."
+        },
+        "image_url": "https://images.unsplash.com/photo-1614949194403-9602bdc14a3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "6 min",
+        "published_at": "2026-07-06T15:30:00+00:00"
+      },
+      {
+        "slug": "monza-2026-power-unit",
+        "category": "f1",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Monza 2026: il futuro delle Power Unit tra sostenibilità e decibel perduti",
+          "en": "Monza 2026: The Power Unit Future Between Green Fuels and Lost Decibels"
+        },
+        "excerpt": {
+          "it": "Il tempio della velocità si interroga sulla nuova era ibrida. Cosa guadagna lo spettacolo e cosa rischia di perdere per sempre.",
+          "en": "The temple of speed questions the new hybrid era. What the show gains, and what it risks losing forever."
+        },
+        "image_url": "https://images.unsplash.com/photo-1632726144626-6f6a8876e35d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "7 min",
+        "published_at": "2026-07-05T10:00:00+00:00"
+      },
+      {
+        "slug": "64-gradi-di-piega",
+        "category": "motogp",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "64 gradi di piega: la fisica dell'avantreno moderno in MotoGP",
+          "en": "64 Degrees of Lean: Modern MotoGP Front-End Physics Decoded"
+        },
+        "excerpt": {
+          "it": "Oltre il limite dell'aderenza: come gomme, elettronica e coraggio umano riscrivono ogni weekend le leggi della fisica.",
+          "en": "Beyond the limit of grip: how tyres, electronics and human bravery rewrite the laws of physics every weekend."
+        },
+        "image_url": "https://images.unsplash.com/photo-1775433379532-f5a103022889?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "9 min",
+        "published_at": "2026-07-04T12:00:00+00:00"
+      },
+      {
+        "slug": "duelli-ultimo-centimetro",
+        "category": "motogp",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Duelli all'ultimo centimetro: l'aerodinamica delle ali sulle due ruote",
+          "en": "Wheel-to-Wheel Duels: Aerodynamic Wings on Two Wheels"
+        },
+        "excerpt": {
+          "it": "Appendici sempre più estreme, carichi sempre più spinti. La MotoGP interroga i propri limiti tra spettacolo e sicurezza.",
+          "en": "Ever more extreme winglets, ever higher loads. MotoGP questions its own limits between spectacle and safety."
+        },
+        "image_url": "https://images.unsplash.com/photo-1775433415596-d2df33bd67b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "5 min",
+        "published_at": "2026-07-03T09:30:00+00:00"
+      },
+      {
+        "slug": "paddock-borgo-panigale",
+        "category": "motogp",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Nel paddock di Borgo Panigale: anatomia di un prototipo campione del mondo",
+          "en": "Inside the Borgo Panigale Paddock: Anatomy of a Championship Prototype"
+        },
+        "excerpt": {
+          "it": "Accesso esclusivo dove nasce la velocità italiana: carbonio, ossessione per il dettaglio e la cultura della corsa.",
+          "en": "Exclusive access to where Italian speed is born: carbon fibre, obsession with detail and racing culture."
+        },
+        "image_url": "https://images.unsplash.com/photo-1786712402005-759af56756d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "10 min",
+        "published_at": "2026-07-02T14:00:00+00:00"
+      },
+      {
+        "slug": "le-mans-alba-tertre-rouge",
+        "category": "wec",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "24 Ore di Le Mans: l'alba a Tertre Rouge, quando la volontà vince la fatica",
+          "en": "24 Hours of Le Mans: Dawn at Tertre Rouge, When Willpower Defeats Fatigue"
+        },
+        "excerpt": {
+          "it": "Alle 5:47 del mattino la corsa cambia volto. Il racconto della notte più lunga del motorsport, tra fari, nebbia e resistenza umana.",
+          "en": "At 5:47 in the morning the race changes face. The story of motorsport's longest night, through headlights, mist and human endurance."
+        },
+        "image_url": "https://images.unsplash.com/photo-1766867517823-5771153d79c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "11 min",
+        "published_at": "2026-07-01T08:00:00+00:00"
+      },
+      {
+        "slug": "goodwood-rinascita-analogico",
+        "category": "automotive",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Guida pura nella nebbia di Goodwood: la rinascita dell'analogico moderno",
+          "en": "Pure Driving in the Goodwood Mist: The Modern Analogue Revival"
+        },
+        "excerpt": {
+          "it": "Tre pedali, un volante sottile, nessun filtro. Il nostro dossier sul ritorno delle supercar che rimettono l'uomo al centro.",
+          "en": "Three pedals, a thin steering wheel, no filters. Our dossier on the return of supercars that put the driver back at the centre."
+        },
+        "image_url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "8 min",
+        "published_at": "2026-06-30T11:00:00+00:00",
+        "stats": {
+          "power": "640 CV",
+          "weight": "1.295 kg",
+          "accel": "3,1 s",
+          "sound": "98 dB"
+        }
+      },
+      {
+        "slug": "freni-carboceramici-fibra-nuda",
+        "category": "automotive",
+        "kind": "article",
+        "featured": false,
+        "title": {
+          "it": "Freni carboceramici e fibra nuda: l'ipertecnologia trasferita su strada",
+          "en": "Carbon Ceramics and Raw Weave: Track Hyper-Tech Delivered to the Street"
+        },
+        "excerpt": {
+          "it": "Dalla pista alla strada senza compromessi: il trasferimento tecnologico che porta la Formula 1 nel vostro garage.",
+          "en": "From track to road without compromise: the technology transfer that brings Formula 1 into your garage."
+        },
+        "image_url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "6 min",
+        "published_at": "2026-06-29T09:00:00+00:00"
+      },
+      {
+        "slug": "onboard-silverstone-telemetria",
+        "category": "video",
+        "kind": "video",
+        "featured": false,
+        "title": {
+          "it": "Onboard Telemetry: giro di qualifica a Silverstone con analisi vettoriale",
+          "en": "Onboard Telemetry: Silverstone Qualifying Lap with Vector Analysis"
+        },
+        "excerpt": {
+          "it": "Ogni curva scomposta in dati: velocità, forze laterali e punti di staccata nel giro più veloce del weekend.",
+          "en": "Every corner broken down into data: speed, lateral forces and braking points on the fastest lap of the weekend."
+        },
+        "image_url": "https://images.unsplash.com/photo-1699138346782-8a8b211c3da2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "12 min",
+        "duration": "12:40",
+        "published_at": "2026-07-06T18:00:00+00:00"
+      },
+      {
+        "slug": "suzuka-night-il-film",
+        "category": "video",
+        "kind": "video",
+        "featured": false,
+        "title": {
+          "it": "Suzuka Night: il film — dietro le quinte del weekend",
+          "en": "Suzuka Night: The Film — Behind the Scenes of the Weekend"
+        },
+        "excerpt": {
+          "it": "Un documentario originale The Room Garage: 24 minuti dentro il box, tra meccanici, ingegneri e la notte giapponese.",
+          "en": "A The Room Garage original documentary: 24 minutes inside the garage, among mechanics, engineers and the Japanese night."
+        },
+        "image_url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "24 min",
+        "duration": "24:10",
+        "published_at": "2026-07-05T20:00:00+00:00"
+      },
+      {
+        "slug": "inside-factory-borgo-panigale",
+        "category": "video",
+        "kind": "video",
+        "featured": false,
+        "title": {
+          "it": "Inside the Factory: Borgo Panigale come non l'avete mai vista",
+          "en": "Inside the Factory: Borgo Panigale Like You've Never Seen It"
+        },
+        "excerpt": {
+          "it": "Dalle linee di assemblaggio al reparto corse: il viaggio visivo nel cuore produttivo della velocità italiana.",
+          "en": "From the assembly lines to the racing department: a visual journey into the productive heart of Italian speed."
+        },
+        "image_url": "https://images.unsplash.com/photo-1786712402005-759af56756d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+        "author": "La Redazione",
+        "author_role": {
+          "it": "The Room Garage",
+          "en": "The Room Garage"
+        },
+        "read_time": "18 min",
+        "duration": "18:05",
+        "published_at": "2026-07-03T17:00:00+00:00"
+      }
+    ],
+    "ticker": [
+      {
+        "it": "SUZUKA — Il dossier sull'effetto suolo è online",
+        "en": "SUZUKA — Our ground-effect dossier is live"
+      },
+      {
+        "it": "F1 — Guerra di telemetrie: il dossier sui cordoli è online",
+        "en": "F1 — Telemetry Wars: the kerb dossier is live"
+      },
+      {
+        "it": "MOTOGP — 64 gradi di piega: la fisica dell'avantreno",
+        "en": "MOTOGP — 64 degrees of lean: front-end physics"
+      },
+      {
+        "it": "WEC — Le Mans: l'alba a Tertre Rouge, il nostro racconto",
+        "en": "WEC — Le Mans: dawn at Tertre Rouge, our story"
+      },
+      {
+        "it": "GARAGE CINEMA — Onboard Silverstone con telemetria vettoriale",
+        "en": "GARAGE CINEMA — Silverstone onboard with vector telemetry"
+      },
+      {
+        "it": "THE PADDOCK DISPATCH — Ogni giovedì sera, in anteprima",
+        "en": "THE PADDOCK DISPATCH — Every Thursday evening, first"
+      }
+    ],
+    "authors": [
+      {
+        "slug": "la-redazione",
+        "name": "La Redazione",
+        "institutional": true,
+        "role": {
+          "it": "Redazione di The Room Garage",
+          "en": "The Room Garage Editorial Team"
+        },
+        "bio": {
+          "it": "The Room Garage è un brand editoriale autonomo dedicato a Formula 1, motorsport e cultura automotive, parte dell'area SPORT dell'ecosistema CLDIVULGO. I contenuti di questa fase sono firmati collettivamente dalla redazione.",
+          "en": "The Room Garage is an independent editorial brand covering Formula 1, motorsport and automotive culture, part of the SPORT area of the CLDIVULGO ecosystem. Content at this stage is collectively bylined by the editorial team."
+        }
+      }
+    ]
+  },
+  "seed_only_slugs": [
+    "antonelli-mercedes-campioni-2026",
+    "test-abu-dhabi-2026-hadjar"
+  ],
+  "photos": [
+    {
+      "url": "https://images.unsplash.com/photo-1614949194403-9602bdc14a3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1614949194403-9602bdc14a3a",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "guerra-di-telemetrie"
+      ],
+      "fallback_slugs": [
+        "guerra-di-telemetrie"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1617814076367-b759c7d7e738",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "goodwood-rinascita-analogico"
+      ],
+      "fallback_slugs": [
+        "goodwood-rinascita-analogico"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxzdXBlcmNhciUyMG5pZ2h0JTIwdHJhY2t8ZW58MHx8fHwxNzkxNDUwNTg2fDA&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1618843479313-40f8afb4b4d8",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "freni-carboceramici-fibra-nuda"
+      ],
+      "fallback_slugs": [
+        "freni-carboceramici-fibra-nuda"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1632726144626-6f6a8876e35d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwzfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1632726144626-6f6a8876e35d",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "monza-2026-power-unit"
+      ],
+      "fallback_slugs": [
+        "monza-2026-power-unit"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1642680096242-0f65edd6f11f",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "dentro-la-notte-di-suzuka",
+        "suzuka-night-il-film"
+      ],
+      "fallback_slugs": [
+        "dentro-la-notte-di-suzuka",
+        "suzuka-night-il-film"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1642680096242-0f65edd6f11f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85&w=1200&h=630&fit=crop",
+      "cdn_id": "photo-1642680096242-0f65edd6f11f",
+      "references": [
+        "frontend/public/index.html"
+      ],
+      "seed_slugs": [],
+      "fallback_slugs": [],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1699138346782-8a8b211c3da2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwxfHxmb3JtdWxhJTIwMSUyMHJhY2UlMjBjYXIlMjBuaWdodHxlbnwwfHx8fDE3OTE0NTA1MzJ8MA&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1699138346782-8a8b211c3da2",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "onboard-silverstone-telemetria"
+      ],
+      "fallback_slugs": [
+        "onboard-silverstone-telemetria"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1700770956485-87150c75ad65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxyYWNlJTIwY2FyJTIwdHJhY2slMjBwaXQlMjBsYW5lfGVufDB8fHx8MTc5Njg5NTM1OXww&ixlib=rb-4.1.0&q=85&auto=format&fit=crop&w=1600&h=900",
+      "cdn_id": "photo-1700770956485-87150c75ad65",
+      "references": [
+        "backend/seed_data.py",
+        "design_guidelines.json"
+      ],
+      "seed_slugs": [
+        "test-abu-dhabi-2026-hadjar"
+      ],
+      "fallback_slugs": [],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1706193589333-da530df63ecf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxwb2RpdW0lMjB0cm9waHklMjBjZWxlYnJhdGlvbiUyMHJhY2luZ3xlbnwwfHx8fDE3OTY4OTUzNTl8MA&ixlib=rb-4.1.0&q=85&auto=format&fit=crop&w=1600&h=900",
+      "cdn_id": "photo-1706193589333-da530df63ecf",
+      "references": [
+        "backend/seed_data.py",
+        "design_guidelines.json"
+      ],
+      "seed_slugs": [
+        "antonelli-mercedes-campioni-2026"
+      ],
+      "fallback_slugs": [],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1766867517823-5771153d79c9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1766867517823-5771153d79c9",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "le-mans-alba-tertre-rouge"
+      ],
+      "fallback_slugs": [
+        "le-mans-alba-tertre-rouge"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1775433379532-f5a103022889?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1775433379532-f5a103022889",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "64-gradi-di-piega"
+      ],
+      "fallback_slugs": [
+        "64-gradi-di-piega"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1775433415596-d2df33bd67b3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1775433415596-d2df33bd67b3",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "duelli-ultimo-centimetro"
+      ],
+      "fallback_slugs": [
+        "duelli-ultimo-centimetro"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1786712402005-759af56756d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxtb3RvZ3AlMjBtb3RvcmN5Y2xlJTIwcmFjZSUyMHRyYWNrfGVufDB8fHx8MTc5MTQ1MDUzM3ww&ixlib=rb-4.1.0&q=85",
+      "cdn_id": "photo-1786712402005-759af56756d2",
+      "references": [
+        "backend/seed_data.py",
+        "frontend/src/data/fallback.js"
+      ],
+      "seed_slugs": [
+        "paddock-borgo-panigale",
+        "inside-factory-borgo-panigale"
+      ],
+      "fallback_slugs": [
+        "paddock-borgo-panigale",
+        "inside-factory-borgo-panigale"
+      ],
+      "provider": "Unsplash",
+      "provider_license_url": "https://unsplash.com/license",
+      "photo_page": null,
+      "photographer": null,
+      "rights_evidence": null,
+      "status": "pending_permission"
+    }
+  ],
+  "visual_source_sha256": {
+    "design_guidelines.json": "a0027c3507a03b033eb51991931cc5e9667baeb8e47fb5f3daf523aea0fcab44",
+    "frontend/components.json": "73e1334afce0f20f01500532e3b63a7cc36238d8a05addef40c476fadf9dc349",
+    "frontend/craco.config.js": "f0ee3155ceb0b14e6cc60d64cb2b2dc107f49417860891f0bdeb72a9342f597c",
+    "frontend/jsconfig.json": "696e14c6f246163a299d7ce3bd1003d52bc0fd4d97629ca468fbd38e8fe1f72f",
+    "frontend/package.json": "cd06cedc0207d060aa881c53879699ed8b6d45b9167077025480e2e9a2efe0a2",
+    "frontend/postcss.config.js": "251ecddd4672c9cf467547e3dc535de00ad2129df26e7e7ae728fa4e5ac45fc5",
+    "frontend/public/favicon.svg": "e534522233e1536712a15daab4bfdae2cf596d4d4fe3272a8e62ca29e544ab64",
+    "frontend/public/index.html": "7d469063f76b2d9eacd7259b13d68c1ac7c57b1239324797492f4878591def34",
+    "frontend/public/llms.txt": "8048d5780193bdbe6c773ffa9a96b1d4d9e87ad127392d15d0bc21877e5077c3",
+    "frontend/public/robots.txt": "cb52e8363167d0d724b396fdf8f96c9a79c7fdba9e9025af6052ef536895155c",
+    "frontend/public/sitemap.xml": "feeedef3a15dbae059bb284fcb0499694ca24b0daeb98c2f5b3e06e6807553e2",
+    "frontend/src/App.css": "e3687f5b010fb3417cd7cff293d77b69a6dddae0585f1bc1f82d4228605ac713",
+    "frontend/src/App.js": "eb734e2aac66e84601396de85be8d9d5614b515b257a20f7af5ffbdfec9400e6",
+    "frontend/src/components/ArticleCard.jsx": "a7ec1dc5c476e500a4ba7ac480738439869b457f80497c443af45723f5068f80",
+    "frontend/src/components/AutomotiveSection.jsx": "d779dac9bbe38d585e69e0fe0f6842827478846689caba022f5636bf7b511a23",
+    "frontend/src/components/Breadcrumb.jsx": "e5ab6cf19a9f2d64c99ca2a0034417c74aa50ff4d79e29781ba969f9e0f37dbe",
+    "frontend/src/components/ChampionshipPanel.jsx": "c595d519f7065b2c1df6f4160b6e80e21fd99ad01425db6765f99680856e356e",
+    "frontend/src/components/F1Section.jsx": "7bba2d2dd592b7831fbaac25d731019cfa910cabe7117fbe74ec2307527430b0",
+    "frontend/src/components/Footer.jsx": "427766fb7a401e5c865e35972ee56860bdf370aee29e3789e4b829fd40bb5516",
+    "frontend/src/components/Hero.jsx": "9f57f39ed89968fb522d73f2e0315416f8a5b08fddd5998c89903cd9c61273a4",
+    "frontend/src/components/LatestGrid.jsx": "8c44782ffa79ad5858e9e1876c134820a39db0f5d48298b679672d2bcdd4c98b",
+    "frontend/src/components/Logo.jsx": "7a5e40c3208ef828814a8858a5639d40824c3707d1d42c8593c67f49eae02755",
+    "frontend/src/components/Masthead.jsx": "5ce49eb4ef3dec7ee2494977d7ee6492c17382eeb65c9112794a488883cab3e4",
+    "frontend/src/components/MotorsportSection.jsx": "687942a8b4ed522842db204c0881b9ba1a87a03a355e23084a3c86f131670e68",
+    "frontend/src/components/Newsletter.jsx": "c1dc8b291d26f9cb1231430fbd963e28f941b1f8c4b2a7e8c818bc6172d78523",
+    "frontend/src/components/RaceCalendar.jsx": "ff6860f33c53fb2d134eeeab3c018498662de7b65f664eda4dba9255cff7a8ce",
+    "frontend/src/components/Reveal.jsx": "aad1b079cbaa9d86b5582b488eec3381d1e5011f4df10c4d453d91f866b210c6",
+    "frontend/src/components/Seo.jsx": "ceeb5bd857a52c5bd8925950000fdc5f5a777adb02751301ec523b3d92349fca",
+    "frontend/src/components/ShareButtons.jsx": "494aefc831c34c7a05aed477866c8b8ed69e7406b57cc109a03f36cb5f6db238",
+    "frontend/src/components/Ticker.jsx": "da5a69ab9c0cb717199162b385307e1a2df4f04544fe7f628d0de69b42ca914e",
+    "frontend/src/components/VideoStrip.jsx": "37b7efc9276c48930ae7eb0ff82e426110e730777930a587252db9048cdf6ced",
+    "frontend/src/components/ui/accordion.jsx": "b47533b3783b8149550b8481e4ae93d54bdcbc51d434793c176b0aec5558ee1c",
+    "frontend/src/components/ui/alert-dialog.jsx": "a20098cdc2eb2b5915575d3f0fb7a3e8e6c1035c7eef77144f3fc389e0fdbda0",
+    "frontend/src/components/ui/alert.jsx": "c5baf27fb6a4bf130236fa0f336c21084fee192e8215bb6b20c87436c27f3b38",
+    "frontend/src/components/ui/aspect-ratio.jsx": "08b0aa0b05efc573c7d63363c03e83d4b101bfeb54140764e96ddea30659cfcc",
+    "frontend/src/components/ui/avatar.jsx": "dc91f6b15da007904343e580ceeccc58fba37f8c207e12b1edd3057820805475",
+    "frontend/src/components/ui/badge.jsx": "380dcda78ff8fdd80c82b89cb7dd38ffd84c355735fc8f16300ff647e15988aa",
+    "frontend/src/components/ui/breadcrumb.jsx": "bb43d4d07119e0cf1a458feac2c9cfb3946b33813b12e11e576d9eb7dcddf189",
+    "frontend/src/components/ui/button.jsx": "e933a3f77c7ed8bf7186ca1fc049b940bd1e80e75b34eb9853dbb9fae7af9a47",
+    "frontend/src/components/ui/calendar.jsx": "235b31ac855e8a373d683c1175f14afb065ee3f00a0f4b19e89311665e0934ea",
+    "frontend/src/components/ui/card.jsx": "8ab6f42e722e9c51752ce2f14aabb2696bddc0b6818041fb8f313f670955c2c4",
+    "frontend/src/components/ui/carousel.jsx": "62842d0a01459ffd8d9a83b0e5a34b8cc639eb2d06a7076c8488b7ac56864cdd",
+    "frontend/src/components/ui/checkbox.jsx": "b0260cb7767493d8273f5def1b7d32e844d068db5f5760258d333ae6ad88f0d8",
+    "frontend/src/components/ui/collapsible.jsx": "6f5be8ba164c177759bf63cc25ad4d49391f162f6784ba624d72e5d5c0c0dde2",
+    "frontend/src/components/ui/command.jsx": "c1cc8d4ba2b7cc890ffa45c4e5bfc8a1e647f6dd859e9057cb7fedd6621a5e1d",
+    "frontend/src/components/ui/context-menu.jsx": "46884050ac738ba6f7324425fa491f9b79140d27571318cf4473ddedcdc7b8c6",
+    "frontend/src/components/ui/dialog.jsx": "29dc317ccbb946ec1f7ce7e60655a39302a430a5e2548559272f0689243c3095",
+    "frontend/src/components/ui/drawer.jsx": "ad946a1e3d6976f5da19f6fbdaa8a65dc96c6cbce926d1a60889ef5ec449e44c",
+    "frontend/src/components/ui/dropdown-menu.jsx": "cbc153dda26fd34a196bffd5cd2f056798c08c46174ee45862da90b248f7aa1d",
+    "frontend/src/components/ui/form.jsx": "68379f589cf2c031104cc39fd944713d611e31e26213be78074eb853e19dbcdf",
+    "frontend/src/components/ui/hover-card.jsx": "d72f4c6169a6cd06b18d279ae31e73b790f7aba6a38c61442952c01e04cc32af",
+    "frontend/src/components/ui/input-otp.jsx": "485ea4a1a4ad29e68ab3671eaccaa7b972b47d266e87f767c6137ccdd0f2d0b7",
+    "frontend/src/components/ui/input.jsx": "7c9f0c756530ae1dbe3b1424f09e32e3f54323826b2f2d817b13c865f96309ad",
+    "frontend/src/components/ui/label.jsx": "37c6425d2a5c798ade4e60f89f86054d703433a8977e12d796de2b5bb4e3d0b7",
+    "frontend/src/components/ui/menubar.jsx": "9d170686eb1c56b5981e7108d6108498009fd55abffa1ae4b89d38b44292788b",
+    "frontend/src/components/ui/navigation-menu.jsx": "5e4efd6acb3836f19205aeca1373da81cf48c35be6fedd62326d704c2ee2a921",
+    "frontend/src/components/ui/pagination.jsx": "1d519fc3ba1c8c6cf7f2d30c98739ecba2fa7af35cbc024d6793785e7a6d65c8",
+    "frontend/src/components/ui/popover.jsx": "d85117f748991afb0bfa60856441ca68883720a4a0eca3b1bd82a6fd685b87b0",
+    "frontend/src/components/ui/progress.jsx": "2d074c6026cd5ca44ef44b9027f267612c39877a7d2eb4a3faa387594c3eb37a",
+    "frontend/src/components/ui/radio-group.jsx": "4e1e8860ca64733614431a9aa1694d430538478e1fa6859b1e6f65348152876b",
+    "frontend/src/components/ui/resizable.jsx": "eec5a9ea2861a3946063586f101d4b3d6615cd8e0a00f2834f80aed3bf0cb2c5",
+    "frontend/src/components/ui/scroll-area.jsx": "3de4bed34be51a940243b0fbf8c6d9324ecb416a91a919d65ca18d15a7ba32a1",
+    "frontend/src/components/ui/select.jsx": "ce8fc0afd10942d8c9466538035d4e4885af55320e465ede930fcdfb0672eaa2",
+    "frontend/src/components/ui/separator.jsx": "2c82247abd573d0f4a93eb259166e3b778365b58c0d18921b4739d5ba4b29e7e",
+    "frontend/src/components/ui/sheet.jsx": "8d2cc6801dd7a47fbacbe2bc78ed6b564dfe12adf188af111bc03a78e5efe2d8",
+    "frontend/src/components/ui/skeleton.jsx": "78dad1ec71e4fc2c0060dd244ee68b2f9e7fc42ae680dab4f310e2ad8f17b741",
+    "frontend/src/components/ui/slider.jsx": "1761bfaa0a06480b76b31511e4a5c24903b407732e027fc11ad615dd3d93a562",
+    "frontend/src/components/ui/sonner.jsx": "20962c4968b5792da4b408680321180f1c9b8f9cf322695d5173c0ef25132b40",
+    "frontend/src/components/ui/switch.jsx": "880e95637cc1d90ef4476f79114afd2fa7b5f6e5da1f49a70e0efc1f84aa0c8a",
+    "frontend/src/components/ui/table.jsx": "301509bb8337184f1b299cb15b8d4f8ec8f0d3bbc17a2ffdf33ff58f7eaa444e",
+    "frontend/src/components/ui/tabs.jsx": "57591bdfb3fa931b06edcf4168b6881a79785c674ad0618003d12cd656072350",
+    "frontend/src/components/ui/textarea.jsx": "6b2c6dd8023a32be3b52af960d7615018488c5601fb05cec97ed76d1141ae2f4",
+    "frontend/src/components/ui/toast.jsx": "1865542d8648bb1207bdf3020393387f0a42ca1f5f9f5a8ffab4bb35598c1c5e",
+    "frontend/src/components/ui/toaster.jsx": "7dd63e25d99c02b93b3868eef5b0c261ecc63b5f5542c4bf7155731ec234ef5d",
+    "frontend/src/components/ui/toggle-group.jsx": "f40062b4037c151c9bba1b5de1ce60c60ce5b4dc6dc24f8efab85b382a3129fb",
+    "frontend/src/components/ui/toggle.jsx": "8c563045f231bfa2ca8cde62085f00c0600fa558a60d8c14ea3a1cb5c9c644c5",
+    "frontend/src/components/ui/tooltip.jsx": "6f5b14ca183b6b4b64427102af2c0773dbde38658a568aaa53ef4de4c7b8045e",
+    "frontend/src/config/site.js": "e2e1382c2a780fb228ae0e2d5900db4e18150af2e0a2f1c1f9a9659f55552766",
+    "frontend/src/constants/testIds/auth.js": "fd8bd503a0a124a853f874d76555636c1548501faf139a76ad24413faa02ff6e",
+    "frontend/src/constants/testIds/home.js": "65d1bcdef92435fd88347449efeb7c64c7213c9f9607ec1b8d19fc537570c649",
+    "frontend/src/constants/testIds/index.js": "656b30b4ca32f3685d11a4860fd0f96a3662db11b8e23f35172275cc3970c88a",
+    "frontend/src/data/fallback.js": "aabd305b76513af5605e4cb6b1cb21878111b2f4e6d1c7bc6081aa588c05a56e",
+    "frontend/src/hooks/use-toast.js": "767e0227c5c9406b5d00e25a57c6d01e9f6e083d36e803ccb0a5e260992a5225",
+    "frontend/src/i18n/LanguageContext.jsx": "541a8f132674d943a042846f52b1be66c65ed7e8d52c518ce28dd739d7b75cea",
+    "frontend/src/index.css": "b8785c25dea727559b6d0d7cb59f0545d98bdb3c52b84336cc3fd4f181a3c45e",
+    "frontend/src/index.js": "134613d942bfe37921682e2c972474b186dfc4f6f6b42dce14c6026067384472",
+    "frontend/src/lib/api.js": "9999cc413a06c10053941ff40bbd8a077caaae87cad2c31d286a3ef2c2ae0d4e",
+    "frontend/src/lib/utils.js": "5ba0ae526d768600bbfb4a4d345c47f6208cb941adbf456de80804a4cf938350",
+    "frontend/src/pages/AboutPage.jsx": "97da7ba7eea78e4d64d269c7737b617b97a43cb675f1a8f6fec88aa1c05f519b",
+    "frontend/src/pages/ArticlePage.jsx": "d356fdf967680f10a98b401326944ab8fe75f6b3406fe321531bcdbdc0f85811",
+    "frontend/src/pages/AuthorPage.jsx": "ce07a143a905afa884dd5ee51931bfa4dbac13ddf62cfc138648b04b9bbd6327",
+    "frontend/src/pages/CategoryPage.jsx": "b6d74dc36bbc0e64e9b307981a789832819424b29da9ebf127ee71ba9cfec3c3",
+    "frontend/src/pages/GrandPrixPage.jsx": "87156ec8b20d622f20e34f04f19f3a69bd6eb44f6c66a268ef944ed9e1cf72fd",
+    "frontend/src/pages/HomePage.jsx": "b18831c6795e085698c98eddf799e4adae0cd79292e0b88f4a5bb93e9c24eae4",
+    "frontend/src/pages/LegalNotesPage.jsx": "e30ad6bf19d3abed88615a9f9ee7380d83c84d9d7f92dfea478332ba983e342a",
+    "frontend/src/pages/NewsroomPage.jsx": "300db2b8ee9f2c90a85fac66cb382cefa9201e3550dff96f43e3fb35fe26e1d4",
+    "frontend/src/pages/PodcastPage.jsx": "767c731be3b8646a0d5487e726c3967333460fd444da30ee6ebff45b02308a75",
+    "frontend/src/pages/PrivacyPage.jsx": "a2c37287861559775445e2c0d1f7b887c95e8bccf006549128ae06f7d5b6c53b",
+    "frontend/src/pages/Season2026Page.jsx": "b65846628ba6011fe46182574622f19c0d7bb4df2044511fedcb8bb342c1fe81",
+    "frontend/tailwind.config.js": "19ff50166bfefc0ecb4d81f601d50b0808d1ba731f6c9a02a6f6ab0c4365211a"
+  },
+  "fonts": {
+    "Barlow Condensed": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt",
+    "Cinzel": "https://github.com/google/fonts/blob/main/ofl/cinzel/OFL.txt",
+    "IBM Plex Mono": "https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt",
+    "Plus Jakarta Sans": "https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt"
+  },
+  "championships": [
+    {
+      "slug": "f1",
+      "name": "Formula 1",
+      "full_name": {
+        "it": "Campionato Mondiale FIA di Formula 1",
+        "en": "FIA Formula 1 World Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "formula1.com",
+        "url": "https://www.formula1.com/en/racing/2026"
+      },
+      "standings_url": null,
+      "next_season": {
+        "season": 2027,
+        "event": {
+          "name": {
+            "it": "GP del Bahrain",
+            "en": "Bahrain GP"
+          },
+          "circuit": "Bahrain International Circuit, Sakhir",
+          "country": "Bahrain",
+          "start": "2027-03-12",
+          "end": "2027-03-14"
+        },
+        "source": {
+          "label": "formula1.com",
+          "url": "https://www.formula1.com/en/racing/2027"
+        }
+      },
+      "events": [
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Albert Park, Melbourne",
+          "country": "Australia",
+          "start": "2026-03-06",
+          "end": "2026-03-08"
+        },
+        {
+          "name": {
+            "it": "GP di Cina",
+            "en": "Chinese GP"
+          },
+          "circuit": "Shanghai International Circuit",
+          "country": "Cina",
+          "start": "2026-03-13",
+          "end": "2026-03-15"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Suzuka",
+          "country": "Giappone",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Miami",
+            "en": "Miami GP"
+          },
+          "circuit": "Miami International Autodrome",
+          "country": "USA",
+          "start": "2026-05-01",
+          "end": "2026-05-03"
+        },
+        {
+          "name": {
+            "it": "GP del Canada",
+            "en": "Canadian GP"
+          },
+          "circuit": "Circuit Gilles Villeneuve, Montréal",
+          "country": "Canada",
+          "start": "2026-05-22",
+          "end": "2026-05-24"
+        },
+        {
+          "name": {
+            "it": "GP di Monaco",
+            "en": "Monaco GP"
+          },
+          "circuit": "Monte Carlo",
+          "country": "Monaco",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-07-03",
+          "end": "2026-07-05"
+        },
+        {
+          "name": {
+            "it": "GP del Belgio",
+            "en": "Belgian GP"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-07-17",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Hungaroring, Budapest",
+          "country": "Ungheria",
+          "start": "2026-07-24",
+          "end": "2026-07-26"
+        },
+        {
+          "name": {
+            "it": "GP d'Olanda",
+            "en": "Dutch GP"
+          },
+          "circuit": "Zandvoort",
+          "country": "Paesi Bassi",
+          "start": "2026-08-21",
+          "end": "2026-08-23"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "GP di Madrid",
+            "en": "Madrid GP"
+          },
+          "circuit": "Madrid",
+          "country": "Spagna",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Azerbaigian",
+            "en": "Azerbaijan GP"
+          },
+          "circuit": "Baku City Circuit",
+          "country": "Azerbaigian",
+          "start": "2026-09-24",
+          "end": "2026-09-26"
+        },
+        {
+          "name": {
+            "it": "GP del Bahrain",
+            "en": "Bahrain GP"
+          },
+          "circuit": "Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP di Singapore",
+            "en": "Singapore GP"
+          },
+          "circuit": "Marina Bay",
+          "country": "Singapore",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP degli Stati Uniti",
+            "en": "United States GP"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP di Città del Messico",
+            "en": "Mexico City GP"
+          },
+          "circuit": "Autódromo Hermanos Rodríguez",
+          "country": "Messico",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP di San Paolo",
+            "en": "São Paulo GP"
+          },
+          "circuit": "Interlagos",
+          "country": "Brasile",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP di Las Vegas",
+            "en": "Las Vegas GP"
+          },
+          "circuit": "Las Vegas Strip Circuit",
+          "country": "USA",
+          "start": "2026-11-19",
+          "end": "2026-11-21"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        },
+        {
+          "name": {
+            "it": "GP di Abu Dhabi",
+            "en": "Abu Dhabi GP"
+          },
+          "circuit": "Yas Marina Circuit",
+          "country": "Emirati Arabi Uniti",
+          "start": "2026-12-04",
+          "end": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "slug": "wec",
+      "name": "WEC",
+      "full_name": {
+        "it": "Campionato Mondiale Endurance FIA",
+        "en": "FIA World Endurance Championship"
+      },
+      "kind": "endurance",
+      "season": 2026,
+      "classes": [
+        "Hypercar",
+        "LMGT3"
+      ],
+      "standings": null,
+      "last_result": null,
+      "class_data": {
+        "Hypercar": {
+          "standings": null,
+          "last_result": null
+        },
+        "LMGT3": {
+          "standings": null,
+          "last_result": null
+        }
+      },
+      "note": null,
+      "source": {
+        "label": "fiawec.com",
+        "url": "https://www.fiawec.com/en/page/official-programme"
+      },
+      "standings_url": "https://www.fia.com/events/world-endurance-championship/season-2026/standings",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "6 Ore di Imola",
+            "en": "6 Hours of Imola"
+          },
+          "circuit": "Autodromo Enzo e Dino Ferrari, Imola",
+          "country": "Italia",
+          "start": "2026-04-17",
+          "end": "2026-04-19"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Spa-Francorchamps",
+            "en": "6 Hours of Spa-Francorchamps"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-05-07",
+          "end": "2026-05-09"
+        },
+        {
+          "name": {
+            "it": "24 Ore di Le Mans",
+            "en": "24 Hours of Le Mans"
+          },
+          "circuit": "Circuit de la Sarthe, Le Mans",
+          "country": "Francia",
+          "start": "2026-06-13",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "6 Ore di San Paolo",
+            "en": "6 Hours of São Paulo"
+          },
+          "circuit": "Interlagos",
+          "country": "Brasile",
+          "start": "2026-07-12",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "Lone Star Le Mans",
+            "en": "Lone Star Le Mans"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-09-06",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Fuji",
+            "en": "6 Hours of Fuji"
+          },
+          "circuit": "Fuji Speedway",
+          "country": "Giappone",
+          "start": "2026-09-25",
+          "end": "2026-09-27"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Barcellona",
+            "en": "6 Hours of Barcelona"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-10-16",
+          "end": "2026-10-18"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Monza",
+            "en": "6 Hours of Monza"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "slug": "wrc",
+      "name": "WRC",
+      "full_name": {
+        "it": "Campionato Mondiale Rally FIA",
+        "en": "FIA World Rally Championship"
+      },
+      "kind": "rally",
+      "season": 2026,
+      "classes": [
+        "Rally1",
+        "WRC2",
+        "WRC3"
+      ],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "fia.com",
+        "url": "https://www.fia.com/events/world-rally-championship/season-2026/fia-world-rally-championship-2026"
+      },
+      "standings_url": "https://www.fia.com/events/world-rally-championship/season-2026/standings",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Rallye Monte-Carlo",
+            "en": "Rallye Monte-Carlo"
+          },
+          "circuit": "Principato di Monaco / Alpi",
+          "country": "Monaco",
+          "start": "2026-01-22",
+          "end": "2026-01-25"
+        },
+        {
+          "name": {
+            "it": "Rally di Svezia",
+            "en": "Rally Sweden"
+          },
+          "circuit": "Umeå",
+          "country": "Svezia",
+          "start": "2026-02-12",
+          "end": "2026-02-15"
+        },
+        {
+          "name": {
+            "it": "Safari Rally Kenya",
+            "en": "Safari Rally Kenya"
+          },
+          "circuit": "Naivasha",
+          "country": "Kenya",
+          "start": "2026-03-12",
+          "end": "2026-03-15"
+        },
+        {
+          "name": {
+            "it": "Rally di Croazia",
+            "en": "Croatia Rally"
+          },
+          "circuit": "Rijeka",
+          "country": "Croazia",
+          "start": "2026-04-09",
+          "end": "2026-04-12"
+        },
+        {
+          "name": {
+            "it": "Rally Isole Canarie",
+            "en": "Rally Islas Canarias"
+          },
+          "circuit": "Gran Canaria",
+          "country": "Spagna",
+          "start": "2026-04-23",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "Rally del Portogallo",
+            "en": "Rally de Portugal"
+          },
+          "circuit": "Matosinhos",
+          "country": "Portogallo",
+          "start": "2026-05-07",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "Rally del Giappone",
+            "en": "Rally Japan"
+          },
+          "circuit": "Toyota City",
+          "country": "Giappone",
+          "start": "2026-05-28",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "Rally dell'Acropoli",
+            "en": "Acropolis Rally Greece"
+          },
+          "circuit": "Loutraki",
+          "country": "Grecia",
+          "start": "2026-06-25",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "Rally d'Estonia",
+            "en": "Rally Estonia"
+          },
+          "circuit": "Tartu",
+          "country": "Estonia",
+          "start": "2026-07-16",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "Rally di Finlandia",
+            "en": "Rally Finland"
+          },
+          "circuit": "Jyväskylä",
+          "country": "Finlandia",
+          "start": "2026-07-30",
+          "end": "2026-08-02"
+        },
+        {
+          "name": {
+            "it": "Rally del Paraguay",
+            "en": "Rally del Paraguay"
+          },
+          "circuit": "Encarnación",
+          "country": "Paraguay",
+          "start": "2026-08-27",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "Rally del Cile",
+            "en": "Rally Chile Biobío"
+          },
+          "circuit": "Concepción",
+          "country": "Cile",
+          "start": "2026-09-10",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "Rally Italia Sardegna",
+            "en": "Rally Italia Sardegna"
+          },
+          "circuit": "Alghero",
+          "country": "Italia",
+          "start": "2026-10-01",
+          "end": "2026-10-04"
+        }
+      ]
+    },
+    {
+      "slug": "motogp",
+      "name": "MotoGP",
+      "full_name": {
+        "it": "Campionato Mondiale MotoGP",
+        "en": "MotoGP World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "motogp.com",
+        "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+      },
+      "standings_url": "https://www.motogp.com/en/world-standing",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "GP di Thailandia",
+            "en": "Thailand GP"
+          },
+          "circuit": "Chang International Circuit, Buriram",
+          "country": "Thailandia",
+          "start": "2026-02-27",
+          "end": "2026-03-01"
+        },
+        {
+          "name": {
+            "it": "GP del Brasile",
+            "en": "Brazilian GP"
+          },
+          "circuit": "Autódromo Internacional Ayrton Senna, Goiânia",
+          "country": "Brasile",
+          "start": "2026-03-20",
+          "end": "2026-03-22"
+        },
+        {
+          "name": {
+            "it": "GP delle Americhe",
+            "en": "GP of the Americas"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-04-24",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "GP di Francia",
+            "en": "French GP"
+          },
+          "circuit": "Le Mans, Bugatti Circuit",
+          "country": "Francia",
+          "start": "2026-05-08",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "GP di Catalogna",
+            "en": "Catalan GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Internazionale del Mugello",
+          "country": "Italia",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Repubblica Ceca",
+            "en": "Czech GP"
+          },
+          "circuit": "Brno Circuit",
+          "country": "Rep. Ceca",
+          "start": "2026-06-19",
+          "end": "2026-06-21"
+        },
+        {
+          "name": {
+            "it": "TT d'Olanda",
+            "en": "Dutch TT"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Germania",
+            "en": "German GP"
+          },
+          "circuit": "Sachsenring",
+          "country": "Germania",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-08-07",
+          "end": "2026-08-09"
+        },
+        {
+          "name": {
+            "it": "GP d'Aragona",
+            "en": "Aragon GP"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-08-28",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "GP di San Marino",
+            "en": "San Marino GP"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "San Marino",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-09-18",
+          "end": "2026-09-20"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Mobility Resort Motegi",
+          "country": "Giappone",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP d'Indonesia",
+            "en": "Indonesian GP"
+          },
+          "circuit": "Pertamina Mandalika Circuit",
+          "country": "Indonesia",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Phillip Island",
+          "country": "Australia",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP della Malesia",
+            "en": "Malaysian GP"
+          },
+          "circuit": "Petronas Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP del Portogallo",
+            "en": "Portuguese GP"
+          },
+          "circuit": "Algarve International Circuit, Portimão",
+          "country": "Portogallo",
+          "start": "2026-11-20",
+          "end": "2026-11-22"
+        },
+        {
+          "name": {
+            "it": "GP di Valencia",
+            "en": "Valencia GP"
+          },
+          "circuit": "Circuit Ricardo Tormo",
+          "country": "Spagna",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "slug": "moto2",
+      "name": "Moto2",
+      "full_name": {
+        "it": "Campionato Mondiale Moto2",
+        "en": "Moto2 World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": {
+        "it": "Gli stessi weekend della MotoGP",
+        "en": "Same weekends as MotoGP"
+      },
+      "source": {
+        "label": "motogp.com",
+        "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+      },
+      "standings_url": "https://www.motogp.com/en/world-standing",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "GP di Thailandia",
+            "en": "Thailand GP"
+          },
+          "circuit": "Chang International Circuit, Buriram",
+          "country": "Thailandia",
+          "start": "2026-02-27",
+          "end": "2026-03-01"
+        },
+        {
+          "name": {
+            "it": "GP del Brasile",
+            "en": "Brazilian GP"
+          },
+          "circuit": "Autódromo Internacional Ayrton Senna, Goiânia",
+          "country": "Brasile",
+          "start": "2026-03-20",
+          "end": "2026-03-22"
+        },
+        {
+          "name": {
+            "it": "GP delle Americhe",
+            "en": "GP of the Americas"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-04-24",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "GP di Francia",
+            "en": "French GP"
+          },
+          "circuit": "Le Mans, Bugatti Circuit",
+          "country": "Francia",
+          "start": "2026-05-08",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "GP di Catalogna",
+            "en": "Catalan GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Internazionale del Mugello",
+          "country": "Italia",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Repubblica Ceca",
+            "en": "Czech GP"
+          },
+          "circuit": "Brno Circuit",
+          "country": "Rep. Ceca",
+          "start": "2026-06-19",
+          "end": "2026-06-21"
+        },
+        {
+          "name": {
+            "it": "TT d'Olanda",
+            "en": "Dutch TT"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Germania",
+            "en": "German GP"
+          },
+          "circuit": "Sachsenring",
+          "country": "Germania",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-08-07",
+          "end": "2026-08-09"
+        },
+        {
+          "name": {
+            "it": "GP d'Aragona",
+            "en": "Aragon GP"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-08-28",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "GP di San Marino",
+            "en": "San Marino GP"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "San Marino",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-09-18",
+          "end": "2026-09-20"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Mobility Resort Motegi",
+          "country": "Giappone",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP d'Indonesia",
+            "en": "Indonesian GP"
+          },
+          "circuit": "Pertamina Mandalika Circuit",
+          "country": "Indonesia",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Phillip Island",
+          "country": "Australia",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP della Malesia",
+            "en": "Malaysian GP"
+          },
+          "circuit": "Petronas Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP del Portogallo",
+            "en": "Portuguese GP"
+          },
+          "circuit": "Algarve International Circuit, Portimão",
+          "country": "Portogallo",
+          "start": "2026-11-20",
+          "end": "2026-11-22"
+        },
+        {
+          "name": {
+            "it": "GP di Valencia",
+            "en": "Valencia GP"
+          },
+          "circuit": "Circuit Ricardo Tormo",
+          "country": "Spagna",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "slug": "moto3",
+      "name": "Moto3",
+      "full_name": {
+        "it": "Campionato Mondiale Moto3",
+        "en": "Moto3 World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": {
+        "it": "Gli stessi weekend della MotoGP",
+        "en": "Same weekends as MotoGP"
+      },
+      "source": {
+        "label": "motogp.com",
+        "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+      },
+      "standings_url": "https://www.motogp.com/en/world-standing",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "GP di Thailandia",
+            "en": "Thailand GP"
+          },
+          "circuit": "Chang International Circuit, Buriram",
+          "country": "Thailandia",
+          "start": "2026-02-27",
+          "end": "2026-03-01"
+        },
+        {
+          "name": {
+            "it": "GP del Brasile",
+            "en": "Brazilian GP"
+          },
+          "circuit": "Autódromo Internacional Ayrton Senna, Goiânia",
+          "country": "Brasile",
+          "start": "2026-03-20",
+          "end": "2026-03-22"
+        },
+        {
+          "name": {
+            "it": "GP delle Americhe",
+            "en": "GP of the Americas"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-04-24",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "GP di Francia",
+            "en": "French GP"
+          },
+          "circuit": "Le Mans, Bugatti Circuit",
+          "country": "Francia",
+          "start": "2026-05-08",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "GP di Catalogna",
+            "en": "Catalan GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Internazionale del Mugello",
+          "country": "Italia",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Repubblica Ceca",
+            "en": "Czech GP"
+          },
+          "circuit": "Brno Circuit",
+          "country": "Rep. Ceca",
+          "start": "2026-06-19",
+          "end": "2026-06-21"
+        },
+        {
+          "name": {
+            "it": "TT d'Olanda",
+            "en": "Dutch TT"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Germania",
+            "en": "German GP"
+          },
+          "circuit": "Sachsenring",
+          "country": "Germania",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-08-07",
+          "end": "2026-08-09"
+        },
+        {
+          "name": {
+            "it": "GP d'Aragona",
+            "en": "Aragon GP"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-08-28",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "GP di San Marino",
+            "en": "San Marino GP"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "San Marino",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-09-18",
+          "end": "2026-09-20"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Mobility Resort Motegi",
+          "country": "Giappone",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP d'Indonesia",
+            "en": "Indonesian GP"
+          },
+          "circuit": "Pertamina Mandalika Circuit",
+          "country": "Indonesia",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Phillip Island",
+          "country": "Australia",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP della Malesia",
+            "en": "Malaysian GP"
+          },
+          "circuit": "Petronas Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP del Portogallo",
+            "en": "Portuguese GP"
+          },
+          "circuit": "Algarve International Circuit, Portimão",
+          "country": "Portogallo",
+          "start": "2026-11-20",
+          "end": "2026-11-22"
+        },
+        {
+          "name": {
+            "it": "GP di Valencia",
+            "en": "Valencia GP"
+          },
+          "circuit": "Circuit Ricardo Tormo",
+          "country": "Spagna",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "slug": "worldsbk",
+      "name": "WorldSBK",
+      "full_name": {
+        "it": "Campionato Mondiale Superbike",
+        "en": "FIM Superbike World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "worldsbk.com",
+        "url": "https://www.worldsbk.com/en/calendar"
+      },
+      "standings_url": "https://www.worldsbk.com/en/standings",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Phillip Island",
+            "en": "Phillip Island"
+          },
+          "circuit": "Phillip Island Grand Prix Circuit",
+          "country": "Australia",
+          "start": "2026-02-20",
+          "end": "2026-02-22"
+        },
+        {
+          "name": {
+            "it": "Portimão",
+            "en": "Portimão"
+          },
+          "circuit": "Autódromo Internacional do Algarve",
+          "country": "Portogallo",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "Assen",
+            "en": "Assen"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-04-17",
+          "end": "2026-04-19"
+        },
+        {
+          "name": {
+            "it": "Balaton Park",
+            "en": "Balaton Park"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-05-01",
+          "end": "2026-05-03"
+        },
+        {
+          "name": {
+            "it": "Most",
+            "en": "Most"
+          },
+          "circuit": "Autodrom Most",
+          "country": "Rep. Ceca",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "Aragón",
+            "en": "Aragón"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "Misano",
+            "en": "Misano"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "Italia",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "Donington",
+            "en": "Donington"
+          },
+          "circuit": "Donington Park",
+          "country": "Regno Unito",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "Magny-Cours",
+            "en": "Magny-Cours"
+          },
+          "circuit": "Circuit de Nevers Magny-Cours",
+          "country": "Francia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "Cremona",
+            "en": "Cremona"
+          },
+          "circuit": "Cremona Circuit",
+          "country": "Italia",
+          "start": "2026-09-25",
+          "end": "2026-09-27"
+        },
+        {
+          "name": {
+            "it": "Estoril",
+            "en": "Estoril"
+          },
+          "circuit": "Circuito do Estoril",
+          "country": "Portogallo",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "Jerez",
+            "en": "Jerez"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-10-16",
+          "end": "2026-10-18"
+        }
+      ]
+    },
+    {
+      "slug": "f2",
+      "name": "Formula 2",
+      "full_name": {
+        "it": "Campionato FIA di Formula 2",
+        "en": "FIA Formula 2 Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "fiaformula2.com",
+        "url": "https://www.fiaformula2.com/Calendar?seasonid=183"
+      },
+      "standings_url": "https://www.fiaformula2.com/en/standings/2026/drivers",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Melbourne",
+            "en": "Melbourne"
+          },
+          "circuit": "Albert Park",
+          "country": "Australia",
+          "start": "2026-03-06",
+          "end": "2026-03-08"
+        },
+        {
+          "name": {
+            "it": "Miami",
+            "en": "Miami"
+          },
+          "circuit": "Miami International Autodrome",
+          "country": "USA",
+          "start": "2026-05-01",
+          "end": "2026-05-03"
+        },
+        {
+          "name": {
+            "it": "Montréal",
+            "en": "Montreal"
+          },
+          "circuit": "Circuit Gilles Villeneuve",
+          "country": "Canada",
+          "start": "2026-05-22",
+          "end": "2026-05-24"
+        },
+        {
+          "name": {
+            "it": "Monte Carlo",
+            "en": "Monte Carlo"
+          },
+          "circuit": "Circuit de Monaco",
+          "country": "Monaco",
+          "start": "2026-06-04",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "Barcellona",
+            "en": "Barcelona"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "Spielberg",
+            "en": "Spielberg"
+          },
+          "circuit": "Red Bull Ring",
+          "country": "Austria",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "Silverstone",
+            "en": "Silverstone"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-07-03",
+          "end": "2026-07-05"
+        },
+        {
+          "name": {
+            "it": "Spa-Francorchamps",
+            "en": "Spa-Francorchamps"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-07-17",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "Budapest",
+            "en": "Budapest"
+          },
+          "circuit": "Hungaroring",
+          "country": "Ungheria",
+          "start": "2026-07-24",
+          "end": "2026-07-26"
+        },
+        {
+          "name": {
+            "it": "Monza",
+            "en": "Monza"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "Madrid",
+            "en": "Madrid"
+          },
+          "circuit": "Madrid",
+          "country": "Spagna",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "Baku",
+            "en": "Baku"
+          },
+          "circuit": "Baku City Circuit",
+          "country": "Azerbaigian",
+          "start": "2026-09-24",
+          "end": "2026-09-26"
+        },
+        {
+          "name": {
+            "it": "Lusail",
+            "en": "Lusail"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        },
+        {
+          "name": {
+            "it": "Yas Marina",
+            "en": "Yas Marina"
+          },
+          "circuit": "Yas Marina Circuit",
+          "country": "Emirati Arabi Uniti",
+          "start": "2026-12-04",
+          "end": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "slug": "f3",
+      "name": "Formula 3",
+      "full_name": {
+        "it": "Campionato FIA di Formula 3",
+        "en": "FIA Formula 3 Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "fiaformula3.com",
+        "url": "https://www.fiaformula3.com/en/racing/2026"
+      },
+      "standings_url": "https://www.fiaformula3.com/en/standings/2026/drivers",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Melbourne",
+            "en": "Melbourne"
+          },
+          "circuit": "Albert Park",
+          "country": "Australia",
+          "start": "2026-03-06",
+          "end": "2026-03-08"
+        },
+        {
+          "name": {
+            "it": "Monte Carlo",
+            "en": "Monte Carlo"
+          },
+          "circuit": "Circuit de Monaco",
+          "country": "Monaco",
+          "start": "2026-06-04",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "Barcellona",
+            "en": "Barcelona"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "Spielberg",
+            "en": "Spielberg"
+          },
+          "circuit": "Red Bull Ring",
+          "country": "Austria",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "Silverstone",
+            "en": "Silverstone"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-07-03",
+          "end": "2026-07-05"
+        },
+        {
+          "name": {
+            "it": "Spa-Francorchamps",
+            "en": "Spa-Francorchamps"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-07-17",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "Budapest",
+            "en": "Budapest"
+          },
+          "circuit": "Hungaroring",
+          "country": "Ungheria",
+          "start": "2026-07-24",
+          "end": "2026-07-26"
+        },
+        {
+          "name": {
+            "it": "Monza",
+            "en": "Monza"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "Madrid",
+            "en": "Madrid"
+          },
+          "circuit": "Madrid",
+          "country": "Spagna",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        }
+      ]
+    },
+    {
+      "slug": "formula-regional",
+      "name": "Formula Regional",
+      "full_name": {
+        "it": "Formula Regional European Championship",
+        "en": "Formula Regional European Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": null,
+      "standings_url": null,
+      "next_season": null,
+      "events": []
+    }
+  ],
+  "routes": [
+    "/",
+    "/redazione",
+    "/chi-siamo",
+    "/podcast",
+    "/stagione-2026",
+    "/note-legali",
+    "/privacy",
+    "/categoria/f1",
+    "/categoria/wec",
+    "/categoria/rally",
+    "/categoria/formule-minori",
+    "/categoria/motogp",
+    "/categoria/motobike",
+    "/categoria/automotive",
+    "/categoria/video",
+    "/autore/la-redazione",
+    "/articolo/dentro-la-notte-di-suzuka",
+    "/articolo/guerra-di-telemetrie",
+    "/articolo/monza-2026-power-unit",
+    "/articolo/64-gradi-di-piega",
+    "/articolo/duelli-ultimo-centimetro",
+    "/articolo/paddock-borgo-panigale",
+    "/articolo/le-mans-alba-tertre-rouge",
+    "/articolo/goodwood-rinascita-analogico",
+    "/articolo/freni-carboceramici-fibra-nuda",
+    "/articolo/onboard-silverstone-telemetria",
+    "/articolo/suzuka-night-il-film",
+    "/articolo/inside-factory-borgo-panigale",
+    "/articolo/antonelli-mercedes-campioni-2026",
+    "/articolo/test-abu-dhabi-2026-hadjar",
+    "/gran-premio/1",
+    "/gran-premio/2",
+    "/gran-premio/3",
+    "/gran-premio/4",
+    "/gran-premio/5",
+    "/gran-premio/6",
+    "/gran-premio/7",
+    "/gran-premio/8",
+    "/gran-premio/9",
+    "/gran-premio/10",
+    "/gran-premio/11",
+    "/gran-premio/12",
+    "/gran-premio/13",
+    "/gran-premio/14",
+    "/gran-premio/15",
+    "/gran-premio/16",
+    "/gran-premio/17",
+    "/gran-premio/18",
+    "/gran-premio/19",
+    "/gran-premio/20",
+    "/gran-premio/21",
+    "/gran-premio/22",
+    "/gran-premio/23"
+  ],
+  "feeds": [
+    "/api/rss.xml",
+    "/api/rss/f1.xml",
+    "/api/rss/motorsport.xml",
+    "/api/rss/automotive.xml",
+    "/api/podcast/feed.xml"
+  ]
+}
