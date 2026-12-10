@@ -1,0 +1,1720 @@
+{
+  "status": "demo",
+  "updated": "2026-12-10",
+  "championships": [
+    {
+      "slug": "f1",
+      "name": "Formula 1",
+      "full_name": {
+        "it": "Campionato Mondiale FIA di Formula 1",
+        "en": "FIA Formula 1 World Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "formula1.com",
+        "url": "https://www.formula1.com/en/racing/2026"
+      },
+      "standings_url": null,
+      "next_season": {
+        "season": 2027,
+        "event": {
+          "name": {
+            "it": "GP del Bahrain",
+            "en": "Bahrain GP"
+          },
+          "circuit": "Bahrain International Circuit, Sakhir",
+          "country": "Bahrain",
+          "start": "2027-03-12",
+          "end": "2027-03-14"
+        },
+        "source": {
+          "label": "formula1.com",
+          "url": "https://www.formula1.com/en/racing/2027"
+        }
+      },
+      "events": [
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Albert Park, Melbourne",
+          "country": "Australia",
+          "start": "2026-03-06",
+          "end": "2026-03-08"
+        },
+        {
+          "name": {
+            "it": "GP di Cina",
+            "en": "Chinese GP"
+          },
+          "circuit": "Shanghai International Circuit",
+          "country": "Cina",
+          "start": "2026-03-13",
+          "end": "2026-03-15"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Suzuka",
+          "country": "Giappone",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Miami",
+            "en": "Miami GP"
+          },
+          "circuit": "Miami International Autodrome",
+          "country": "USA",
+          "start": "2026-05-01",
+          "end": "2026-05-03"
+        },
+        {
+          "name": {
+            "it": "GP del Canada",
+            "en": "Canadian GP"
+          },
+          "circuit": "Circuit Gilles Villeneuve, Montréal",
+          "country": "Canada",
+          "start": "2026-05-22",
+          "end": "2026-05-24"
+        },
+        {
+          "name": {
+            "it": "GP di Monaco",
+            "en": "Monaco GP"
+          },
+          "circuit": "Monte Carlo",
+          "country": "Monaco",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-07-03",
+          "end": "2026-07-05"
+        },
+        {
+          "name": {
+            "it": "GP del Belgio",
+            "en": "Belgian GP"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-07-17",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Hungaroring, Budapest",
+          "country": "Ungheria",
+          "start": "2026-07-24",
+          "end": "2026-07-26"
+        },
+        {
+          "name": {
+            "it": "GP d'Olanda",
+            "en": "Dutch GP"
+          },
+          "circuit": "Zandvoort",
+          "country": "Paesi Bassi",
+          "start": "2026-08-21",
+          "end": "2026-08-23"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "GP di Madrid",
+            "en": "Madrid GP"
+          },
+          "circuit": "Madrid",
+          "country": "Spagna",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Azerbaigian",
+            "en": "Azerbaijan GP"
+          },
+          "circuit": "Baku City Circuit",
+          "country": "Azerbaigian",
+          "start": "2026-09-24",
+          "end": "2026-09-26"
+        },
+        {
+          "name": {
+            "it": "GP del Bahrain",
+            "en": "Bahrain GP"
+          },
+          "circuit": "Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP di Singapore",
+            "en": "Singapore GP"
+          },
+          "circuit": "Marina Bay",
+          "country": "Singapore",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP degli Stati Uniti",
+            "en": "United States GP"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP di Città del Messico",
+            "en": "Mexico City GP"
+          },
+          "circuit": "Autódromo Hermanos Rodríguez",
+          "country": "Messico",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP di San Paolo",
+            "en": "São Paulo GP"
+          },
+          "circuit": "Interlagos",
+          "country": "Brasile",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP di Las Vegas",
+            "en": "Las Vegas GP"
+          },
+          "circuit": "Las Vegas Strip Circuit",
+          "country": "USA",
+          "start": "2026-11-19",
+          "end": "2026-11-21"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        },
+        {
+          "name": {
+            "it": "GP di Abu Dhabi",
+            "en": "Abu Dhabi GP"
+          },
+          "circuit": "Yas Marina Circuit",
+          "country": "Emirati Arabi Uniti",
+          "start": "2026-12-04",
+          "end": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "slug": "wec",
+      "name": "WEC",
+      "full_name": {
+        "it": "Campionato Mondiale Endurance FIA",
+        "en": "FIA World Endurance Championship"
+      },
+      "kind": "endurance",
+      "season": 2026,
+      "classes": [
+        "Hypercar",
+        "LMGT3"
+      ],
+      "standings": null,
+      "last_result": null,
+      "class_data": {
+        "Hypercar": {
+          "standings": null,
+          "last_result": null
+        },
+        "LMGT3": {
+          "standings": null,
+          "last_result": null
+        }
+      },
+      "note": null,
+      "source": {
+        "label": "fiawec.com",
+        "url": "https://www.fiawec.com/en/page/official-programme"
+      },
+      "standings_url": "https://www.fia.com/events/world-endurance-championship/season-2026/standings",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "6 Ore di Imola",
+            "en": "6 Hours of Imola"
+          },
+          "circuit": "Autodromo Enzo e Dino Ferrari, Imola",
+          "country": "Italia",
+          "start": "2026-04-17",
+          "end": "2026-04-19"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Spa-Francorchamps",
+            "en": "6 Hours of Spa-Francorchamps"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-05-07",
+          "end": "2026-05-09"
+        },
+        {
+          "name": {
+            "it": "24 Ore di Le Mans",
+            "en": "24 Hours of Le Mans"
+          },
+          "circuit": "Circuit de la Sarthe, Le Mans",
+          "country": "Francia",
+          "start": "2026-06-13",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "6 Ore di San Paolo",
+            "en": "6 Hours of São Paulo"
+          },
+          "circuit": "Interlagos",
+          "country": "Brasile",
+          "start": "2026-07-12",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "Lone Star Le Mans",
+            "en": "Lone Star Le Mans"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-09-06",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Fuji",
+            "en": "6 Hours of Fuji"
+          },
+          "circuit": "Fuji Speedway",
+          "country": "Giappone",
+          "start": "2026-09-25",
+          "end": "2026-09-27"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Barcellona",
+            "en": "6 Hours of Barcelona"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-10-16",
+          "end": "2026-10-18"
+        },
+        {
+          "name": {
+            "it": "6 Ore di Monza",
+            "en": "6 Hours of Monza"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "slug": "wrc",
+      "name": "WRC",
+      "full_name": {
+        "it": "Campionato Mondiale Rally FIA",
+        "en": "FIA World Rally Championship"
+      },
+      "kind": "rally",
+      "season": 2026,
+      "classes": [
+        "Rally1",
+        "WRC2",
+        "WRC3"
+      ],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "fia.com",
+        "url": "https://www.fia.com/events/world-rally-championship/season-2026/fia-world-rally-championship-2026"
+      },
+      "standings_url": "https://www.fia.com/events/world-rally-championship/season-2026/standings",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Rallye Monte-Carlo",
+            "en": "Rallye Monte-Carlo"
+          },
+          "circuit": "Principato di Monaco / Alpi",
+          "country": "Monaco",
+          "start": "2026-01-22",
+          "end": "2026-01-25"
+        },
+        {
+          "name": {
+            "it": "Rally di Svezia",
+            "en": "Rally Sweden"
+          },
+          "circuit": "Umeå",
+          "country": "Svezia",
+          "start": "2026-02-12",
+          "end": "2026-02-15"
+        },
+        {
+          "name": {
+            "it": "Safari Rally Kenya",
+            "en": "Safari Rally Kenya"
+          },
+          "circuit": "Naivasha",
+          "country": "Kenya",
+          "start": "2026-03-12",
+          "end": "2026-03-15"
+        },
+        {
+          "name": {
+            "it": "Rally di Croazia",
+            "en": "Croatia Rally"
+          },
+          "circuit": "Rijeka",
+          "country": "Croazia",
+          "start": "2026-04-09",
+          "end": "2026-04-12"
+        },
+        {
+          "name": {
+            "it": "Rally Isole Canarie",
+            "en": "Rally Islas Canarias"
+          },
+          "circuit": "Gran Canaria",
+          "country": "Spagna",
+          "start": "2026-04-23",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "Rally del Portogallo",
+            "en": "Rally de Portugal"
+          },
+          "circuit": "Matosinhos",
+          "country": "Portogallo",
+          "start": "2026-05-07",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "Rally del Giappone",
+            "en": "Rally Japan"
+          },
+          "circuit": "Toyota City",
+          "country": "Giappone",
+          "start": "2026-05-28",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "Rally dell'Acropoli",
+            "en": "Acropolis Rally Greece"
+          },
+          "circuit": "Loutraki",
+          "country": "Grecia",
+          "start": "2026-06-25",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "Rally d'Estonia",
+            "en": "Rally Estonia"
+          },
+          "circuit": "Tartu",
+          "country": "Estonia",
+          "start": "2026-07-16",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "Rally di Finlandia",
+            "en": "Rally Finland"
+          },
+          "circuit": "Jyväskylä",
+          "country": "Finlandia",
+          "start": "2026-07-30",
+          "end": "2026-08-02"
+        },
+        {
+          "name": {
+            "it": "Rally del Paraguay",
+            "en": "Rally del Paraguay"
+          },
+          "circuit": "Encarnación",
+          "country": "Paraguay",
+          "start": "2026-08-27",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "Rally del Cile",
+            "en": "Rally Chile Biobío"
+          },
+          "circuit": "Concepción",
+          "country": "Cile",
+          "start": "2026-09-10",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "Rally Italia Sardegna",
+            "en": "Rally Italia Sardegna"
+          },
+          "circuit": "Alghero",
+          "country": "Italia",
+          "start": "2026-10-01",
+          "end": "2026-10-04"
+        }
+      ]
+    },
+    {
+      "slug": "motogp",
+      "name": "MotoGP",
+      "full_name": {
+        "it": "Campionato Mondiale MotoGP",
+        "en": "MotoGP World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "motogp.com",
+        "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+      },
+      "standings_url": "https://www.motogp.com/en/world-standing",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "GP di Thailandia",
+            "en": "Thailand GP"
+          },
+          "circuit": "Chang International Circuit, Buriram",
+          "country": "Thailandia",
+          "start": "2026-02-27",
+          "end": "2026-03-01"
+        },
+        {
+          "name": {
+            "it": "GP del Brasile",
+            "en": "Brazilian GP"
+          },
+          "circuit": "Autódromo Internacional Ayrton Senna, Goiânia",
+          "country": "Brasile",
+          "start": "2026-03-20",
+          "end": "2026-03-22"
+        },
+        {
+          "name": {
+            "it": "GP delle Americhe",
+            "en": "GP of the Americas"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-04-24",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "GP di Francia",
+            "en": "French GP"
+          },
+          "circuit": "Le Mans, Bugatti Circuit",
+          "country": "Francia",
+          "start": "2026-05-08",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "GP di Catalogna",
+            "en": "Catalan GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Internazionale del Mugello",
+          "country": "Italia",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Repubblica Ceca",
+            "en": "Czech GP"
+          },
+          "circuit": "Brno Circuit",
+          "country": "Rep. Ceca",
+          "start": "2026-06-19",
+          "end": "2026-06-21"
+        },
+        {
+          "name": {
+            "it": "TT d'Olanda",
+            "en": "Dutch TT"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Germania",
+            "en": "German GP"
+          },
+          "circuit": "Sachsenring",
+          "country": "Germania",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-08-07",
+          "end": "2026-08-09"
+        },
+        {
+          "name": {
+            "it": "GP d'Aragona",
+            "en": "Aragon GP"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-08-28",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "GP di San Marino",
+            "en": "San Marino GP"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "San Marino",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-09-18",
+          "end": "2026-09-20"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Mobility Resort Motegi",
+          "country": "Giappone",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP d'Indonesia",
+            "en": "Indonesian GP"
+          },
+          "circuit": "Pertamina Mandalika Circuit",
+          "country": "Indonesia",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Phillip Island",
+          "country": "Australia",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP della Malesia",
+            "en": "Malaysian GP"
+          },
+          "circuit": "Petronas Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP del Portogallo",
+            "en": "Portuguese GP"
+          },
+          "circuit": "Algarve International Circuit, Portimão",
+          "country": "Portogallo",
+          "start": "2026-11-20",
+          "end": "2026-11-22"
+        },
+        {
+          "name": {
+            "it": "GP di Valencia",
+            "en": "Valencia GP"
+          },
+          "circuit": "Circuit Ricardo Tormo",
+          "country": "Spagna",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "slug": "moto2",
+      "name": "Moto2",
+      "full_name": {
+        "it": "Campionato Mondiale Moto2",
+        "en": "Moto2 World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": {
+        "it": "Gli stessi weekend della MotoGP",
+        "en": "Same weekends as MotoGP"
+      },
+      "source": {
+        "label": "motogp.com",
+        "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+      },
+      "standings_url": "https://www.motogp.com/en/world-standing",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "GP di Thailandia",
+            "en": "Thailand GP"
+          },
+          "circuit": "Chang International Circuit, Buriram",
+          "country": "Thailandia",
+          "start": "2026-02-27",
+          "end": "2026-03-01"
+        },
+        {
+          "name": {
+            "it": "GP del Brasile",
+            "en": "Brazilian GP"
+          },
+          "circuit": "Autódromo Internacional Ayrton Senna, Goiânia",
+          "country": "Brasile",
+          "start": "2026-03-20",
+          "end": "2026-03-22"
+        },
+        {
+          "name": {
+            "it": "GP delle Americhe",
+            "en": "GP of the Americas"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-04-24",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "GP di Francia",
+            "en": "French GP"
+          },
+          "circuit": "Le Mans, Bugatti Circuit",
+          "country": "Francia",
+          "start": "2026-05-08",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "GP di Catalogna",
+            "en": "Catalan GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Internazionale del Mugello",
+          "country": "Italia",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Repubblica Ceca",
+            "en": "Czech GP"
+          },
+          "circuit": "Brno Circuit",
+          "country": "Rep. Ceca",
+          "start": "2026-06-19",
+          "end": "2026-06-21"
+        },
+        {
+          "name": {
+            "it": "TT d'Olanda",
+            "en": "Dutch TT"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Germania",
+            "en": "German GP"
+          },
+          "circuit": "Sachsenring",
+          "country": "Germania",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-08-07",
+          "end": "2026-08-09"
+        },
+        {
+          "name": {
+            "it": "GP d'Aragona",
+            "en": "Aragon GP"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-08-28",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "GP di San Marino",
+            "en": "San Marino GP"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "San Marino",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-09-18",
+          "end": "2026-09-20"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Mobility Resort Motegi",
+          "country": "Giappone",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP d'Indonesia",
+            "en": "Indonesian GP"
+          },
+          "circuit": "Pertamina Mandalika Circuit",
+          "country": "Indonesia",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Phillip Island",
+          "country": "Australia",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP della Malesia",
+            "en": "Malaysian GP"
+          },
+          "circuit": "Petronas Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP del Portogallo",
+            "en": "Portuguese GP"
+          },
+          "circuit": "Algarve International Circuit, Portimão",
+          "country": "Portogallo",
+          "start": "2026-11-20",
+          "end": "2026-11-22"
+        },
+        {
+          "name": {
+            "it": "GP di Valencia",
+            "en": "Valencia GP"
+          },
+          "circuit": "Circuit Ricardo Tormo",
+          "country": "Spagna",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "slug": "moto3",
+      "name": "Moto3",
+      "full_name": {
+        "it": "Campionato Mondiale Moto3",
+        "en": "Moto3 World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": {
+        "it": "Gli stessi weekend della MotoGP",
+        "en": "Same weekends as MotoGP"
+      },
+      "source": {
+        "label": "motogp.com",
+        "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+      },
+      "standings_url": "https://www.motogp.com/en/world-standing",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "GP di Thailandia",
+            "en": "Thailand GP"
+          },
+          "circuit": "Chang International Circuit, Buriram",
+          "country": "Thailandia",
+          "start": "2026-02-27",
+          "end": "2026-03-01"
+        },
+        {
+          "name": {
+            "it": "GP del Brasile",
+            "en": "Brazilian GP"
+          },
+          "circuit": "Autódromo Internacional Ayrton Senna, Goiânia",
+          "country": "Brasile",
+          "start": "2026-03-20",
+          "end": "2026-03-22"
+        },
+        {
+          "name": {
+            "it": "GP delle Americhe",
+            "en": "GP of the Americas"
+          },
+          "circuit": "Circuit of the Americas, Austin",
+          "country": "USA",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "GP di Spagna",
+            "en": "Spanish GP"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-04-24",
+          "end": "2026-04-26"
+        },
+        {
+          "name": {
+            "it": "GP di Francia",
+            "en": "French GP"
+          },
+          "circuit": "Le Mans, Bugatti Circuit",
+          "country": "Francia",
+          "start": "2026-05-08",
+          "end": "2026-05-10"
+        },
+        {
+          "name": {
+            "it": "GP di Catalogna",
+            "en": "Catalan GP"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "GP d'Italia",
+            "en": "Italian GP"
+          },
+          "circuit": "Autodromo Internazionale del Mugello",
+          "country": "Italia",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "GP d'Ungheria",
+            "en": "Hungarian GP"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-06-05",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "GP di Repubblica Ceca",
+            "en": "Czech GP"
+          },
+          "circuit": "Brno Circuit",
+          "country": "Rep. Ceca",
+          "start": "2026-06-19",
+          "end": "2026-06-21"
+        },
+        {
+          "name": {
+            "it": "TT d'Olanda",
+            "en": "Dutch TT"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "GP di Germania",
+            "en": "German GP"
+          },
+          "circuit": "Sachsenring",
+          "country": "Germania",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "GP di Gran Bretagna",
+            "en": "British GP"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-08-07",
+          "end": "2026-08-09"
+        },
+        {
+          "name": {
+            "it": "GP d'Aragona",
+            "en": "Aragon GP"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-08-28",
+          "end": "2026-08-30"
+        },
+        {
+          "name": {
+            "it": "GP di San Marino",
+            "en": "San Marino GP"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "San Marino",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "GP d'Austria",
+            "en": "Austrian GP"
+          },
+          "circuit": "Red Bull Ring, Spielberg",
+          "country": "Austria",
+          "start": "2026-09-18",
+          "end": "2026-09-20"
+        },
+        {
+          "name": {
+            "it": "GP del Giappone",
+            "en": "Japanese GP"
+          },
+          "circuit": "Mobility Resort Motegi",
+          "country": "Giappone",
+          "start": "2026-10-02",
+          "end": "2026-10-04"
+        },
+        {
+          "name": {
+            "it": "GP d'Indonesia",
+            "en": "Indonesian GP"
+          },
+          "circuit": "Pertamina Mandalika Circuit",
+          "country": "Indonesia",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "GP d'Australia",
+            "en": "Australian GP"
+          },
+          "circuit": "Phillip Island",
+          "country": "Australia",
+          "start": "2026-10-23",
+          "end": "2026-10-25"
+        },
+        {
+          "name": {
+            "it": "GP della Malesia",
+            "en": "Malaysian GP"
+          },
+          "circuit": "Petronas Sepang International Circuit",
+          "country": "Malesia",
+          "start": "2026-10-30",
+          "end": "2026-11-01"
+        },
+        {
+          "name": {
+            "it": "GP del Qatar",
+            "en": "Qatar GP"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-06",
+          "end": "2026-11-08"
+        },
+        {
+          "name": {
+            "it": "GP del Portogallo",
+            "en": "Portuguese GP"
+          },
+          "circuit": "Algarve International Circuit, Portimão",
+          "country": "Portogallo",
+          "start": "2026-11-20",
+          "end": "2026-11-22"
+        },
+        {
+          "name": {
+            "it": "GP di Valencia",
+            "en": "Valencia GP"
+          },
+          "circuit": "Circuit Ricardo Tormo",
+          "country": "Spagna",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "slug": "worldsbk",
+      "name": "WorldSBK",
+      "full_name": {
+        "it": "Campionato Mondiale Superbike",
+        "en": "FIM Superbike World Championship"
+      },
+      "kind": "moto",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "worldsbk.com",
+        "url": "https://www.worldsbk.com/en/calendar"
+      },
+      "standings_url": "https://www.worldsbk.com/en/standings",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Phillip Island",
+            "en": "Phillip Island"
+          },
+          "circuit": "Phillip Island Grand Prix Circuit",
+          "country": "Australia",
+          "start": "2026-02-20",
+          "end": "2026-02-22"
+        },
+        {
+          "name": {
+            "it": "Portimão",
+            "en": "Portimão"
+          },
+          "circuit": "Autódromo Internacional do Algarve",
+          "country": "Portogallo",
+          "start": "2026-03-27",
+          "end": "2026-03-29"
+        },
+        {
+          "name": {
+            "it": "Assen",
+            "en": "Assen"
+          },
+          "circuit": "TT Circuit Assen",
+          "country": "Paesi Bassi",
+          "start": "2026-04-17",
+          "end": "2026-04-19"
+        },
+        {
+          "name": {
+            "it": "Balaton Park",
+            "en": "Balaton Park"
+          },
+          "circuit": "Balaton Park Circuit",
+          "country": "Ungheria",
+          "start": "2026-05-01",
+          "end": "2026-05-03"
+        },
+        {
+          "name": {
+            "it": "Most",
+            "en": "Most"
+          },
+          "circuit": "Autodrom Most",
+          "country": "Rep. Ceca",
+          "start": "2026-05-15",
+          "end": "2026-05-17"
+        },
+        {
+          "name": {
+            "it": "Aragón",
+            "en": "Aragón"
+          },
+          "circuit": "MotorLand Aragón",
+          "country": "Spagna",
+          "start": "2026-05-29",
+          "end": "2026-05-31"
+        },
+        {
+          "name": {
+            "it": "Misano",
+            "en": "Misano"
+          },
+          "circuit": "Misano World Circuit Marco Simoncelli",
+          "country": "Italia",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "Donington",
+            "en": "Donington"
+          },
+          "circuit": "Donington Park",
+          "country": "Regno Unito",
+          "start": "2026-07-10",
+          "end": "2026-07-12"
+        },
+        {
+          "name": {
+            "it": "Magny-Cours",
+            "en": "Magny-Cours"
+          },
+          "circuit": "Circuit de Nevers Magny-Cours",
+          "country": "Francia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "Cremona",
+            "en": "Cremona"
+          },
+          "circuit": "Cremona Circuit",
+          "country": "Italia",
+          "start": "2026-09-25",
+          "end": "2026-09-27"
+        },
+        {
+          "name": {
+            "it": "Estoril",
+            "en": "Estoril"
+          },
+          "circuit": "Circuito do Estoril",
+          "country": "Portogallo",
+          "start": "2026-10-09",
+          "end": "2026-10-11"
+        },
+        {
+          "name": {
+            "it": "Jerez",
+            "en": "Jerez"
+          },
+          "circuit": "Circuito de Jerez – Ángel Nieto",
+          "country": "Spagna",
+          "start": "2026-10-16",
+          "end": "2026-10-18"
+        }
+      ]
+    },
+    {
+      "slug": "f2",
+      "name": "Formula 2",
+      "full_name": {
+        "it": "Campionato FIA di Formula 2",
+        "en": "FIA Formula 2 Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "fiaformula2.com",
+        "url": "https://www.fiaformula2.com/Calendar?seasonid=183"
+      },
+      "standings_url": "https://www.fiaformula2.com/en/standings/2026/drivers",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Melbourne",
+            "en": "Melbourne"
+          },
+          "circuit": "Albert Park",
+          "country": "Australia",
+          "start": "2026-03-06",
+          "end": "2026-03-08"
+        },
+        {
+          "name": {
+            "it": "Miami",
+            "en": "Miami"
+          },
+          "circuit": "Miami International Autodrome",
+          "country": "USA",
+          "start": "2026-05-01",
+          "end": "2026-05-03"
+        },
+        {
+          "name": {
+            "it": "Montréal",
+            "en": "Montreal"
+          },
+          "circuit": "Circuit Gilles Villeneuve",
+          "country": "Canada",
+          "start": "2026-05-22",
+          "end": "2026-05-24"
+        },
+        {
+          "name": {
+            "it": "Monte Carlo",
+            "en": "Monte Carlo"
+          },
+          "circuit": "Circuit de Monaco",
+          "country": "Monaco",
+          "start": "2026-06-04",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "Barcellona",
+            "en": "Barcelona"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "Spielberg",
+            "en": "Spielberg"
+          },
+          "circuit": "Red Bull Ring",
+          "country": "Austria",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "Silverstone",
+            "en": "Silverstone"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-07-03",
+          "end": "2026-07-05"
+        },
+        {
+          "name": {
+            "it": "Spa-Francorchamps",
+            "en": "Spa-Francorchamps"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-07-17",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "Budapest",
+            "en": "Budapest"
+          },
+          "circuit": "Hungaroring",
+          "country": "Ungheria",
+          "start": "2026-07-24",
+          "end": "2026-07-26"
+        },
+        {
+          "name": {
+            "it": "Monza",
+            "en": "Monza"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "Madrid",
+            "en": "Madrid"
+          },
+          "circuit": "Madrid",
+          "country": "Spagna",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        },
+        {
+          "name": {
+            "it": "Baku",
+            "en": "Baku"
+          },
+          "circuit": "Baku City Circuit",
+          "country": "Azerbaigian",
+          "start": "2026-09-24",
+          "end": "2026-09-26"
+        },
+        {
+          "name": {
+            "it": "Lusail",
+            "en": "Lusail"
+          },
+          "circuit": "Lusail International Circuit",
+          "country": "Qatar",
+          "start": "2026-11-27",
+          "end": "2026-11-29"
+        },
+        {
+          "name": {
+            "it": "Yas Marina",
+            "en": "Yas Marina"
+          },
+          "circuit": "Yas Marina Circuit",
+          "country": "Emirati Arabi Uniti",
+          "start": "2026-12-04",
+          "end": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "slug": "f3",
+      "name": "Formula 3",
+      "full_name": {
+        "it": "Campionato FIA di Formula 3",
+        "en": "FIA Formula 3 Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": {
+        "label": "fiaformula3.com",
+        "url": "https://www.fiaformula3.com/en/racing/2026"
+      },
+      "standings_url": "https://www.fiaformula3.com/en/standings/2026/drivers",
+      "next_season": null,
+      "events": [
+        {
+          "name": {
+            "it": "Melbourne",
+            "en": "Melbourne"
+          },
+          "circuit": "Albert Park",
+          "country": "Australia",
+          "start": "2026-03-06",
+          "end": "2026-03-08"
+        },
+        {
+          "name": {
+            "it": "Monte Carlo",
+            "en": "Monte Carlo"
+          },
+          "circuit": "Circuit de Monaco",
+          "country": "Monaco",
+          "start": "2026-06-04",
+          "end": "2026-06-07"
+        },
+        {
+          "name": {
+            "it": "Barcellona",
+            "en": "Barcelona"
+          },
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "country": "Spagna",
+          "start": "2026-06-12",
+          "end": "2026-06-14"
+        },
+        {
+          "name": {
+            "it": "Spielberg",
+            "en": "Spielberg"
+          },
+          "circuit": "Red Bull Ring",
+          "country": "Austria",
+          "start": "2026-06-26",
+          "end": "2026-06-28"
+        },
+        {
+          "name": {
+            "it": "Silverstone",
+            "en": "Silverstone"
+          },
+          "circuit": "Silverstone",
+          "country": "Regno Unito",
+          "start": "2026-07-03",
+          "end": "2026-07-05"
+        },
+        {
+          "name": {
+            "it": "Spa-Francorchamps",
+            "en": "Spa-Francorchamps"
+          },
+          "circuit": "Spa-Francorchamps",
+          "country": "Belgio",
+          "start": "2026-07-17",
+          "end": "2026-07-19"
+        },
+        {
+          "name": {
+            "it": "Budapest",
+            "en": "Budapest"
+          },
+          "circuit": "Hungaroring",
+          "country": "Ungheria",
+          "start": "2026-07-24",
+          "end": "2026-07-26"
+        },
+        {
+          "name": {
+            "it": "Monza",
+            "en": "Monza"
+          },
+          "circuit": "Autodromo Nazionale Monza",
+          "country": "Italia",
+          "start": "2026-09-04",
+          "end": "2026-09-06"
+        },
+        {
+          "name": {
+            "it": "Madrid",
+            "en": "Madrid"
+          },
+          "circuit": "Madrid",
+          "country": "Spagna",
+          "start": "2026-09-11",
+          "end": "2026-09-13"
+        }
+      ]
+    },
+    {
+      "slug": "formula-regional",
+      "name": "Formula Regional",
+      "full_name": {
+        "it": "Formula Regional European Championship",
+        "en": "Formula Regional European Championship"
+      },
+      "kind": "single-seater",
+      "season": 2026,
+      "classes": [],
+      "standings": null,
+      "last_result": null,
+      "class_data": null,
+      "note": null,
+      "source": null,
+      "standings_url": null,
+      "next_season": null,
+      "events": []
+    }
+  ]
+}

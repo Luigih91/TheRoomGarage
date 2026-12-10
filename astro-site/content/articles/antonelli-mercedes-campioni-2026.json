@@ -1,0 +1,56 @@
+{
+  "slug": "antonelli-mercedes-campioni-2026",
+  "category": "f1",
+  "kind": "article",
+  "featured": true,
+  "title": {
+    "it": "Formula 1 2026: il racconto di fine stagione",
+    "en": "Formula 1 2026: the season recap"
+  },
+  "excerpt": {
+    "it": "Una scheda di prova per il racconto di fine stagione, da completare con classifiche e comunicati ufficiali.",
+    "en": "A test feature for an end-of-season story, pending official standings and statements."
+  },
+  "image_url": "/media/trofeo.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "6 min",
+  "published_at": "2026-12-10T08:00:00+00:00",
+  "tags": [
+    "antonelli",
+    "mercedes",
+    "campione del mondo",
+    "f1 2026"
+  ],
+  "body": {
+    "it": [
+      "Questa scheda presenta il formato di un riepilogo di fine stagione Formula 1. Titolo, primati e classifica del testo di sviluppo restano nell’archivio editoriale in attesa di riscontro.",
+      "Il materiale per una versione pubblicabile comprenderebbe la classifica finale piloti e costruttori, il documento di omologazione dei risultati e i comunicati pertinenti.",
+      "Il riepilogo previsto distingue risultati sportivi, informazioni regolamentari e interpretazione tecnica. L’immagine è scenografica e illustra il tema del titolo."
+    ],
+    "en": [
+      "This feature presents an end-of-season Formula 1 recap format. The development copy’s title, records and standings are retained in the editorial archive pending verification.",
+      "A publishable version would require the official final drivers’ and constructors’ standings, ratified results and relevant statements.",
+      "The proposed recap distinguishes sporting results, regulations and technical interpretation. The staged image illustrates the championship theme."
+    ]
+  },
+  "image_alt": {
+    "it": "Trofeo e monoposto senza livrea in una scena di studio",
+    "en": "Trophy and unbranded single-seater in a studio scene"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

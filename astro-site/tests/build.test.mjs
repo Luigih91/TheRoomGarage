@@ -1,0 +1,51 @@
+import { readFile, readdir, stat } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const archive = JSON.parse(await readFile("../migration/inventory.json", "utf8"));
+const read = path => readFile(`dist/${path}`, "utf8");
+const escape = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+test("53 permalink generati in HTML, ciascuno con canonical e noindex", async () => {
+  assert.equal(archive.routes.length, 53);
+  for (const route of archive.routes) {
+    const html = await read(route === "/" ? "index.html" : `${route.slice(1)}/index.html`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://theroomgarage.it${route}"`), route);
+    assert.ok(html.includes('name="robots" content="noindex, nofollow"'), route);
+    assert.ok(html.includes("<main"), route);
+    assert.doesNotMatch(html, /assets\.emergent|ap\.emergent|posthog|images\.unsplash\.com/);
+  }
+  assert.ok((await read("404.html")).includes("Pagina non trovata"));
+});
+
+test("14 articoli bilingui con archivio, copertina locale e avviso DEMO", async () => {
+  const files = await readdir("content/articles");
+  assert.equal(files.length, archive.seed.articles.length);
+  assert.equal(archive.fallback.articles.length, 12);
+  for (const source of archive.seed.articles) {
+    const article = JSON.parse(await readFile(`content/articles/${source.slug}.json`, "utf8"));
+    for (const lang of ["it", "en"]) {
+      assert.ok(article.title[lang] && article.excerpt[lang] && article.image_alt[lang]);
+      assert.ok(article.body[lang].length >= 3);
+    }
+    const html = await read(`articolo/${source.slug}/index.html`);
+    assert.ok(html.includes(escape(article.title.it)));
+    assert.ok(html.includes("Illustrazione generata con IA"));
+    assert.ok(html.includes("In revisione editoriale"));
+    assert.ok((await stat(`dist${article.image_url}`)).size > 0);
+    if (source.slug === "dentro-la-notte-di-suzuka") {
+      assert.doesNotMatch(JSON.stringify(article), /60%|preferisce restare anonimo|wishes to remain anonymous/i);
+    }
+  }
+});
+
+test("cinque feed RSS, sitemap e robots", async () => {
+  for (const path of archive.feeds) {
+    const xml = await read(path.slice(1));
+    assert.match(xml, /<rss version="2\.0"/);
+    assert.match(xml, /<\/rss>$/);
+    if (!path.includes("podcast")) assert.match(xml, /<guid isPermaLink="true">/);
+  }
+  assert.equal((await read("sitemap.xml")).match(/<loc>/g).length, archive.routes.length);
+  assert.match(await read("robots.txt"), /Disallow: \//);
+});

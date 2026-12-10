@@ -1,0 +1,55 @@
+{
+  "slug": "inside-factory-borgo-panigale",
+  "category": "video",
+  "kind": "video",
+  "featured": false,
+  "title": {
+    "it": "Inside the Factory: Borgo Panigale come non l'avete mai vista",
+    "en": "Inside the Factory: Borgo Panigale Like You've Never Seen It"
+  },
+  "excerpt": {
+    "it": "Storyboard dimostrativo sul percorso tra progetto, assemblaggio e banco prova.",
+    "en": "A demonstration storyboard about the path from design to assembly and bench testing."
+  },
+  "image_url": "/media/officina.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "18 min",
+  "duration": "18:05",
+  "published_at": "2026-07-03T17:00:00+00:00",
+  "tags": [
+    "factory",
+    "documentario"
+  ],
+  "body": {
+    "it": [
+      "Il concept immagina una sequenza dedicata alla costruzione di una moto da corsa. Borgo Panigale è un riferimento editoriale per la rubrica.",
+      "La struttura proposta segue un componente dalla progettazione al controllo di qualità, per mostrare come si verifica la conformità di un pezzo.",
+      "Le immagini della scheda sono illustrative. Riprese in uno stabilimento reale richiederebbero accesso e permessi concordati."
+    ],
+    "en": [
+      "The concept imagines a sequence about building a racing motorcycle. Borgo Panigale is an editorial reference for the section.",
+      "The proposed structure follows a component from design to quality control to explain how conformity is verified.",
+      "The card imagery is illustrative. Filming in a real factory would require agreed access and permissions."
+    ]
+  },
+  "image_alt": {
+    "it": "Motocicletta da corsa in un’officina immaginaria",
+    "en": "Racing motorcycle in a fictional workshop"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

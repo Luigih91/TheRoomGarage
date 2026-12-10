@@ -1,0 +1,54 @@
+{
+  "slug": "duelli-ultimo-centimetro",
+  "category": "motogp",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Duelli all'ultimo centimetro: l'aerodinamica delle ali sulle due ruote",
+    "en": "Wheel-to-Wheel Duels: Aerodynamic Wings on Two Wheels"
+  },
+  "excerpt": {
+    "it": "Come le appendici influenzano stabilità e scia nei duelli fra moto.",
+    "en": "How aerodynamic devices can affect stability and wake in close motorcycle racing."
+  },
+  "image_url": "/media/duello.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "5 min",
+  "published_at": "2026-07-03T09:30:00+00:00",
+  "tags": [
+    "motogp",
+    "aerodinamica"
+  ],
+  "body": {
+    "it": [
+      "Le appendici aerodinamiche possono contribuire alla stabilità in alcune fasi del giro. La loro efficacia cambia con velocità, inclinazione e direzione del flusso.",
+      "Chi segue un’altra moto incontra un flusso disturbato. L’effetto dipende dalla distanza e dalla posizione relativa e non si traduce sempre nello stesso vantaggio o svantaggio.",
+      "La valutazione di una regola tecnica richiede di considerare sorpassi, sicurezza e costi di sviluppo insieme alle prestazioni."
+    ],
+    "en": [
+      "Aerodynamic devices can contribute to stability in some phases of a lap. Their effectiveness varies with speed, lean angle and airflow direction.",
+      "A rider following another bike encounters disturbed airflow. The effect depends on spacing and relative position and is not always an advantage or disadvantage.",
+      "Assessing a technical rule requires considering overtaking, safety and development costs alongside performance."
+    ]
+  },
+  "image_alt": {
+    "it": "Due motociclisti anonimi affiancati su un circuito immaginario",
+    "en": "Two anonymous riders side by side on a fictional circuit"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

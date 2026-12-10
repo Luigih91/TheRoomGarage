@@ -1,0 +1,54 @@
+{
+  "slug": "64-gradi-di-piega",
+  "category": "motogp",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "64 gradi di piega: la fisica dell'avantreno moderno in MotoGP",
+    "en": "64 Degrees of Lean: Modern MotoGP Front-End Physics Decoded"
+  },
+  "excerpt": {
+    "it": "La piega come chiave di lettura per capire aderenza, traiettoria e sensibilità dell’avantreno.",
+    "en": "Lean angle as a way to understand grip, trajectory and front-end feedback."
+  },
+  "image_url": "/media/piega.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "9 min",
+  "published_at": "2026-07-04T12:00:00+00:00",
+  "tags": [
+    "motogp",
+    "fisica"
+  ],
+  "body": {
+    "it": [
+      "In curva, l’inclinazione aiuta a bilanciare le forze che agiscono sulla moto e sul pilota. La posizione del corpo può cambiare l’angolo necessario alla moto.",
+      "La superficie di contatto dipende da carico, pressione e costruzione dello pneumatico. L’angolo indicato nel titolo è uno spunto illustrativo, senza riferimento a una misurazione di gara.",
+      "Frenata e accelerazione cambiano la distribuzione dei carichi. Il pilota combina queste sensazioni con i riferimenti visivi per preparare la traiettoria."
+    ],
+    "en": [
+      "In a corner, leaning helps balance the forces acting on the bike and rider. Body position can change how far the bike itself needs to lean.",
+      "The contact patch depends on load, pressure and tyre construction. The angle in the title is an illustrative example with no link to a race measurement.",
+      "Braking and acceleration change load distribution. The rider combines this feedback with visual references to prepare the line."
+    ]
+  },
+  "image_alt": {
+    "it": "Motociclista anonimo in piega su una pista immaginaria",
+    "en": "Anonymous rider leaning on a fictional track"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

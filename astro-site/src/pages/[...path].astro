@@ -1,0 +1,9 @@
+---
+import Document from "../Document.astro";
+import { routes } from "../lib/routes";
+
+export function getStaticPaths() {
+  return routes.map(route => ({ params: { path: route.path.slice(1) || undefined }, props: route }));
+}
+---
+<Document {...Astro.props} />

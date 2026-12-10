@@ -1,0 +1,54 @@
+{
+  "slug": "guerra-di-telemetrie",
+  "category": "f1",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Guerra di telemetrie: come i micro-dati dei cordoli decidono una qualifica",
+    "en": "Telemetry Wars: How Kerb Micro-Data Decides a Qualifying Lap"
+  },
+  "excerpt": {
+    "it": "Come confrontare due passaggi sullo stesso cordolo attraverso velocità, sterzo e movimento delle sospensioni.",
+    "en": "How speed, steering and suspension movement can be used to compare two passes over the same kerb."
+  },
+  "image_url": "/media/telemetria.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "6 min",
+  "published_at": "2026-07-06T15:30:00+00:00",
+  "tags": [
+    "telemetria",
+    "qualifiche"
+  ],
+  "body": {
+    "it": [
+      "La telemetria permette di accostare ciò che fa il pilota a come risponde la vettura. Per confrontare due giri, si possono allineare i segnali alla distanza lungo la pista.",
+      "Su un cordolo, il movimento delle sospensioni può aiutare a distinguere un urto breve da una variazione più lunga di assetto. Pressione di frenata e sterzo completano il quadro.",
+      "Per attribuire una differenza a una scelta di assetto occorre confrontare passaggi in condizioni simili. Traffico, pneumatici e temperatura possono alterare il risultato."
+    ],
+    "en": [
+      "Telemetry lets engineers compare driver inputs with the car’s response. Signals can be aligned by distance around the circuit to compare two laps.",
+      "Over a kerb, suspension movement can help distinguish a brief impact from a longer change in attitude. Brake pressure and steering complete the picture.",
+      "To attribute a difference to a setup choice, runs need comparable conditions. Traffic, tyres and temperature can change the outcome."
+    ]
+  },
+  "image_alt": {
+    "it": "Postazione illustrativa con tracciati di telemetria",
+    "en": "Illustrative workstation with telemetry traces"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

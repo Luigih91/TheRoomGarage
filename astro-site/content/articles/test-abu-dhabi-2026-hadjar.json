@@ -1,0 +1,56 @@
+{
+  "slug": "test-abu-dhabi-2026-hadjar",
+  "category": "f1",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Abu Dhabi 2026: come leggere un test post-stagionale",
+    "en": "Abu Dhabi 2026: how to read a post-season test"
+  },
+  "excerpt": {
+    "it": "Come leggere il programma di un test post-stagionale, dai tempi sul giro al lavoro sulle gomme.",
+    "en": "How to read a post-season test programme, from lap times to tyre work."
+  },
+  "image_url": "/media/pit-lane.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "5 min",
+  "published_at": "2026-12-09T17:00:00+00:00",
+  "tags": [
+    "test",
+    "abu dhabi",
+    "pirelli",
+    "f1 2027"
+  ],
+  "body": {
+    "it": [
+      "La scheda dimostrativa propone un modello per raccontare un test a Yas Marina. Tempi, chilometraggi e problemi tecnici dell’archivio di sviluppo richiedono fonti puntuali.",
+      "I giri più rapidi danno un riferimento, ma carico di carburante, mescola e condizioni della pista possono rendere poco significativo il confronto fra programmi diversi.",
+      "Per una futura analisi servono un riepilogo ufficiale della sessione e le comunicazioni del fornitore di pneumatici e delle squadre coinvolte."
+    ],
+    "en": [
+      "This demonstration feature proposes a format for reporting on a test at Yas Marina. Lap times, mileage and technical problems in the development archive require specific sources.",
+      "The fastest laps provide a reference, but fuel loads, tyre compounds and track conditions can limit comparisons across different programmes.",
+      "A future analysis would need an official session summary and statements from the tyre supplier and participating teams."
+    ]
+  },
+  "image_alt": {
+    "it": "Monoposto immaginaria in una corsia box nel deserto",
+    "en": "Fictional single-seater in a desert pit lane"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

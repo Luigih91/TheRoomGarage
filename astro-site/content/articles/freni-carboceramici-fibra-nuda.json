@@ -1,0 +1,54 @@
+{
+  "slug": "freni-carboceramici-fibra-nuda",
+  "category": "automotive",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Freni carboceramici e fibra nuda: l'ipertecnologia trasferita su strada",
+    "en": "Carbon Ceramics and Raw Weave: Track Hyper-Tech Delivered to the Street"
+  },
+  "excerpt": {
+    "it": "Perché massa, gestione termica e materiali contano nella progettazione di un impianto frenante.",
+    "en": "Why mass, heat management and materials matter when designing a braking system."
+  },
+  "image_url": "/media/freni.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "6 min",
+  "published_at": "2026-06-29T09:00:00+00:00",
+  "tags": [
+    "tecnologia",
+    "road cars"
+  ],
+  "body": {
+    "it": [
+      "Un freno trasforma energia cinetica in calore. La scelta del disco e della ventilazione incide sulla capacità di ripetere una frenata senza perdere prestazione.",
+      "Un disco stradale carboceramico va valutato per massa, durata e prestazioni in condizioni di impiego diverse. I sistemi da competizione possono usare materiali e finestre di lavoro differenti.",
+      "I trade-off cambiano tra pista e strada. Costi di sostituzione, uso a freddo e manutenzione pesano in una scelta pensata per la guida quotidiana."
+    ],
+    "en": [
+      "A brake turns kinetic energy into heat. Disc choice and ventilation affect the ability to repeat braking without losing performance.",
+      "A road carbon-ceramic disc should be assessed for mass, durability and performance under different conditions. Racing systems can use different materials and operating ranges.",
+      "Trade-offs change between track and road. Replacement cost, cold performance and maintenance matter when designing for everyday driving."
+    ]
+  },
+  "image_alt": {
+    "it": "Dettaglio illustrativo di un disco carboceramico",
+    "en": "Illustrative close-up of a carbon-ceramic brake disc"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

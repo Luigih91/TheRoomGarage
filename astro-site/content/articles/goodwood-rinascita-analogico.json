@@ -1,0 +1,54 @@
+{
+  "slug": "goodwood-rinascita-analogico",
+  "category": "automotive",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Guida pura nella nebbia di Goodwood: la rinascita dell'analogico moderno",
+    "en": "Pure Driving in the Goodwood Mist: The Modern Analogue Revival"
+  },
+  "excerpt": {
+    "it": "Cosa rende analogica una sportiva moderna? Un dossier dimostrativo a partire da cambio, comandi e feedback.",
+    "en": "What makes a modern sports car feel analogue? A demonstration feature about gear changes, controls and feedback."
+  },
+  "image_url": "/media/goodwood.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "8 min",
+  "published_at": "2026-06-30T11:00:00+00:00",
+  "tags": [
+    "supercar",
+    "goodwood"
+  ],
+  "body": {
+    "it": [
+      "Goodwood dà un riferimento culturale per esplorare il fascino delle sportive analogiche. Questa scheda propone criteri di lettura per un futuro confronto fra vetture.",
+      "Un cambio manuale, una risposta prevedibile all’acceleratore e un volante comunicativo possono rendere più leggibile il comportamento della macchina.",
+      "Per confrontare modelli reali occorrono specifiche documentate e un protocollo di prova. Qui interessa il rapporto tra comandi, feedback e decisioni del guidatore."
+    ],
+    "en": [
+      "Goodwood provides a cultural backdrop for exploring the appeal of analogue sports cars. This feature proposes criteria for a future vehicle comparison.",
+      "A manual gearbox, predictable throttle response and communicative steering can make a car’s behaviour easier to read.",
+      "Comparing real models requires documented specifications and a test protocol. Here the focus is on controls, feedback and driver decisions."
+    ]
+  },
+  "image_alt": {
+    "it": "Sportiva classica immaginaria davanti a una tenuta inglese",
+    "en": "Fictional classic sports car outside an English estate"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

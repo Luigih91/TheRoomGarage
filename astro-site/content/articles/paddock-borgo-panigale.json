@@ -1,0 +1,54 @@
+{
+  "slug": "paddock-borgo-panigale",
+  "category": "motogp",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Nel paddock di Borgo Panigale: anatomia di un prototipo campione del mondo",
+    "en": "Inside the Borgo Panigale Paddock: Anatomy of a Championship Prototype"
+  },
+  "excerpt": {
+    "it": "Uno sguardo divulgativo alle scelte di materiali, masse e raffreddamento in una moto da corsa.",
+    "en": "A technical introduction to material, mass and cooling choices in a racing motorcycle."
+  },
+  "image_url": "/media/officina.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "10 min",
+  "published_at": "2026-07-02T14:00:00+00:00",
+  "tags": [
+    "paddock",
+    "motogp"
+  ],
+  "body": {
+    "it": [
+      "Borgo Panigale è il riferimento culturale di questa scheda dimostrativa, che immagina come presentare al pubblico le lavorazioni di una moto da corsa.",
+      "Il percorso può partire dai componenti più visibili, come carene e condotti, per arrivare a funzioni meno evidenti, come convogliare aria verso i radiatori.",
+      "Ridurre la massa può aiutare la maneggevolezza, mentre accessibilità e robustezza contano per il lavoro in pista. La scelta dei materiali deve tenere insieme questi requisiti."
+    ],
+    "en": [
+      "Borgo Panigale is the cultural reference for this demonstration, which imagines how racing motorcycle engineering could be presented to readers.",
+      "The story can start with visible components such as fairings and ducts before moving to less obvious functions such as directing air towards the radiators.",
+      "Reducing mass may improve handling, while accessibility and durability matter for trackside work. Material choice needs to balance these requirements."
+    ]
+  },
+  "image_alt": {
+    "it": "Motocicletta da corsa senza marchi in un’officina illustrativa",
+    "en": "Unbranded racing motorcycle in an illustrative workshop"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

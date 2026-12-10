@@ -1,0 +1,55 @@
+{
+  "slug": "le-mans-alba-tertre-rouge",
+  "category": "wec",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "24 Ore di Le Mans: l'alba a Tertre Rouge, quando la volontà vince la fatica",
+    "en": "24 Hours of Le Mans: Dawn at Tertre Rouge, When Willpower Defeats Fatigue"
+  },
+  "excerpt": {
+    "it": "L’alba come punto di osservazione narrativo per capire traffico, cambi pilota e gestione del passo.",
+    "en": "Dawn as a narrative vantage point for exploring traffic, driver changes and pace management."
+  },
+  "image_url": "/media/endurance.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "11 min",
+  "published_at": "2026-07-01T08:00:00+00:00",
+  "tags": [
+    "le mans",
+    "wec",
+    "endurance"
+  ],
+  "body": {
+    "it": [
+      "Tertre Rouge offre lo sfondo per una scena immaginata all’alba. Nelle corse endurance, il cambio di luce può modificare i riferimenti visivi del pilota.",
+      "Traffico e differenze di passo tra categorie rendono importante prevedere dove raggiungere una vettura più lenta. Per la squadra, una sosta è anche l’occasione di valutare gomme e condizioni del pilota.",
+      "Un singolo giro veloce racconta solo una parte della gara. Affidabilità, regolarità e tempi persi nel traffico aiutano a spiegare il risultato quando si consultano dati verificati."
+    ],
+    "en": [
+      "Tertre Rouge is the backdrop to an imagined dawn scene. In endurance racing, changing light can alter the driver’s visual references.",
+      "Traffic and differences in pace between classes make it important to anticipate where a slower car will be caught. A pit stop also lets the team assess tyres and driver condition.",
+      "One fast lap tells only part of the story. Reliability, consistency and time spent in traffic help explain the outcome when verified timing data is available."
+    ]
+  },
+  "image_alt": {
+    "it": "Prototipi endurance immaginari in pista all’alba",
+    "en": "Fictional endurance prototypes on track at dawn"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

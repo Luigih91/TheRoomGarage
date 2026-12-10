@@ -1,0 +1,55 @@
+{
+  "slug": "onboard-silverstone-telemetria",
+  "category": "video",
+  "kind": "video",
+  "featured": false,
+  "title": {
+    "it": "Onboard Telemetry: giro di qualifica a Silverstone con analisi vettoriale",
+    "en": "Onboard Telemetry: Silverstone Qualifying Lap with Vector Analysis"
+  },
+  "excerpt": {
+    "it": "Storyboard dimostrativo per raccontare un giro tramite punti di frenata, velocità e delta tempo.",
+    "en": "A demonstration storyboard for explaining a lap through braking points, speed and lap delta."
+  },
+  "image_url": "/media/simulatore.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "12 min",
+  "duration": "12:40",
+  "published_at": "2026-07-06T18:00:00+00:00",
+  "tags": [
+    "onboard",
+    "silverstone"
+  ],
+  "body": {
+    "it": [
+      "Copse, Maggotts e Becketts sono i riferimenti per la scaletta di un possibile onboard divulgativo. La scheda è un’anteprima del formato.",
+      "Una sovrimpressione di velocità e frenata aiuterebbe a leggere il passaggio da una curva alla successiva. I segnali andrebbero sincronizzati con le immagini.",
+      "Un delta tempo mostrerebbe dove due giri cominciano a separarsi. Per un video futuro servirebbero filmato e telemetria autorizzati."
+    ],
+    "en": [
+      "Copse, Maggotts and Becketts provide a framework for a possible explanatory onboard. This card previews the format.",
+      "A speed and braking overlay would help explain the transition from one corner to the next. Signals would need to be synchronised with footage.",
+      "A lap delta would show where two laps begin to diverge. A future video would require licensed footage and telemetry."
+    ]
+  },
+  "image_alt": {
+    "it": "Simulatore illustrativo con la visuale dal cockpit",
+    "en": "Illustrative racing simulator with a cockpit view"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "dentro-la-notte-di-suzuka",
+  "category": "f1",
+  "kind": "article",
+  "featured": true,
+  "title": {
+    "it": "Dentro la notte di Suzuka: il limite invisibile dell'aerodinamica a effetto suolo",
+    "en": "Inside the Suzuka Night: The Invisible Edge of Ground-Effect Aero"
+  },
+  "excerpt": {
+    "it": "Il fondo della monoposto, le variazioni di altezza e il ruolo dell’aerodinamica attiva spiegati attraverso la 130R.",
+    "en": "How the floor, changes in ride height and active aerodynamics shape the challenge of 130R."
+  },
+  "image_url": "/media/suzuka.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "8 min",
+  "published_at": "2026-07-07T09:00:00+00:00",
+  "tags": [
+    "aerodinamica",
+    "suzuka",
+    "effetto suolo"
+  ],
+  "body": {
+    "it": [
+      "Suzuka offre un punto di partenza per capire che cosa accade quando una monoposto affronta una curva veloce. Alla 130R, la stabilità nasce dall’interazione fra pneumatici, sospensioni e aerodinamica. La scena notturna è un’ambientazione illustrativa.",
+      "Il fondo può contribuire alla deportanza accelerando il flusso sotto la vettura. Il suo contributo varia con configurazione, velocità e altezza da terra. Se un’oscillazione verticale modifica il flusso, la variazione di carico può a sua volta alimentare il movimento. È uno dei meccanismi che possono contribuire al porpoising.",
+      "Il quadro tecnico FIA del 2026 prevede elementi aerodinamici mobili anteriori e posteriori. In una curva veloce, simulazione e telemetria aiutano a valutare un assetto, mentre il margine dipende anche dalle condizioni della pista e delle gomme."
+    ],
+    "en": [
+      "Suzuka offers a starting point for understanding what happens when a single-seater takes a fast corner. At 130R, stability comes from the interaction of tyres, suspension and aerodynamics. The night scene is illustrative.",
+      "The floor can contribute to downforce by accelerating airflow beneath the car. Its contribution varies with setup, speed and ride height. If vertical oscillation changes the airflow, the resulting load variation can reinforce the movement. This is one mechanism that can contribute to porpoising.",
+      "The 2026 FIA technical framework provides for movable front and rear aerodynamic elements. In a fast corner, simulation and telemetry help assess a setup, while the margin also depends on track and tyre conditions."
+    ]
+  },
+  "image_alt": {
+    "it": "Una monoposto illustrativa su un circuito notturno",
+    "en": "An illustrative single-seater on a floodlit circuit"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null,
+  "sources": [
+    {
+      "label": {
+        "it": "FIA · Regolamenti Formula 1",
+        "en": "FIA · Formula 1 regulations"
+      },
+      "url": "https://www.fia.com/regulation/category/110"
+    }
+  ]
+}

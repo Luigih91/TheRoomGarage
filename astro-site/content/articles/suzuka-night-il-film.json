@@ -1,0 +1,55 @@
+{
+  "slug": "suzuka-night-il-film",
+  "category": "video",
+  "kind": "video",
+  "featured": false,
+  "title": {
+    "it": "Suzuka Night: il film — dietro le quinte del weekend",
+    "en": "Suzuka Night: The Film — Behind the Scenes of the Weekend"
+  },
+  "excerpt": {
+    "it": "Scheda dimostrativa di un possibile racconto audiovisivo sul lavoro nei box.",
+    "en": "A demonstration card for a possible film about work in the pit garage."
+  },
+  "image_url": "/media/suzuka.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "24 min",
+  "duration": "24:10",
+  "published_at": "2026-07-05T20:00:00+00:00",
+  "tags": [
+    "documentario",
+    "suzuka"
+  ],
+  "body": {
+    "it": [
+      "La notte di Suzuka è l’ambientazione proposta per un racconto dal punto di vista del personale di squadra. La scheda presenta un concept.",
+      "Dettagli come attrezzatura, luci e preparazione di un garage potrebbero guidare il montaggio. Il progetto richiederebbe accesso e liberatorie.",
+      "L’anteprima illustra il tono cinematografico della rubrica. La durata riportata appartiene alla scheda di prova."
+    ],
+    "en": [
+      "Suzuka at night provides the proposed setting for a story from the crew’s perspective. This card presents a concept.",
+      "Details such as equipment, lighting and garage preparation could guide the edit. The project would require access and clearances.",
+      "The preview illustrates the cinematic tone of the section. The listed runtime belongs to the demonstration card."
+    ]
+  },
+  "image_alt": {
+    "it": "Monoposto immaginaria su un circuito notturno",
+    "en": "Fictional single-seater on a floodlit circuit"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null
+}

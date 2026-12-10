@@ -1,0 +1,63 @@
+{
+  "slug": "monza-2026-power-unit",
+  "category": "f1",
+  "kind": "article",
+  "featured": false,
+  "title": {
+    "it": "Monza 2026: il futuro delle Power Unit tra sostenibilità e decibel perduti",
+    "en": "Monza 2026: The Power Unit Future Between Green Fuels and Lost Decibels"
+  },
+  "excerpt": {
+    "it": "La combinazione di motore termico e recupero elettrico pone nuove domande sui lunghi rettilinei.",
+    "en": "Combining combustion and electric energy recovery raises new questions on long straights."
+  },
+  "image_url": "/media/power-unit.webp",
+  "author": "La Redazione",
+  "author_role": {
+    "it": "The Room Garage",
+    "en": "The Room Garage"
+  },
+  "read_time": "7 min",
+  "published_at": "2026-07-05T10:00:00+00:00",
+  "tags": [
+    "monza",
+    "power unit"
+  ],
+  "body": {
+    "it": [
+      "A Monza, i lunghi rettilinei illustrano perché sia importante gestire l’energia insieme alla velocità massima. La componente elettrica fa parte della strategia del giro.",
+      "Le regole tecniche FIA per il 2026 definiscono il sistema ibrido e i suoi limiti. In frenata si può recuperare energia che, entro i vincoli del sistema, può essere impiegata in accelerazione.",
+      "La distribuzione dell’energia cambia la preparazione di un sorpasso e il modo di difendersi. La resa sonora e le prestazioni di un singolo modello richiedono riscontri specifici."
+    ],
+    "en": [
+      "At Monza, the long straights show why energy management matters alongside top speed. The electrical component is part of lap strategy.",
+      "The FIA’s 2026 technical rules define the hybrid system and its limits. Energy can be recovered under braking and used to accelerate within the system’s constraints.",
+      "Energy deployment affects how a driver sets up a pass or defends. The sound and performance of a particular model require specific evidence."
+    ]
+  },
+  "image_alt": {
+    "it": "Power unit ibrida immaginaria su un banco",
+    "en": "Fictional hybrid power unit on a workbench"
+  },
+  "image_credit": {
+    "it": "Illustrazione generata con IA",
+    "en": "AI-generated illustration"
+  },
+  "editorial_status": "demo",
+  "seo": {
+    "title_it": "",
+    "title_en": "",
+    "description_it": "",
+    "description_en": ""
+  },
+  "scheduled_at": null,
+  "sources": [
+    {
+      "label": {
+        "it": "FIA · Regolamenti Formula 1",
+        "en": "FIA · Formula 1 regulations"
+      },
+      "url": "https://www.fia.com/regulation/category/110"
+    }
+  ]
+}

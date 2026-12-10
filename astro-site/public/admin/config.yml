@@ -1,0 +1,423 @@
+# Configurazione predisposta. Il runtime Decap e OAuth sono disattivati.
+{
+  "backend": {
+    "name": "github",
+    "repo": "Luigih91/TheRoomGarage",
+    "branch": "migration-independent-hosting"
+  },
+  "publish_mode": "editorial_workflow",
+  "media_folder": "astro-site/public/media",
+  "public_folder": "/media",
+  "collections": [
+    {
+      "name": "articles",
+      "label": "Articoli",
+      "folder": "astro-site/content/articles",
+      "create": true,
+      "format": "json",
+      "identifier_field": "slug",
+      "slug": "{{fields.slug}}",
+      "preview_path": "articolo/{{fields.slug}}",
+      "fields": [
+        {
+          "label": "Slug",
+          "name": "slug",
+          "widget": "string"
+        },
+        {
+          "label": "Title",
+          "name": "title",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "string"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "string"
+            }
+          ]
+        },
+        {
+          "label": "Published at",
+          "name": "published_at",
+          "widget": "datetime"
+        },
+        {
+          "label": "Editorial status",
+          "name": "editorial_status",
+          "widget": "select",
+          "options": [
+            "demo",
+            "draft",
+            "review"
+          ],
+          "default": "draft"
+        },
+        {
+          "label": "Scheduled at",
+          "name": "scheduled_at",
+          "widget": "datetime",
+          "required": false
+        },
+        {
+          "label": "Excerpt",
+          "name": "excerpt",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "text"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "label": "Body",
+          "name": "body",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "list",
+              "field": {
+                "label": "Paragraph",
+                "name": "paragraph",
+                "widget": "text"
+              }
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "list",
+              "field": {
+                "label": "Paragraph",
+                "name": "paragraph",
+                "widget": "text"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Category",
+          "name": "category",
+          "widget": "relation",
+          "collection": "taxonomy",
+          "file": "categories",
+          "search_fields": [
+            "entries.*.slug"
+          ],
+          "value_field": "entries.*.slug",
+          "display_fields": [
+            "entries.*.label.it"
+          ]
+        },
+        {
+          "label": "Kind",
+          "name": "kind",
+          "widget": "select",
+          "options": [
+            "article",
+            "video"
+          ],
+          "default": "article"
+        },
+        {
+          "label": "Featured",
+          "name": "featured",
+          "widget": "boolean",
+          "default": false
+        },
+        {
+          "label": "Image url",
+          "name": "image_url",
+          "widget": "image"
+        },
+        {
+          "label": "Image alt",
+          "name": "image_alt",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "string"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "string"
+            }
+          ]
+        },
+        {
+          "label": "Image credit",
+          "name": "image_credit",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "string"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "string"
+            }
+          ]
+        },
+        {
+          "label": "Author",
+          "name": "author",
+          "widget": "string",
+          "default": "La Redazione"
+        },
+        {
+          "label": "Author role",
+          "name": "author_role",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "string"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "string"
+            }
+          ]
+        },
+        {
+          "label": "Read time",
+          "name": "read_time",
+          "widget": "string"
+        },
+        {
+          "label": "Duration",
+          "name": "duration",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "label": "Seo",
+          "name": "seo",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "Title it",
+              "name": "title_it",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "Title en",
+              "name": "title_en",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "Description it",
+              "name": "description_it",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "Description en",
+              "name": "description_en",
+              "widget": "string",
+              "required": false
+            }
+          ]
+        },
+        {
+          "label": "Fonti",
+          "name": "sources",
+          "widget": "list",
+          "required": false,
+          "fields": [
+            {
+              "label": "Etichetta",
+              "name": "label",
+              "widget": "object",
+              "fields": [
+                {
+                  "label": "IT",
+                  "name": "it",
+                  "widget": "string"
+                },
+                {
+                  "label": "EN",
+                  "name": "en",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "label": "URL",
+              "name": "url",
+              "widget": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "taxonomy",
+      "label": "Categorie",
+      "files": [
+        {
+          "name": "categories",
+          "label": "Categorie",
+          "file": "astro-site/content/categories.json",
+          "fields": [
+            {
+              "label": "Entries",
+              "name": "entries",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Slug",
+                  "name": "slug",
+                  "widget": "string"
+                },
+                {
+                  "label": "Label",
+                  "name": "label",
+                  "widget": "object",
+                  "fields": [
+                    {
+                      "label": "It",
+                      "name": "it",
+                      "widget": "string"
+                    },
+                    {
+                      "label": "En",
+                      "name": "en",
+                      "widget": "string"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "podcast",
+      "label": "Podcast",
+      "folder": "astro-site/content/podcast",
+      "create": true,
+      "format": "json",
+      "identifier_field": "slug",
+      "slug": "{{fields.slug}}",
+      "preview_path": "podcast",
+      "fields": [
+        {
+          "label": "Slug",
+          "name": "slug",
+          "widget": "string"
+        },
+        {
+          "label": "Title",
+          "name": "title",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "string"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "string"
+            }
+          ]
+        },
+        {
+          "label": "Published at",
+          "name": "published_at",
+          "widget": "datetime"
+        },
+        {
+          "label": "Editorial status",
+          "name": "editorial_status",
+          "widget": "select",
+          "options": [
+            "demo",
+            "draft",
+            "review"
+          ],
+          "default": "draft"
+        },
+        {
+          "label": "Scheduled at",
+          "name": "scheduled_at",
+          "widget": "datetime",
+          "required": false
+        },
+        {
+          "label": "Description",
+          "name": "description",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "It",
+              "name": "it",
+              "widget": "text"
+            },
+            {
+              "label": "En",
+              "name": "en",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "label": "Audio url",
+          "name": "audio_url",
+          "widget": "file"
+        },
+        {
+          "label": "Audio length",
+          "name": "audio_length",
+          "widget": "number",
+          "value_type": "int",
+          "min": 1
+        },
+        {
+          "label": "Duration",
+          "name": "duration",
+          "widget": "string"
+        },
+        {
+          "label": "Episode number",
+          "name": "episode_number",
+          "widget": "number",
+          "value_type": "int",
+          "required": false
+        },
+        {
+          "label": "Season",
+          "name": "season",
+          "widget": "number",
+          "value_type": "int",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

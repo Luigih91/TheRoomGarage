@@ -1,0 +1,60 @@
+{
+  "entries": [
+    {
+      "slug": "f1",
+      "label": {
+        "it": "Formula 1",
+        "en": "Formula 1"
+      }
+    },
+    {
+      "slug": "wec",
+      "label": {
+        "it": "WEC / Endurance",
+        "en": "WEC / Endurance"
+      }
+    },
+    {
+      "slug": "rally",
+      "label": {
+        "it": "Rally",
+        "en": "Rally"
+      }
+    },
+    {
+      "slug": "formule-minori",
+      "label": {
+        "it": "Formule Minori",
+        "en": "Junior Formulae"
+      }
+    },
+    {
+      "slug": "motogp",
+      "label": {
+        "it": "MotoGP",
+        "en": "MotoGP"
+      }
+    },
+    {
+      "slug": "motobike",
+      "label": {
+        "it": "Motobike",
+        "en": "Motobike"
+      }
+    },
+    {
+      "slug": "automotive",
+      "label": {
+        "it": "Automotive",
+        "en": "Automotive"
+      }
+    },
+    {
+      "slug": "video",
+      "label": {
+        "it": "Garage Cinema",
+        "en": "Garage Cinema"
+      }
+    }
+  ]
+}
