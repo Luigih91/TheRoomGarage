@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 const LanguageContext = createContext(null);
 
@@ -151,7 +151,16 @@ export const UI = {
   constructorsStandings: { it: "Classifica costruttori", en: "Constructors' standings" },
   teamsStandings: { it: "Classifica team", en: "Teams' standings" },
   calendarLabel: { it: "Calendario", en: "Calendar" },
-  officialDates: { it: "Calendario demo", en: "Demo calendar" },
+  officialDates: { it: "Calendario pubblicato", en: "Published calendar" },
+  datesOnly: { it: "Date gara pubblicate", en: "Published race dates" },
+  cancelledEvent: { it: "Annullato", en: "Cancelled" },
+  provisionalDate: { it: "Provvisorio", en: "Provisional" },
+  calendarUnavailable: { it: "In attesa di un calendario ufficiale verificato", en: "Awaiting a verified official calendar" },
+  sportsUnavailable: { it: "Dato verificato non disponibile", en: "Verified data unavailable" },
+  sportsUnavailableDetails: { it: "Consulta la fonte ufficiale per gli aggiornamenti.", en: "Check the official source for updates." },
+  primaryNav: { it: "Principale", en: "Primary" },
+  mobileNav: { it: "Mobile", en: "Mobile" },
+  seasonSummary: { it: "Riepilogo stagione", en: "Season review" },
   officialSource: { it: "Fonte ufficiale", en: "Official source" },
   officialStandings: { it: "Classifica ufficiale", en: "Official standings" },
   seriesEyebrow: { it: "Oltre la Formula 1", en: "Beyond Formula 1" },
@@ -174,18 +183,31 @@ export const UI = {
   staleData: { it: "ultimo dato valido · aggiornamento in corso", en: "last valid data · update in progress" },
 };
 
+const languageKey = "trg-language";
+const listeners = new Set();
+let sessionLanguage;
+
+function storedLanguage() {
+  if (sessionLanguage) return sessionLanguage;
+  try { return sessionStorage.getItem(languageKey) === "en" ? "en" : "it"; }
+  catch { return "it"; }
+}
+
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function setLang(value) {
+  if (value !== "it" && value !== "en") return;
+  sessionLanguage = value;
+  try { sessionStorage.setItem(languageKey, value); } catch {}
+  for (const listener of listeners) listener();
+}
+
 export function LanguageProvider({ children }) {
-  const [lang, chooseLanguage] = useState("it");
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem("trg-language") === "en") chooseLanguage("en");
-    } catch {}
-  }, []);
+  const lang = useSyncExternalStore(subscribe, storedLanguage, () => "it");
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  function setLang(value) {
-    chooseLanguage(value);
-    try { sessionStorage.setItem("trg-language", value); } catch {}
-  }
   const t = (key) => UI[key]?.[lang] ?? key;
   const pick = (field) => {
     if (!field) return "";

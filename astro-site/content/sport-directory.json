@@ -1,0 +1,159 @@
+[
+  {
+    "slug": "f1",
+    "name": "Formula 1",
+    "full_name": {
+      "it": "Campionato Mondiale FIA di Formula 1",
+      "en": "FIA Formula 1 World Championship"
+    },
+    "kind": "single-seater",
+    "classes": [],
+    "source": {
+      "label": "formula1.com",
+      "url": "https://www.formula1.com/en/racing/2026"
+    },
+    "standings_url": "https://www.formula1.com/en/results/2026/drivers"
+  },
+  {
+    "slug": "wec",
+    "name": "WEC",
+    "full_name": {
+      "it": "Campionato Mondiale Endurance FIA",
+      "en": "FIA World Endurance Championship"
+    },
+    "kind": "endurance",
+    "classes": [
+      "Hypercar",
+      "LMGT3"
+    ],
+    "source": {
+      "label": "fiawec.com",
+      "url": "https://www.fiawec.com/en/page/official-programme"
+    },
+    "standings_url": "https://www.fia.com/events/world-endurance-championship/season-2026/standings"
+  },
+  {
+    "slug": "wrc",
+    "name": "WRC",
+    "full_name": {
+      "it": "Campionato Mondiale Rally FIA",
+      "en": "FIA World Rally Championship"
+    },
+    "kind": "rally",
+    "classes": [
+      "Rally1",
+      "WRC2",
+      "WRC3"
+    ],
+    "source": {
+      "label": "fia.com",
+      "url": "https://www.fia.com/events/world-rally-championship/season-2026/fia-world-rally-championship-2026"
+    },
+    "standings_url": "https://www.fia.com/events/world-rally-championship/season-2026/standings"
+  },
+  {
+    "slug": "motogp",
+    "name": "MotoGP",
+    "full_name": {
+      "it": "Campionato Mondiale MotoGP",
+      "en": "MotoGP World Championship"
+    },
+    "kind": "moto",
+    "classes": [],
+    "source": {
+      "label": "motogp.com",
+      "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+    },
+    "standings_url": "https://www.motogp.com/en/world-standing"
+  },
+  {
+    "slug": "moto2",
+    "name": "Moto2",
+    "full_name": {
+      "it": "Campionato Mondiale Moto2",
+      "en": "Moto2 World Championship"
+    },
+    "kind": "moto",
+    "classes": [],
+    "source": {
+      "label": "motogp.com",
+      "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+    },
+    "standings_url": "https://www.motogp.com/en/world-standing"
+  },
+  {
+    "slug": "moto3",
+    "name": "Moto3",
+    "full_name": {
+      "it": "Campionato Mondiale Moto3",
+      "en": "Moto3 World Championship"
+    },
+    "kind": "moto",
+    "classes": [],
+    "source": {
+      "label": "motogp.com",
+      "url": "https://www.motogp.com/en/news/2025/07/24/2026-motogp-calendar/755478"
+    },
+    "standings_url": "https://www.motogp.com/en/world-standing"
+  },
+  {
+    "slug": "worldsbk",
+    "name": "WorldSBK",
+    "full_name": {
+      "it": "Campionato Mondiale Superbike",
+      "en": "FIM Superbike World Championship"
+    },
+    "kind": "moto",
+    "classes": [],
+    "source": {
+      "label": "worldsbk.com",
+      "url": "https://www.worldsbk.com/en/calendar"
+    },
+    "standings_url": "https://www.worldsbk.com/en/standings"
+  },
+  {
+    "slug": "f2",
+    "name": "Formula 2",
+    "full_name": {
+      "it": "Campionato FIA di Formula 2",
+      "en": "FIA Formula 2 Championship"
+    },
+    "kind": "single-seater",
+    "classes": [],
+    "source": {
+      "label": "fiaformula2.com",
+      "url": "https://www.fiaformula2.com/Calendar?seasonid=183"
+    },
+    "standings_url": "https://www.fiaformula2.com/en/standings/2026/drivers"
+  },
+  {
+    "slug": "f3",
+    "name": "Formula 3",
+    "full_name": {
+      "it": "Campionato FIA di Formula 3",
+      "en": "FIA Formula 3 Championship"
+    },
+    "kind": "single-seater",
+    "classes": [],
+    "source": {
+      "label": "fiaformula3.com",
+      "url": "https://www.fiaformula3.com/en/racing/2026"
+    },
+    "standings_url": "https://www.fiaformula3.com/en/standings/2026/drivers"
+  },
+  {
+    "slug": "formula-regional",
+    "name": "Formula Regional",
+    "full_name": {
+      "it": "Formula Regional European Championship",
+      "en": "Formula Regional European Championship"
+    },
+    "kind": "single-seater",
+    "classes": [],
+    "source": {
+      "label": "FIA",
+      "url": "https://www.fia.com/"
+    },
+    "standings_url": null
+  }
+]

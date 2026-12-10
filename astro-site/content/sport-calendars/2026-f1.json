@@ -1,0 +1,334 @@
+{
+  "slug": "f1",
+  "year": 2026,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "Formula 1",
+    "url": "https://www.formula1.com/en/racing/2026"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "GP d'Australia",
+        "en": "Australian GP"
+      },
+      "circuit": "Albert Park, Melbourne",
+      "country": "Australia",
+      "locality": "Melbourne",
+      "start": "2026-03-06",
+      "end": "2026-03-08",
+      "status": "published",
+      "providerDate": "2026-03-08"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "GP di Cina",
+        "en": "Chinese GP"
+      },
+      "circuit": "Shanghai International Circuit",
+      "country": "China",
+      "locality": "Shanghai",
+      "start": "2026-03-13",
+      "end": "2026-03-15",
+      "status": "published",
+      "providerDate": "2026-03-15"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "GP del Giappone",
+        "en": "Japanese GP"
+      },
+      "circuit": "Suzuka",
+      "country": "Japan",
+      "locality": "Suzuka",
+      "start": "2026-03-27",
+      "end": "2026-03-29",
+      "status": "published",
+      "providerDate": "2026-03-29"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "GP di Miami",
+        "en": "Miami GP"
+      },
+      "circuit": "Miami International Autodrome",
+      "country": "USA",
+      "locality": "Miami",
+      "start": "2026-05-01",
+      "end": "2026-05-03",
+      "status": "published",
+      "providerDate": "2026-05-03"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "GP del Canada",
+        "en": "Canadian GP"
+      },
+      "circuit": "Circuit Gilles Villeneuve, Montréal",
+      "country": "Canada",
+      "locality": "Montreal",
+      "start": "2026-05-22",
+      "end": "2026-05-24",
+      "status": "published",
+      "providerDate": "2026-05-24"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "GP di Monaco",
+        "en": "Monaco GP"
+      },
+      "circuit": "Monte Carlo",
+      "country": "Monaco",
+      "locality": "Monte Carlo",
+      "start": "2026-06-05",
+      "end": "2026-06-07",
+      "status": "published",
+      "providerDate": "2026-06-07"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "GP di Barcellona-Catalogna",
+        "en": "Barcelona-Catalunya Grand Prix"
+      },
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "country": "Spain",
+      "locality": "Barcelona",
+      "start": "2026-06-12",
+      "end": "2026-06-14",
+      "status": "published",
+      "providerDate": "2026-06-14"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "GP d'Austria",
+        "en": "Austrian GP"
+      },
+      "circuit": "Red Bull Ring, Spielberg",
+      "country": "Austria",
+      "locality": "Spielberg",
+      "start": "2026-06-26",
+      "end": "2026-06-28",
+      "status": "published",
+      "providerDate": "2026-06-28"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "GP di Gran Bretagna",
+        "en": "British GP"
+      },
+      "circuit": "Silverstone",
+      "country": "UK",
+      "locality": "Silverstone",
+      "start": "2026-07-03",
+      "end": "2026-07-05",
+      "status": "published",
+      "providerDate": "2026-07-05"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "GP del Belgio",
+        "en": "Belgian GP"
+      },
+      "circuit": "Spa-Francorchamps",
+      "country": "Belgium",
+      "locality": "Spa",
+      "start": "2026-07-17",
+      "end": "2026-07-19",
+      "status": "published",
+      "providerDate": "2026-07-19"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "GP d'Ungheria",
+        "en": "Hungarian GP"
+      },
+      "circuit": "Hungaroring, Budapest",
+      "country": "Hungary",
+      "locality": "Budapest",
+      "start": "2026-07-24",
+      "end": "2026-07-26",
+      "status": "published",
+      "providerDate": "2026-07-26"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "GP d'Olanda",
+        "en": "Dutch GP"
+      },
+      "circuit": "Zandvoort",
+      "country": "Netherlands",
+      "locality": "Zandvoort",
+      "start": "2026-08-21",
+      "end": "2026-08-23",
+      "status": "published",
+      "providerDate": "2026-08-23"
+    },
+    {
+      "round": 13,
+      "name": {
+        "it": "GP d'Italia",
+        "en": "Italian GP"
+      },
+      "circuit": "Autodromo Nazionale Monza",
+      "country": "Italy",
+      "locality": "Monza",
+      "start": "2026-09-04",
+      "end": "2026-09-06",
+      "status": "published",
+      "providerDate": "2026-09-06"
+    },
+    {
+      "round": 14,
+      "name": {
+        "it": "GP di Spagna a Madrid",
+        "en": "Spanish Grand Prix in Madrid"
+      },
+      "circuit": "Madrid",
+      "country": "Spain",
+      "locality": "Madrid",
+      "start": "2026-09-11",
+      "end": "2026-09-13",
+      "status": "published",
+      "providerDate": "2026-09-13"
+    },
+    {
+      "round": 15,
+      "name": {
+        "it": "GP d'Azerbaigian",
+        "en": "Azerbaijan GP"
+      },
+      "circuit": "Baku City Circuit",
+      "country": "Azerbaijan",
+      "locality": "Baku",
+      "start": "2026-09-24",
+      "end": "2026-09-26",
+      "status": "published",
+      "providerDate": "2026-09-26"
+    },
+    {
+      "round": 16,
+      "name": {
+        "it": "GP del Bahrain in Malesia",
+        "en": "Bahrain Grand Prix in Malaysia"
+      },
+      "circuit": "Sepang International Circuit",
+      "country": "Malaysia",
+      "locality": "Kuala Lumpur",
+      "start": "2026-10-02",
+      "end": "2026-10-04",
+      "status": "published",
+      "providerDate": "2026-10-04"
+    },
+    {
+      "round": 17,
+      "name": {
+        "it": "GP di Singapore",
+        "en": "Singapore GP"
+      },
+      "circuit": "Marina Bay",
+      "country": "Singapore",
+      "locality": "Marina Bay",
+      "start": "2026-10-09",
+      "end": "2026-10-11",
+      "status": "published",
+      "providerDate": "2026-10-11"
+    },
+    {
+      "round": 18,
+      "name": {
+        "it": "GP degli Stati Uniti",
+        "en": "United States GP"
+      },
+      "circuit": "Circuit of the Americas, Austin",
+      "country": "USA",
+      "locality": "Austin",
+      "start": "2026-10-23",
+      "end": "2026-10-25",
+      "status": "published",
+      "providerDate": "2026-10-25"
+    },
+    {
+      "round": 19,
+      "name": {
+        "it": "GP di Città del Messico",
+        "en": "Mexico City GP"
+      },
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "country": "Mexico",
+      "locality": "Mexico City",
+      "start": "2026-10-30",
+      "end": "2026-11-01",
+      "status": "published",
+      "providerDate": "2026-11-01"
+    },
+    {
+      "round": 20,
+      "name": {
+        "it": "GP di San Paolo",
+        "en": "São Paulo GP"
+      },
+      "circuit": "Interlagos",
+      "country": "Brazil",
+      "locality": "São Paulo",
+      "start": "2026-11-06",
+      "end": "2026-11-08",
+      "status": "published",
+      "providerDate": "2026-11-08"
+    },
+    {
+      "round": 21,
+      "name": {
+        "it": "GP di Las Vegas",
+        "en": "Las Vegas GP"
+      },
+      "circuit": "Las Vegas Strip Circuit",
+      "country": "USA",
+      "locality": "Las Vegas",
+      "start": "2026-11-19",
+      "end": "2026-11-21",
+      "status": "published",
+      "providerDate": "2026-11-22"
+    },
+    {
+      "round": 22,
+      "name": {
+        "it": "GP del Qatar",
+        "en": "Qatar GP"
+      },
+      "circuit": "Lusail International Circuit",
+      "country": "Qatar",
+      "locality": "Lusail",
+      "start": "2026-11-27",
+      "end": "2026-11-29",
+      "status": "published",
+      "providerDate": "2026-11-29"
+    },
+    {
+      "round": 23,
+      "name": {
+        "it": "GP di Abu Dhabi",
+        "en": "Abu Dhabi GP"
+      },
+      "circuit": "Yas Marina Circuit",
+      "country": "UAE",
+      "locality": "Abu Dhabi",
+      "start": "2026-12-04",
+      "end": "2026-12-06",
+      "status": "published",
+      "providerDate": "2026-12-06"
+    }
+  ]
+}

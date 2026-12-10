@@ -1,0 +1,144 @@
+{
+  "slug": "worldsbk",
+  "year": 2027,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "WorldSBK",
+    "url": "https://www.worldsbk.com/en/calendar"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Australian Round",
+        "en": "Australian Round"
+      },
+      "circuit": "Phillip Island Grand Prix Circuit",
+      "start": "2027-02-19",
+      "end": "2027-02-21",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "Portuguese Round",
+        "en": "Portuguese Round"
+      },
+      "circuit": "Autódromo Internacional do Algarve",
+      "start": "2027-03-19",
+      "end": "2027-03-21",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "Valencian Round",
+        "en": "Valencian Round"
+      },
+      "circuit": "Circuit Ricardo Tormo",
+      "start": "2027-04-02",
+      "end": "2027-04-04",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "Dutch Round",
+        "en": "Dutch Round"
+      },
+      "circuit": "TT Circuit Assen",
+      "start": "2027-04-16",
+      "end": "2027-04-18",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "Aragon Round",
+        "en": "Aragon Round"
+      },
+      "circuit": "MotorLand Aragón",
+      "start": "2027-05-21",
+      "end": "2027-05-23",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "Czech Round",
+        "en": "Czech Round"
+      },
+      "circuit": "Autodrom Most",
+      "start": "2027-06-04",
+      "end": "2027-06-06",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "Emilia-Romagna Round",
+        "en": "Emilia-Romagna Round"
+      },
+      "circuit": "Misano World Circuit Marco Simoncelli",
+      "start": "2027-06-18",
+      "end": "2027-06-20",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "UK Round",
+        "en": "UK Round"
+      },
+      "circuit": "Donington Park",
+      "start": "2027-07-09",
+      "end": "2027-07-11",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "French Round",
+        "en": "French Round"
+      },
+      "circuit": "Circuit de Nevers Magny-Cours",
+      "start": "2027-09-03",
+      "end": "2027-09-05",
+      "status": "published"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "Italian Round",
+        "en": "Italian Round"
+      },
+      "circuit": "Cremona Circuit",
+      "start": "2027-09-24",
+      "end": "2027-09-26",
+      "status": "published"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "Estoril Round",
+        "en": "Estoril Round"
+      },
+      "circuit": "Circuito Estoril",
+      "start": "2027-10-15",
+      "end": "2027-10-17",
+      "status": "published"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "Chinese Round",
+        "en": "Chinese Round"
+      },
+      "circuit": "Shanghai International Circuit",
+      "start": "2027-10-29",
+      "end": "2027-10-31",
+      "status": "published"
+    }
+  ]
+}

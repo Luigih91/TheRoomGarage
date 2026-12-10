@@ -1,0 +1,254 @@
+{
+  "slug": "motogp",
+  "year": 2027,
+  "checkedAt": "2026-12-10",
+  "scope": "dates-only",
+  "source": {
+    "label": "MotoGP",
+    "url": "https://www.motogp.com/en/news/2026/09/25/2027-motogp-calendar-revealed/1092589"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Thailand",
+        "en": "Thailand"
+      },
+      "circuit": "Buriram",
+      "start": "2027-03-07",
+      "end": "2027-03-07",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "Qatar",
+        "en": "Qatar"
+      },
+      "circuit": "Lusail",
+      "start": "2027-03-14",
+      "end": "2027-03-14",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "Brazil",
+        "en": "Brazil"
+      },
+      "circuit": "Goiânia",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "Argentina",
+        "en": "Argentina"
+      },
+      "circuit": "Buenos Aires",
+      "start": "2027-04-11",
+      "end": "2027-04-11",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "USA",
+        "en": "USA"
+      },
+      "circuit": "Austin",
+      "start": "2027-04-25",
+      "end": "2027-04-25",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "Spain",
+        "en": "Spain"
+      },
+      "circuit": "Jerez",
+      "start": "2027-05-09",
+      "end": "2027-05-09",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "France",
+        "en": "France"
+      },
+      "circuit": "Le Mans",
+      "start": "2027-05-16",
+      "end": "2027-05-16",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "Italy",
+        "en": "Italy"
+      },
+      "circuit": "Mugello",
+      "start": "2027-05-30",
+      "end": "2027-05-30",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "Catalonia",
+        "en": "Catalonia"
+      },
+      "circuit": "Barcelona",
+      "start": "2027-06-13",
+      "end": "2027-06-13",
+      "status": "published"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "Netherlands",
+        "en": "Netherlands"
+      },
+      "circuit": "Assen",
+      "start": "2027-06-27",
+      "end": "2027-06-27",
+      "status": "published"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "Germany",
+        "en": "Germany"
+      },
+      "circuit": "Sachsenring",
+      "start": "2027-07-11",
+      "end": "2027-07-11",
+      "status": "published"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "Czechia",
+        "en": "Czechia"
+      },
+      "circuit": "Brno",
+      "start": "2027-07-18",
+      "end": "2027-07-18",
+      "status": "published"
+    },
+    {
+      "round": 13,
+      "name": {
+        "it": "Great Britain",
+        "en": "Great Britain"
+      },
+      "circuit": "Silverstone",
+      "start": "2027-08-15",
+      "end": "2027-08-15",
+      "status": "published"
+    },
+    {
+      "round": 14,
+      "name": {
+        "it": "Austria",
+        "en": "Austria"
+      },
+      "circuit": "Spielberg",
+      "start": "2027-08-29",
+      "end": "2027-08-29",
+      "status": "published"
+    },
+    {
+      "round": 15,
+      "name": {
+        "it": "San Marino",
+        "en": "San Marino"
+      },
+      "circuit": "Misano",
+      "start": "2027-09-12",
+      "end": "2027-09-12",
+      "status": "published"
+    },
+    {
+      "round": 16,
+      "name": {
+        "it": "Aragon",
+        "en": "Aragon"
+      },
+      "circuit": "MotorLand",
+      "start": "2027-09-19",
+      "end": "2027-09-19",
+      "status": "published"
+    },
+    {
+      "round": 17,
+      "name": {
+        "it": "Portugal",
+        "en": "Portugal"
+      },
+      "circuit": "Portimão",
+      "start": "2027-10-03",
+      "end": "2027-10-03",
+      "status": "published"
+    },
+    {
+      "round": 18,
+      "name": {
+        "it": "Japan",
+        "en": "Japan"
+      },
+      "circuit": "Motegi",
+      "start": "2027-10-17",
+      "end": "2027-10-17",
+      "status": "published"
+    },
+    {
+      "round": 19,
+      "name": {
+        "it": "Malaysia",
+        "en": "Malaysia"
+      },
+      "circuit": "Sepang",
+      "start": "2027-10-24",
+      "end": "2027-10-24",
+      "status": "published"
+    },
+    {
+      "round": 20,
+      "name": {
+        "it": "Indonesia",
+        "en": "Indonesia"
+      },
+      "circuit": "Mandalika",
+      "start": "2027-10-31",
+      "end": "2027-10-31",
+      "status": "published"
+    },
+    {
+      "round": 21,
+      "name": {
+        "it": "Australia",
+        "en": "Australia"
+      },
+      "circuit": "Adelaide",
+      "start": "2027-11-14",
+      "end": "2027-11-14",
+      "status": "published"
+    },
+    {
+      "round": 22,
+      "name": {
+        "it": "Valencia",
+        "en": "Valencia"
+      },
+      "circuit": "Cheste",
+      "start": "2027-11-28",
+      "end": "2027-11-28",
+      "status": "published"
+    }
+  ]
+}

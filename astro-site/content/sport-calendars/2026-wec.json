@@ -1,0 +1,152 @@
+{
+  "slug": "wec",
+  "year": 2026,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "WEC",
+    "url": "https://www.fiawec.com/en/season/2026"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "6 Hours of Imola",
+        "en": "6 Hours of Imola"
+      },
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "start": "2026-04-17",
+      "end": "2026-04-19",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "6 Hours of Spa-Francorchamps",
+        "en": "6 Hours of Spa-Francorchamps"
+      },
+      "circuit": "Spa-Francorchamps",
+      "start": "2026-05-07",
+      "end": "2026-05-09",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "24 Hours of Le Mans",
+        "en": "24 Hours of Le Mans"
+      },
+      "circuit": "Circuit de la Sarthe",
+      "start": "2026-06-13",
+      "end": "2026-06-14",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "6 Hours of São Paulo",
+        "en": "6 Hours of São Paulo"
+      },
+      "circuit": "Interlagos",
+      "start": "2026-07-10",
+      "end": "2026-07-12",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "Lone Star Le Mans",
+        "en": "Lone Star Le Mans"
+      },
+      "circuit": "Circuit of the Americas",
+      "start": "2026-09-04",
+      "end": "2026-09-06",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "6 Hours of Fuji",
+        "en": "6 Hours of Fuji"
+      },
+      "circuit": "Fuji Speedway",
+      "start": "2026-09-25",
+      "end": "2026-09-27",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "6 Hours of Barcelona",
+        "en": "6 Hours of Barcelona"
+      },
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "start": "2026-10-16",
+      "end": "2026-10-18",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "6 Hours of Monza",
+        "en": "6 Hours of Monza"
+      },
+      "circuit": "Autodromo Nazionale Monza",
+      "start": "2026-11-06",
+      "end": "2026-11-08",
+      "status": "published"
+    }
+  ],
+  "standingsSource": {
+    "label": "WEC",
+    "url": "https://www.fiawec.com/en/season/2026"
+  },
+  "standings": [
+    {
+      "title": {
+        "it": "Primi tre · Piloti Hypercar",
+        "en": "Top three · Hypercar drivers"
+      },
+      "rows": [
+        {
+          "name": "Brendon Hartley / Ryō Hirakawa / Sébastien Buemi",
+          "points": 115,
+          "pos": 1
+        },
+        {
+          "name": "Kamui Kobayashi / Mike Conway / Nyck de Vries",
+          "points": 97,
+          "pos": 2
+        },
+        {
+          "name": "Kevin Magnussen / Raffaele Marciello",
+          "points": 85,
+          "pos": 3
+        }
+      ]
+    },
+    {
+      "title": {
+        "it": "Primi tre · Costruttori Hypercar",
+        "en": "Top three · Hypercar manufacturers"
+      },
+      "rows": [
+        {
+          "name": "Toyota",
+          "points": 215,
+          "pos": 1
+        },
+        {
+          "name": "BMW",
+          "points": 172,
+          "pos": 2
+        },
+        {
+          "name": "Ferrari",
+          "points": 150,
+          "pos": 3
+        }
+      ]
+    }
+  ]
+}

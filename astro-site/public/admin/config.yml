@@ -455,6 +455,304 @@
         }
       ],
       "delete": false
+    },
+    {
+      "name": "sport_manual",
+      "label": "Dati sportivi · Fonti verificate",
+      "folder": "astro-site/content/sport-manual",
+      "create": true,
+      "delete": false,
+      "format": "json",
+      "identifier_field": "slug",
+      "slug": "{{fields.year}}-{{fields.slug}}",
+      "summary": "{{fields.year}} · {{fields.slug}}",
+      "fields": [
+        {
+          "label": "slug",
+          "name": "slug",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Formula 1",
+              "value": "f1"
+            },
+            {
+              "label": "WEC",
+              "value": "wec"
+            },
+            {
+              "label": "WRC",
+              "value": "wrc"
+            },
+            {
+              "label": "MotoGP",
+              "value": "motogp"
+            },
+            {
+              "label": "Moto2",
+              "value": "moto2"
+            },
+            {
+              "label": "Moto3",
+              "value": "moto3"
+            },
+            {
+              "label": "WorldSBK",
+              "value": "worldsbk"
+            },
+            {
+              "label": "Formula 2",
+              "value": "f2"
+            },
+            {
+              "label": "Formula 3",
+              "value": "f3"
+            },
+            {
+              "label": "Formula Regional",
+              "value": "formula-regional"
+            }
+          ]
+        },
+        {
+          "label": "year",
+          "name": "year",
+          "widget": "number",
+          "required": true,
+          "value_type": "int"
+        },
+        {
+          "label": "checkedAt",
+          "name": "checkedAt",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "label": "scope",
+          "name": "scope",
+          "widget": "select",
+          "options": [
+            "published",
+            "dates-only"
+          ],
+          "required": false
+        },
+        {
+          "label": "source",
+          "name": "source",
+          "widget": "object",
+          "fields": [
+            {
+              "label": "label",
+              "name": "label",
+              "widget": "string",
+              "required": true
+            },
+            {
+              "label": "url",
+              "name": "url",
+              "widget": "string",
+              "required": true
+            }
+          ]
+        },
+        {
+          "label": "events",
+          "name": "events",
+          "widget": "list",
+          "fields": [
+            {
+              "label": "round",
+              "name": "round",
+              "widget": "number",
+              "required": true,
+              "value_type": "int"
+            },
+            {
+              "label": "name",
+              "name": "name",
+              "widget": "object",
+              "fields": [
+                {
+                  "label": "it",
+                  "name": "it",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "label": "en",
+                  "name": "en",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "label": "circuit",
+              "name": "circuit",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "country",
+              "name": "country",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "start",
+              "name": "start",
+              "widget": "string",
+              "required": true
+            },
+            {
+              "label": "end",
+              "name": "end",
+              "widget": "string",
+              "required": true
+            },
+            {
+              "label": "status",
+              "name": "status",
+              "widget": "select",
+              "options": [
+                "published",
+                "provisional",
+                "cancelled"
+              ]
+            }
+          ],
+          "required": false
+        },
+        {
+          "label": "standings",
+          "name": "standings",
+          "widget": "list",
+          "fields": [
+            {
+              "label": "title",
+              "name": "title",
+              "widget": "object",
+              "fields": [
+                {
+                  "label": "it",
+                  "name": "it",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "label": "en",
+                  "name": "en",
+                  "widget": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "label": "rows",
+              "name": "rows",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "pos",
+                  "name": "pos",
+                  "widget": "number",
+                  "required": true,
+                  "value_type": "int"
+                },
+                {
+                  "label": "name",
+                  "name": "name",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "label": "detail",
+                  "name": "detail",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "points",
+                  "name": "points",
+                  "widget": "number",
+                  "value_type": "float"
+                }
+              ],
+              "required": false
+            }
+          ],
+          "required": false
+        },
+        {
+          "label": "results",
+          "name": "results",
+          "widget": "list",
+          "fields": [
+            {
+              "label": "round",
+              "name": "round",
+              "widget": "number",
+              "required": true,
+              "value_type": "int"
+            },
+            {
+              "label": "session",
+              "name": "session",
+              "widget": "object",
+              "fields": [
+                {
+                  "label": "code",
+                  "name": "code",
+                  "widget": "string",
+                  "required": true
+                },
+                {
+                  "label": "rows",
+                  "name": "rows",
+                  "widget": "list",
+                  "fields": [
+                    {
+                      "label": "pos",
+                      "name": "pos",
+                      "widget": "number",
+                      "required": true,
+                      "value_type": "int"
+                    },
+                    {
+                      "label": "name",
+                      "name": "name",
+                      "widget": "string",
+                      "required": true
+                    },
+                    {
+                      "label": "team",
+                      "name": "team",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "value",
+                      "name": "value",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "points",
+                      "name": "points",
+                      "widget": "number",
+                      "required": false,
+                      "value_type": "float"
+                    }
+                  ],
+                  "required": false
+                }
+              ]
+            }
+          ],
+          "required": false
+        }
+      ]
     }
   ],
   "locale": "it"

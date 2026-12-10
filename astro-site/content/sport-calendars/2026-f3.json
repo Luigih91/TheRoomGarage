@@ -1,0 +1,397 @@
+{
+  "slug": "f3",
+  "year": 2026,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "Formula 3",
+    "url": "https://www.fiaformula3.com/en/racing/2026"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Australia",
+        "en": "Australia"
+      },
+      "circuit": "Melbourne",
+      "start": "2026-03-06",
+      "end": "2026-03-08",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "Monaco",
+        "en": "Monaco"
+      },
+      "circuit": "Monte Carlo",
+      "start": "2026-06-04",
+      "end": "2026-06-07",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "Barcelona-Catalunya",
+        "en": "Barcelona-Catalunya"
+      },
+      "circuit": "Barcelona",
+      "start": "2026-06-12",
+      "end": "2026-06-14",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "Austria",
+        "en": "Austria"
+      },
+      "circuit": "Spielberg",
+      "start": "2026-06-26",
+      "end": "2026-06-28",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "Great Britain",
+        "en": "Great Britain"
+      },
+      "circuit": "Silverstone",
+      "start": "2026-07-03",
+      "end": "2026-07-05",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "Belgium",
+        "en": "Belgium"
+      },
+      "circuit": "Spa-Francorchamps",
+      "start": "2026-07-17",
+      "end": "2026-07-19",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "Hungary",
+        "en": "Hungary"
+      },
+      "circuit": "Budapest",
+      "start": "2026-07-24",
+      "end": "2026-07-26",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "Italy",
+        "en": "Italy"
+      },
+      "circuit": "Monza",
+      "start": "2026-09-04",
+      "end": "2026-09-06",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "Spain",
+        "en": "Spain"
+      },
+      "circuit": "Madrid",
+      "start": "2026-09-11",
+      "end": "2026-09-13",
+      "status": "published"
+    }
+  ],
+  "results": [
+    {
+      "round": 1,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "B. Del Pino"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "U. Ugochukwu"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "G. Xie"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "B. Badoer"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Wharton"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "T. Naël"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "E. Rivera"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Stromsted"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "U. Ugochukwu"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "M. Gladysz"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Nakamura"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "E. Rivera"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "T. Naël"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "F. Slater"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "T. Kato"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Lacorte"
+          }
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "T. Naël"
+          }
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "session": {
+        "code": "R1",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "P. Clerot"
+          }
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "session": {
+        "code": "R2",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "T. Taponen"
+          }
+        ]
+      }
+    }
+  ],
+  "standingsSource": {
+    "label": "Formula 3",
+    "url": "https://www.fiaformula3.com/en/standings/2026/drivers"
+  },
+  "standings": [
+    {
+      "title": {
+        "it": "Primi tre · Piloti",
+        "en": "Top three · drivers"
+      },
+      "rows": [
+        {
+          "name": "U. Ugochukwu",
+          "points": 159,
+          "pos": 1
+        },
+        {
+          "name": "F. Slater",
+          "points": 145,
+          "pos": 2
+        },
+        {
+          "name": "T. Taponen",
+          "points": 109,
+          "pos": 3
+        }
+      ]
+    },
+    {
+      "title": {
+        "it": "Prime tre · Squadre",
+        "en": "Top three · Teams"
+      },
+      "rows": [
+        {
+          "pos": 1,
+          "name": "Campos Racing",
+          "points": 334
+        },
+        {
+          "pos": 2,
+          "name": "Trident",
+          "points": 217
+        },
+        {
+          "pos": 3,
+          "name": "MP Motorsport",
+          "points": 208
+        }
+      ],
+      "officialSource": {
+        "label": "Formula 3",
+        "url": "https://www.fiaformula3.com/en/standings/2026/teams"
+      }
+    }
+  ]
+}

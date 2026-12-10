@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { SeasonSelect } from "../components/SeasonSelect";
 import { Masthead } from "../components/Masthead";
 import { Footer } from "../components/Footer";
 import { Seo } from "../components/Seo";
@@ -25,7 +27,8 @@ export default function CategoryPage({ slug }) {
   const articles = articlesInCategory(slug);
   const label = pick(categoryLabel(slug));
   const feedSlug = FEED_MAP[slug];
-  const ordered = (SECTION_CHAMPIONSHIPS[slug] || []).map(sport.championship).filter(Boolean);
+  const [year, setYear] = useState(sport.years[0]);
+  const ordered = (SECTION_CHAMPIONSHIPS[slug] || []).map(series => sport.championship(series, year)).filter(Boolean);
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="category-page">
@@ -34,7 +37,7 @@ export default function CategoryPage({ slug }) {
         path={`/categoria/${slug}`}
         rss={feedSlug ? { href: `/api/rss/${feedSlug}.xml`, title: `The Room Garage — ${label}` } : undefined}
       />
-      <Masthead />
+      <Masthead activeSection={slug} />
       <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label }]} />
@@ -46,8 +49,9 @@ export default function CategoryPage({ slug }) {
 
         {ordered.length > 0 && (
           <div className="mt-12 space-y-8" data-testid="category-championships">
+            <SeasonSelect year={year} onChange={setYear} />
             {ordered.map((c) => (
-              <ChampionshipPanel key={c.slug} champ={c} />
+              <ChampionshipPanel key={`${year}-${c.slug}`} champ={c} />
             ))}
           </div>
         )}

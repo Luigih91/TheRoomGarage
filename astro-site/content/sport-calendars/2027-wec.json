@@ -1,0 +1,111 @@
+{
+  "slug": "wec",
+  "year": 2027,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "WEC",
+    "url": "https://www.fiawec.com/en/season/2027"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Qatar 1812km",
+        "en": "Qatar 1812km"
+      },
+      "circuit": "Lusail International Circuit",
+      "start": "2027-03-25",
+      "end": "2027-03-27",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "6 Hours of Imola",
+        "en": "6 Hours of Imola"
+      },
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "start": "2027-04-09",
+      "end": "2027-04-11",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "6 Hours of Silverstone",
+        "en": "6 Hours of Silverstone"
+      },
+      "circuit": "Silverstone",
+      "start": "2027-04-23",
+      "end": "2027-04-25",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "6 Hours of Spa-Francorchamps",
+        "en": "6 Hours of Spa-Francorchamps"
+      },
+      "circuit": "Spa-Francorchamps",
+      "start": "2027-05-13",
+      "end": "2027-05-15",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "24 Hours of Le Mans",
+        "en": "24 Hours of Le Mans"
+      },
+      "circuit": "Circuit de la Sarthe",
+      "start": "2027-06-06",
+      "end": "2027-06-13",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "6 Hours of São Paulo",
+        "en": "6 Hours of São Paulo"
+      },
+      "circuit": "Interlagos",
+      "start": "2027-07-09",
+      "end": "2027-07-11",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "Lone Star Le Mans",
+        "en": "Lone Star Le Mans"
+      },
+      "circuit": "Circuit of the Americas",
+      "start": "2027-09-10",
+      "end": "2027-09-12",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "6 Hours of Fuji",
+        "en": "6 Hours of Fuji"
+      },
+      "circuit": "Fuji Speedway",
+      "start": "2027-09-24",
+      "end": "2027-09-26",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "8 Hours of Bahrain",
+        "en": "8 Hours of Bahrain"
+      },
+      "circuit": "Bahrain International Circuit",
+      "start": "2027-11-04",
+      "end": "2027-11-06",
+      "status": "published"
+    }
+  ]
+}

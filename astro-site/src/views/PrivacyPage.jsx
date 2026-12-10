@@ -36,7 +36,7 @@ const SECTIONS = [
     body: [
       "Questo sito non utilizza cookie di profilazione, cookie analitici o cookie di terze parti, né altri strumenti di tracciamento.",
       "Il selettore non usa cookie: la preferenza di lingua (italiano/inglese) è conservata nello storage di sessione della scheda e permette di navigare nello stesso idioma.",
-      "In assenza di cookie non tecnici, non è richiesto alcun banner di consenso ai sensi delle Linee guida cookie del Garante del 10 giugno 2021. Se in futuro saranno introdotti servizi di terze parti che utilizzano cookie o strumenti di tracciamento, questa informativa sarà aggiornata e, ove richiesto, il consenso sarà raccolto prima della loro attivazione.",
+      "L’anteprima privata usa cookie di autenticazione. Se in futuro verranno introdotti strumenti di tracciamento, questa informativa sarà aggiornata e il consenso raccolto ove richiesto.",
     ],
   },
   {
@@ -48,25 +48,63 @@ const SECTIONS = [
   },
 ];
 
+const EN = {
+  "titolare": {
+    "title": "Data controller",
+    "body": [
+      "The Room Garage (theroomgarage.it) is the data controller. Contact info@theroomgarage.it."
+    ]
+  },
+  "newsletter": {
+    "title": "Data collected: The Paddock Dispatch newsletter",
+    "body": [
+      "The newsletter form in this preview is a demonstration. The address you enter is neither transmitted nor stored."
+    ]
+  },
+  "diritti": {
+    "title": "Your rights",
+    "body": [
+      "Under Articles 15–22 of the GDPR you may exercise your rights of access, rectification, erasure, restriction, portability and objection.",
+      "You can withdraw consent at any time by contacting info@theroomgarage.it. Erasure will follow without undue delay and does not affect the lawfulness of processing before withdrawal.",
+      "You may also lodge a complaint with the Italian Data Protection Authority."
+    ]
+  },
+  "cookie": {
+    "title": "Cookies and tracking",
+    "body": [
+      "The editorial site does not use profiling cookies, analytics cookies or third-party tracking.",
+      "Your Italian or English preference is held in the tab’s session storage so it stays consistent while you navigate.",
+      "The private preview uses authentication cookies. If third-party tracking is introduced in future, this notice will be updated and consent obtained where required."
+    ]
+  },
+  "nota": {
+    "title": "Notice",
+    "body": [
+      "This notice is for information and transparency. It does not constitute legal advice or certification of compliance."
+    ]
+  }
+};
+
 export default function PrivacyPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const sections = lang === "en" ? SECTIONS.map(section => ({ ...section, ...EN[section.id] })) : SECTIONS;
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="privacy-page">
-      <Seo title="Privacy & Cookie Policy" description="Informativa privacy e cookie di The Room Garage: newsletter, diritti GDPR e assenza di cookie di tracciamento." path="/privacy" />
+      <Seo title={lang === "it" ? "Privacy e cookie" : "Privacy & Cookie Policy"} description={lang === "it" ? "Informativa privacy e cookie di The Room Garage." : "The Room Garage privacy and cookie notice."} path="/privacy" />
       <Masthead />
       <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
-          <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Privacy & Cookie Policy" }]} />
+          <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: lang === "it" ? "Privacy e cookie" : "Privacy & Cookie Policy" }]} />
           <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="privacy-eyebrow">
             The Room Garage · GDPR Reg. UE 2016/679
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="privacy-title">
-            Privacy &amp; Cookie Policy
+            {lang === "it" ? "Privacy e cookie" : "Privacy & Cookie Policy"}
           </h1>
         </Reveal>
         <div className="mt-14 space-y-14 max-w-3xl">
-          {SECTIONS.map((section, i) => (
+          {sections.map((section, i) => (
             <Reveal key={section.id} delay={Math.min(i * 0.05, 0.2)}>
               <section data-testid={`privacy-section-${section.id}`} className="border-l-2 border-red-500/60 pl-5 sm:pl-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-400 font-semibold">

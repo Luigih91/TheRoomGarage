@@ -1,0 +1,276 @@
+{
+  "slug": "f1",
+  "year": 2027,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "Formula 1",
+    "url": "https://www.formula1.com/en/racing/2027"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "GP del Bahrain",
+        "en": "Bahrain Grand Prix"
+      },
+      "circuit": "Bahrain International Circuit",
+      "start": "2027-03-12",
+      "end": "2027-03-14",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "GP dell’Arabia Saudita",
+        "en": "Saudi Arabian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-03-19",
+      "end": "2027-03-21",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "GP d’Australia",
+        "en": "Australian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-04-02",
+      "end": "2027-04-04",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "GP del Giappone",
+        "en": "Japanese Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-04-09",
+      "end": "2027-04-11",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "GP di Cina",
+        "en": "Chinese Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-04-16",
+      "end": "2027-04-18",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "GP di Miami",
+        "en": "Miami Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-04-30",
+      "end": "2027-05-02",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "GP del Canada",
+        "en": "Canadian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-05-21",
+      "end": "2027-05-23",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "GP di Monaco",
+        "en": "Monaco Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-06-04",
+      "end": "2027-06-06",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "GP del Portogallo",
+        "en": "Portuguese Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-06-18",
+      "end": "2027-06-20",
+      "status": "published"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "GP di Gran Bretagna",
+        "en": "British Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-07-02",
+      "end": "2027-07-04",
+      "status": "published"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "GP d’Austria",
+        "en": "Austrian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-07-09",
+      "end": "2027-07-11",
+      "status": "published"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "GP del Belgio",
+        "en": "Belgian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-07-23",
+      "end": "2027-07-25",
+      "status": "published"
+    },
+    {
+      "round": 13,
+      "name": {
+        "it": "GP d’Ungheria",
+        "en": "Hungarian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-07-30",
+      "end": "2027-08-01",
+      "status": "published"
+    },
+    {
+      "round": 14,
+      "name": {
+        "it": "GP d’Italia",
+        "en": "Italian Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-09-03",
+      "end": "2027-09-05",
+      "status": "published"
+    },
+    {
+      "round": 15,
+      "name": {
+        "it": "GP di Spagna",
+        "en": "Spanish Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-09-10",
+      "end": "2027-09-12",
+      "status": "published"
+    },
+    {
+      "round": 16,
+      "name": {
+        "it": "GP d’Azerbaigian",
+        "en": "Azerbaijan Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-09-24",
+      "end": "2027-09-26",
+      "status": "published"
+    },
+    {
+      "round": 17,
+      "name": {
+        "it": "GP di Turchia",
+        "en": "Turkish Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-10-01",
+      "end": "2027-10-03",
+      "status": "published"
+    },
+    {
+      "round": 18,
+      "name": {
+        "it": "GP di Singapore",
+        "en": "Singapore Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-10-08",
+      "end": "2027-10-10",
+      "status": "published"
+    },
+    {
+      "round": 19,
+      "name": {
+        "it": "GP degli Stati Uniti",
+        "en": "United States Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-10-22",
+      "end": "2027-10-24",
+      "status": "published"
+    },
+    {
+      "round": 20,
+      "name": {
+        "it": "GP di Città del Messico",
+        "en": "Mexico City Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-10-29",
+      "end": "2027-10-31",
+      "status": "published"
+    },
+    {
+      "round": 21,
+      "name": {
+        "it": "GP di San Paolo",
+        "en": "São Paulo Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-11-05",
+      "end": "2027-11-07",
+      "status": "published"
+    },
+    {
+      "round": 22,
+      "name": {
+        "it": "GP di Las Vegas",
+        "en": "Las Vegas Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-11-18",
+      "end": "2027-11-20",
+      "status": "published"
+    },
+    {
+      "round": 23,
+      "name": {
+        "it": "GP del Qatar",
+        "en": "Qatar Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-12-03",
+      "end": "2027-12-05",
+      "status": "published"
+    },
+    {
+      "round": 24,
+      "name": {
+        "it": "GP di Abu Dhabi",
+        "en": "Abu Dhabi Grand Prix"
+      },
+      "circuit": "",
+      "start": "2027-12-10",
+      "end": "2027-12-12",
+      "status": "published"
+    }
+  ]
+}

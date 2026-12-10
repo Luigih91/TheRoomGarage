@@ -32,7 +32,7 @@ const SECTIONS = [
     id: "fonti-dati",
     title: "Fonti dei dati sportivi",
     body: [
-      "I dati sportivi di Formula 1 (calendari, classifiche, griglie e risultati di sessione) sono forniti da Jolpica-F1, distribuiti con licenza CC BY-NC-SA 4.0: l'attribuzione con link alla fonte è riportata in ogni blocco dati del sito. Per le altre competizioni il sito rimanda alle classifiche ufficiali dei rispettivi organizzatori.",
+      "I calendari di Formula 1 rimandano alla fonte ufficiale. Le classifiche e i risultati F1 disponibili sono adattati da Jolpica-F1, con licenza CC BY-NC-SA 4.0. Per le altre discipline sono citati gli organizzatori dei dati verificati.",
       "La disponibilità tecnica dei dati tramite una fonte non costituisce certificazione di conformità legale né autorizzazione automatica alla pubblicazione: prima di qualsiasi futura attività commerciale, le condizioni di utilizzo dei dati saranno verificate e rinegoziate con i rispettivi titolari.",
     ],
     links: [
@@ -57,25 +57,66 @@ const SECTIONS = [
   },
 ];
 
+const EN = {
+  "legge-62": {
+    "title": "Notice under Italian Law No. 62 of 7 March 2001",
+    "body": [
+      "This site is updated without a regular publication schedule and is not a registered periodical. It is not considered an editorial product under Italian Law No. 62 of 7 March 2001."
+    ]
+  },
+  "natura": {
+    "title": "About the project",
+    "body": [
+      "The Room Garage is an independent, non-commercial personal project about motorsport and automotive culture."
+    ]
+  },
+  "marchi": {
+    "title": "Independence and third-party marks",
+    "body": [
+      "The Room Garage is independent and does not officially represent Formula 1, the FIA, teams or championships. Third-party marks belong to their owners and are used for identification where appropriate."
+    ]
+  },
+  "fonti-dati": {
+    "title": "Sports data sources",
+    "body": [
+      "Formula 1 calendars reference the official championship. Available F1 standings and session results are adapted from Jolpica-F1 under CC BY-NC-SA 4.0. Other disciplines cite their organisers for verified material.",
+      "Any future commercial use requires a separate review of the applicable terms and permissions."
+    ]
+  },
+  "privacy-rimando": {
+    "title": "Privacy and cookies",
+    "body": [
+      "See the Privacy & Cookie Policy for information on data processing, individual rights, cookies and tracking."
+    ]
+  },
+  "trasparenza": {
+    "title": "Transparency notice",
+    "body": [
+      "These notes inform readers. They do not constitute legal advice or certification of compliance, and do not remove applicable obligations."
+    ]
+  }
+};
+
 export default function LegalNotesPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const sections = lang === "en" ? SECTIONS.map(section => ({ ...section, ...EN[section.id] })) : SECTIONS;
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="legal-notes-page">
-      <Seo title="Note legali" description="Note legali di The Room Garage: natura del progetto, marchi di terzi e fonti dei dati sportivi." path="/note-legali" />
+      <Seo title={t("footerLegalNotes")} description={lang === "it" ? "Note legali di The Room Garage" : "The Room Garage legal notes"} path="/note-legali" />
       <Masthead />
       <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
-          <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Note legali" }]} />
+          <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: t("footerLegalNotes") }]} />
           <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="legal-eyebrow">
-            The Room Garage · Informazioni legali
+            The Room Garage · {t("footerLegalNotes")}
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="legal-title">
-            Note legali
+            {t("footerLegalNotes")}
           </h1>
         </Reveal>
         <div className="mt-14 space-y-14 max-w-3xl">
-          {SECTIONS.map((section, i) => (
+          {sections.map((section, i) => (
             <Reveal key={section.id} delay={Math.min(i * 0.05, 0.2)}>
               <section data-testid={`legal-section-${section.id}`} className="border-l-2 border-red-500/60 pl-5 sm:pl-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-400 font-semibold">
@@ -98,7 +139,7 @@ export default function LegalNotesPage() {
                 )}
                 {section.internal && (
                   <Link to={section.internal.to} data-testid="legal-to-privacy-link" className="mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-red-400 underline decoration-red-500/30 underline-offset-4 hover:text-red-300 transition-colors">
-                    {section.internal.label}
+                    {lang === "it" ? section.internal.label : "Read the Privacy & Cookie Policy"}
                   </Link>
                 )}
               </section>

@@ -62,7 +62,7 @@ export function StandingsTable({ table, compact = false, testid, stale = false }
   const { pick } = useLanguage();
   const rows = compact ? table.rows.slice(0, 5) : table.rows;
   return (
-    <div className="border border-white/10 bg-carbon" data-testid={testid}>
+    <div className="min-w-0 border border-white/10 bg-carbon" data-testid={testid}>
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
         <h3 className="font-display text-base font-bold uppercase tracking-tight text-zinc-50">{pick(table.title)}</h3>
         <Trophy size={13} className="text-zinc-400" />
@@ -96,9 +96,9 @@ export function UpdatingCard({ label, testid, source, standingsUrl }) {
         <Trophy size={12} className="text-red-400" /> {label}
       </p>
       <p className="mt-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-telemetry">
-        <RefreshCw size={11} /> {t("updating")}
+        <RefreshCw size={11} /> {t("sportsUnavailable")}
       </p>
-      <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-400">{t("updatingNote")}</p>
+      <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-400">{t("sportsUnavailableDetails")}</p>
       <div className="mt-3 flex flex-col items-start gap-1.5">
         <SourceLink source={source} testid={`${testid}-source-link`} />
         {standingsUrl && (
@@ -192,7 +192,7 @@ export function ChampionshipPanel({ champ }) {
 
         {champ.slug === "f1" && champ.season_concluded && (
           <div className="border-b border-white/10 px-5 lg:px-7 py-4">
-            <Link to="/stagione-2026" data-testid="champ-season-review-f1" className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry hover:text-red-400 transition-colors">
+            <Link to={`/stagione-${champ.season}`} data-testid="champ-season-review-f1" className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry hover:text-red-400 transition-colors">
               <Trophy size={12} className="text-red-400" /> {t("seasonReview")} →
             </Link>
           </div>
@@ -268,7 +268,7 @@ export function ChampionshipPanel({ champ }) {
         {hasEvents && (
           <div className="border-t border-white/10" data-testid={`champ-calendar-${champ.slug}`}>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 lg:px-7 pt-4 pb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
-              {t("calendarLabel")} {champ.season} · {t("officialDates")}
+              {t("calendarLabel")} {champ.season} · {t(champ.scope === "dates-only" ? "datesOnly" : "officialDates")} · {champ.checkedAt}
               <SourceLink source={champ.source} testid={`champ-calendar-source-${champ.slug}`} />
             </p>
             <ol className="max-h-72 overflow-y-auto">
@@ -278,18 +278,19 @@ export function ChampionshipPanel({ champ }) {
                 return (
                   <li
                     key={`${e.start}-${i}`}
-                    className={`flex items-center justify-between gap-4 px-5 lg:px-7 py-2.5 border-t border-white/5 ${isPast ? "opacity-40" : ""} ${isNext ? "bg-red-500/5" : ""}`}
+                    className={`flex flex-wrap items-center justify-between gap-2 px-5 lg:px-7 py-2.5 border-t border-white/5 ${isNext ? "bg-red-500/5" : ""}`}
                   >
                     <span className="flex min-w-0 items-center gap-3">
                       <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isNext ? "bg-red-500" : isPast ? "bg-zinc-700" : "bg-zinc-500"}`} />
                       <span className="min-w-0">
-                        {champ.slug === "f1" && e.round ? (
-                          <Link to={`/gran-premio/${e.round}`} data-testid={`champ-event-link-f1-${i}`} className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200 hover:text-red-400 transition-colors">
+                        {e.href ? (
+                          <Link to={e.href} data-testid={`champ-event-link-f1-${i}`} className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200 hover:text-red-400 transition-colors">
                             {pick(e.name)}
                           </Link>
                         ) : (
                           <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200">{pick(e.name)}</span>
                         )}
+                        {e.note && <span className="block text-xs text-zinc-300">{pick(e.note)}</span>}
                         {e.result && (
                           <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400" data-testid={`champ-event-winner-${champ.slug}-${i}`}>
                             {t("winnerLabel")}: {e.result.winner} · {e.result.team}
@@ -297,8 +298,8 @@ export function ChampionshipPanel({ champ }) {
                         )}
                       </span>
                     </span>
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
-                      {e.circuit} · {fmtEventDates(e, lang)}
+                    <span className="min-w-0 max-w-full break-words font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
+                      {[e.circuit, fmtEventDates(e, lang), e.status === "provisional" ? t("provisionalDate") : e.status === "cancelled" ? t("cancelledEvent") : ""].filter(Boolean).join(" · ")}
                     </span>
                   </li>
                 );
@@ -308,7 +309,7 @@ export function ChampionshipPanel({ champ }) {
         )}
         {!hasEvents && (
           <div className="border-t border-white/10 px-5 lg:px-7 py-6" data-testid={`champ-calendar-empty-${champ.slug}`}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-telemetry">{t("calendarUpdating")}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-telemetry">{t("calendarUnavailable")}</p>
           </div>
         )}
         {champ.note && (

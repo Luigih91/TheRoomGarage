@@ -95,7 +95,7 @@ export default function ArticlePage({ slug }) {
         <span className="ml-3 text-zinc-400">{Math.round(pct * 100)}%</span>
       </div>
 
-      <Masthead />
+      <Masthead activeSection={article.category} />
       <main id="content">
         <article className="mx-auto max-w-4xl px-6 pt-14 lg:pt-20">
           <Reveal>

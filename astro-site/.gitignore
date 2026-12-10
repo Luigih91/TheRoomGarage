@@ -8,3 +8,4 @@ dist/
 .env
 .env.*
 /staging/csp-inline.generated.js
+/src/lib/sport-summary.generated.json

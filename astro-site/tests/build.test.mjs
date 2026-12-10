@@ -46,6 +46,8 @@ test("cinque feed RSS, sitemap e robots", async () => {
     assert.match(xml, /<\/rss>$/);
     if (!path.includes("podcast")) assert.match(xml, /<guid isPermaLink="true">/);
   }
-  assert.equal((await read("sitemap.xml")).match(/<loc>/g).length, archive.routes.length);
+  const sitemap = await read("sitemap.xml");
+  assert.ok((sitemap.match(/<loc>/g) ?? []).length > archive.routes.length);
+  assert.ok(sitemap.includes("/stagione-2027"));
   assert.match(await read("robots.txt"), /Disallow: \//);
 });

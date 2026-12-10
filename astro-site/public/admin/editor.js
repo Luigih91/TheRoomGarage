@@ -43,7 +43,8 @@ async function loadEditor() {
     handler: ({ entry }) => {
       const file = entry.get("path");
       const data = entry.get("data").toJS();
-      if (data.slug && file && file.split("/").at(-1) !== `${data.slug}.json`) {
+      const filename = data.year ? `${data.year}-${data.slug}.json` : `${data.slug}.json`;
+      if (data.slug && file && file.split("/").at(-1) !== filename) {
         throw new Error("Lo slug di un contenuto esistente è permanente. Usa il comando per creare una nuova scheda.");
       }
       if (data.image_url && !/^\/media\/[a-zA-Z0-9_/-]+\.(avif|gif|jpe?g|png|webp)$/i.test(data.image_url)) {

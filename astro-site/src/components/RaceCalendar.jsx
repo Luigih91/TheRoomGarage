@@ -21,7 +21,7 @@ export function RaceCalendar() {
 
   if (!champ) return null;
 
-  const next = champ.next_event;
+  const next = champ.events.find(event => event.end >= sport.updated && event.status === "published");
   const seasonRestart = !next && champ.next_season ? champ.next_season.event : null;
   const targetEv = next ?? seasonRestart;
   const last = champ.last_event;
@@ -44,8 +44,8 @@ export function RaceCalendar() {
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">
             Formula 1 · {t("seasonLabel")} {champ.season}
           </p>
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{t("officialDates")} · {sport.updated}</span>
-          <SourceLink source={champ.source} testid="calendar-source-link" />
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{t("officialDates")} · {seasonRestart ? champ.next_season?.checkedAt ?? champ.checkedAt : champ.checkedAt}</span>
+          <SourceLink source={seasonRestart ? champ.next_season.source : champ.source} testid="calendar-source-link" />
         </div>
       </Reveal>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">

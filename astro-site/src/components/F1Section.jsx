@@ -13,8 +13,8 @@ export function F1Section({ articles, champ }) {
         <div className="border-l-2 border-red-500 pl-5">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("f1Eyebrow")}</p>
           <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("f1Title")}</h2>
-          {champ?.season_concluded && (
-            <Link to="/stagione-2026" data-testid="f1-season-review-link" className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
+          {champ && (
+            <Link to={`/stagione-${champ.season}`} data-testid="f1-season-review-link" className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
               {t("seasonReview")} →
             </Link>
           )}

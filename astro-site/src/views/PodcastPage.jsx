@@ -17,7 +17,7 @@ export default function PodcastPage() {
         path="/podcast"
         rss={{ href: "/api/podcast/feed.xml", title: "The Room Garage Podcast" }}
       />
-      <Masthead />
+      <Masthead activeSection={"podcast"} />
       <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Podcast" }]} />

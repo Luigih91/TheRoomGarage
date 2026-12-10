@@ -37,6 +37,34 @@ try {
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
     await page.getByTestId("lang-it-button").click();
     await page.waitForFunction(() => document.documentElement.lang === "it");
+    const suzuka = new URL("/articolo/dentro-la-notte-di-suzuka", root).href;
+    await page.goto(suzuka);
+    const articleTitle = await page.getByTestId("article-title").textContent();
+    await page.getByTestId("lang-en-button").click();
+    await page.getByTestId("article-title").getByText(/Inside the Suzuka Night/i).waitFor();
+    await page.getByTestId("footer-legal-link").getByText(/Legal notes/i).waitFor();
+    assert.equal(page.url(), suzuka);
+    await page.getByTestId("lang-it-button").click();
+    assert.equal((await page.getByTestId("article-title").textContent()).trim(), articleTitle.trim());
+    assert.equal(page.url(), suzuka);
+
+    for (const [path, active] of [["/categoria/rally", "rally"], ["/articolo/64-gradi-di-piega", "motogp"]]) {
+      await page.goto(new URL(path, root).href);
+      if (width < 700) await page.getByTestId("mobile-menu-button").click();
+      const prefix = width < 700 ? "mobile-nav-" : "nav-";
+      assert.equal(await page.getByTestId(prefix + active).getAttribute("aria-current"), "true");
+      assert.equal(await page.getByTestId(prefix + "f1").getAttribute("aria-current"), null);
+      await page.locator(`[data-testid^="${prefix}"][aria-current="true"]`).waitFor();
+      assert.equal(await page.locator(`[data-testid^="${prefix}"][aria-current="true"]`).count(), 1);
+    }
+    await page.goto(new URL("/categoria/f1", root).href);
+    await page.getByTestId("sport-season-select").selectOption("2027");
+    await page.getByTestId("champ-event-link-f1-0").getByText(/Bahrain/i).waitFor();
+    await page.getByTestId("lang-en-button").click();
+    await page.getByTestId("champ-standings-empty-f1").getByText(/Verified data unavailable/i).waitFor();
+    assert.equal(page.url(), new URL("/categoria/f1", root).href);
+    await page.getByTestId("lang-it-button").click();
+
     const result = await page.goto(new URL("/gran-premio/1", root).href);
     assert.equal(result.status(), 200);
     await page.getByTestId("gp-session-tab-Q").click();

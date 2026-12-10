@@ -9,17 +9,18 @@ import { sport } from "../lib/sport";
 
 const MotionLink = motion(Link);
 
-export function Masthead() {
+export function Masthead({ activeSection }) {
   const { lang, setLang, t, pick } = useLanguage();
   const [open, setOpen] = useState(false);
   const nextGp = sport.championship("f1").next_event;
 
   const today = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", {
+    timeZone: "UTC",
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date());
+  }).format(new Date(`${sport.updated}T12:00:00Z`));
 
   return (
     <>
@@ -40,14 +41,15 @@ export function Masthead() {
 
       <div className="flex items-center justify-between px-4 sm:px-6 lg:px-10 py-3">
         <Logo />
-        <nav className="hidden xl:flex items-center gap-5" aria-label="Primary">
+        <nav className="hidden xl:flex items-center gap-5" aria-label={t("primaryNav")}>
           {NAV_SECTIONS.map((s) => (
             <Link
               key={s.slug}
               to={s.to}
               data-testid={`nav-${s.slug}`}
+              aria-current={s.slug === activeSection ? "true" : undefined}
               className={`font-display text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
-                s.primary ? "text-red-400 hover:text-red-400" : "text-zinc-300 hover:text-red-400"
+                s.slug === activeSection ? "text-red-400 hover:text-red-400" : "text-zinc-300 hover:text-red-400"
               }`}
             >
               {pick(s.label)}
@@ -124,18 +126,19 @@ export function Masthead() {
                 <X size={16} />
               </button>
             </div>
-            <nav className="flex flex-col gap-2 px-6 pt-8 overflow-y-auto max-h-[80vh]" aria-label="Mobile">
+            <nav className="flex flex-col gap-2 px-6 pt-8 overflow-y-auto max-h-[80vh]" aria-label={t("mobileNav")}>
               {NAV_SECTIONS.map((s, i) => (
                 <MotionLink
                   key={s.slug}
                   to={s.to}
                   data-testid={`mobile-nav-${s.slug}`}
+                  aria-current={s.slug === activeSection ? "true" : undefined}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.06 + i * 0.05 }}
                   className={`font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight py-2 border-b border-white/5 ${
-                    s.primary ? "text-red-400" : "text-zinc-100 hover:text-red-400"
+                    s.slug === activeSection ? "text-red-400" : "text-zinc-100 hover:text-red-400"
                   }`}
                 >
                   {pick(s.label)}

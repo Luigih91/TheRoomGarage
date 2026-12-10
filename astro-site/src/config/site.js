@@ -26,7 +26,6 @@ export const NAV_SECTIONS = [
   ...CATEGORIES.map(category => ({
     ...category,
     to: `/categoria/${category.slug}`,
-    primary: category.slug === "f1",
   })),
   { slug: "podcast", to: "/podcast", label: { it: "Podcast", en: "Podcast" } },
 ];

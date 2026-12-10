@@ -1,0 +1,572 @@
+{
+  "slug": "f2",
+  "year": 2026,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "Formula 2",
+    "url": "https://www.fiaformula2.com/Calendar?seasonid=183"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Australia",
+        "en": "Australia"
+      },
+      "circuit": "Melbourne",
+      "start": "2026-03-06",
+      "end": "2026-03-08",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "Miami",
+        "en": "Miami"
+      },
+      "circuit": "Miami Gardens",
+      "start": "2026-05-01",
+      "end": "2026-05-03",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "Canada",
+        "en": "Canada"
+      },
+      "circuit": "Montréal",
+      "start": "2026-05-22",
+      "end": "2026-05-24",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "Monaco",
+        "en": "Monaco"
+      },
+      "circuit": "Monte Carlo",
+      "start": "2026-06-04",
+      "end": "2026-06-07",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "Barcelona-Catalunya",
+        "en": "Barcelona-Catalunya"
+      },
+      "circuit": "Barcelona",
+      "start": "2026-06-12",
+      "end": "2026-06-14",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "Austria",
+        "en": "Austria"
+      },
+      "circuit": "Spielberg",
+      "start": "2026-06-26",
+      "end": "2026-06-28",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "Great Britain",
+        "en": "Great Britain"
+      },
+      "circuit": "Silverstone",
+      "start": "2026-07-03",
+      "end": "2026-07-05",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "Belgium",
+        "en": "Belgium"
+      },
+      "circuit": "Spa-Francorchamps",
+      "start": "2026-07-17",
+      "end": "2026-07-19",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "Hungary",
+        "en": "Hungary"
+      },
+      "circuit": "Budapest",
+      "start": "2026-07-24",
+      "end": "2026-07-26",
+      "status": "published"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "Italy",
+        "en": "Italy"
+      },
+      "circuit": "Monza",
+      "start": "2026-09-04",
+      "end": "2026-09-06",
+      "status": "published"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "Spain",
+        "en": "Spain"
+      },
+      "circuit": "Madrid",
+      "start": "2026-09-11",
+      "end": "2026-09-13",
+      "status": "published"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "Azerbaijan",
+        "en": "Azerbaijan"
+      },
+      "circuit": "Baku",
+      "start": "2026-09-24",
+      "end": "2026-09-26",
+      "status": "published"
+    },
+    {
+      "round": 13,
+      "name": {
+        "it": "Qatar",
+        "en": "Qatar"
+      },
+      "circuit": "Lusail",
+      "start": "2026-11-27",
+      "end": "2026-11-29",
+      "status": "published"
+    },
+    {
+      "round": 14,
+      "name": {
+        "it": "Abu Dhabi",
+        "en": "Abu Dhabi"
+      },
+      "circuit": "Yas Marina",
+      "start": "2026-12-04",
+      "end": "2026-12-06",
+      "status": "published"
+    }
+  ],
+  "results": [
+    {
+      "round": 1,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Dürksen"
+          }
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Tsolov"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Tsolov"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "G. Mini"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Leon"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "M. Stenshorne"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Leon"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Tsolov"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "K. Maini"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "R. Camara"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Bennett"
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Tsolov"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Tsolov"
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Tsolov"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Dürksen"
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "R. Camara"
+          }
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "G. Mini"
+          }
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "N. Leon"
+          }
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Dürksen"
+          }
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "J. Dürksen"
+          }
+        ]
+      }
+    },
+    {
+      "round": 11,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "R. Miyata"
+          }
+        ]
+      }
+    },
+    {
+      "round": 11,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "D. Beganovic"
+          }
+        ]
+      }
+    },
+    {
+      "round": 12,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "D. Beganovic"
+          }
+        ]
+      }
+    },
+    {
+      "round": 12,
+      "session": {
+        "code": "R1",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "A. Dunne"
+          }
+        ]
+      }
+    },
+    {
+      "round": 12,
+      "session": {
+        "code": "R2",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "R. Camara"
+          }
+        ]
+      }
+    },
+    {
+      "round": 13,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "M. Stenshorne"
+          }
+        ]
+      }
+    },
+    {
+      "round": 13,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "A. Dunne"
+          }
+        ]
+      }
+    },
+    {
+      "round": 14,
+      "session": {
+        "code": "SR",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "D. Beganovic"
+          }
+        ]
+      }
+    },
+    {
+      "round": 14,
+      "session": {
+        "code": "R",
+        "rows": [
+          {
+            "pos": 1,
+            "name": "A. Dunne"
+          }
+        ]
+      }
+    }
+  ],
+  "standingsSource": {
+    "label": "Formula 2",
+    "url": "https://www.fiaformula2.com/en/standings/2026/drivers"
+  },
+  "standings": [
+    {
+      "title": {
+        "it": "Primi tre · Piloti",
+        "en": "Top three · drivers"
+      },
+      "rows": [
+        {
+          "name": "A. Dunne",
+          "points": 242,
+          "pos": 1
+        },
+        {
+          "name": "N. Tsolov",
+          "points": 220,
+          "pos": 2
+        },
+        {
+          "name": "R. Camara",
+          "points": 207,
+          "pos": 3
+        }
+      ]
+    },
+    {
+      "title": {
+        "it": "Prime tre · Squadre",
+        "en": "Top three · Teams"
+      },
+      "rows": [
+        {
+          "pos": 1,
+          "name": "Campos Racing",
+          "points": 388
+        },
+        {
+          "pos": 2,
+          "name": "Rodin Motorsport",
+          "points": 360
+        },
+        {
+          "pos": 3,
+          "name": "Invicta Racing",
+          "points": 319
+        }
+      ],
+      "officialSource": {
+        "label": "Formula 2",
+        "url": "https://www.fiaformula2.com/en/standings/2026/teams"
+      }
+    }
+  ]
+}

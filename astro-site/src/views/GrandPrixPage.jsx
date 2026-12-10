@@ -7,7 +7,8 @@ import { Breadcrumb } from "../components/Breadcrumb";
 import { Reveal } from "../components/Reveal";
 import { SourceLine, UpdatingCard, fmtEventDates } from "../components/ChampionshipPanel";
 import { useLanguage } from "../i18n/LanguageContext";
-import { sport } from "../lib/sport";
+import { sportSections } from "../lib/sport-model.mjs";
+import { categoryLabel } from "../config/site";
 
 const SESSION_LABELS = {
   FP1: { it: "Prove Libere 1", en: "Free Practice 1" },
@@ -17,6 +18,8 @@ const SESSION_LABELS = {
   SR: { it: "Sprint", en: "Sprint" },
   Q: { it: "Qualifiche", en: "Qualifying" },
   R: { it: "Gara", en: "Race" },
+  R1: { it: "Gara 1", en: "Race 1" },
+  R2: { it: "Gara 2", en: "Race 2" },
 };
 
 function SessionTable({ session, stale, updated, source, testid }) {
@@ -34,7 +37,7 @@ function SessionTable({ session, stale, updated, source, testid }) {
         {session.rows.map((r) => (
           <li key={r.pos ?? r.name} className="flex items-center justify-between gap-3 px-5 py-2.5 border-b border-white/5 last:border-0">
             <span className="flex min-w-0 items-center gap-3">
-              <span className={`w-6 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.pos ?? "—"}</span>
+              <span className={`w-6 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.classification || r.pos || "—"}</span>
               <span className="min-w-0">
                 <span className="block truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
                 {r.team && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.team}</span>}
@@ -59,10 +62,9 @@ function SessionName({ code }) {
   return <>{pick(SESSION_LABELS[code])}</>;
 }
 
-export default function GrandPrixPage({ round }) {
+export default function GrandPrixPage({ data }) {
   const { t, pick, lang } = useLanguage();
-  const data = sport.race(round);
-  const error = !data;
+  const section = sportSections[data.slug];
   const [active, setActive] = useState(data?.sessions.at(-1)?.code ?? null);
 
   const sessions = data?.sessions || [];
@@ -70,36 +72,42 @@ export default function GrandPrixPage({ round }) {
 
   return (
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="gp-page">
-      <Seo title={data ? pick(data.name) : "Gran Premio"} description={t("sessionsTitle")} path={`/gran-premio/${round}`} />
-      <Masthead />
+      <Seo title={data ? pick(data.name) : "Gran Premio"} description={t("sessionsTitle")} path={data.href} />
+      <Masthead activeSection={section} />
       <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>
           <Breadcrumb
             items={[
               { label: t("breadcrumbHome"), to: "/" },
-              { label: "Formula 1", to: "/categoria/f1" },
-              { label: data ? pick(data.name) : `Round ${round}` },
+              { label: pick(categoryLabel(section)), to: `/categoria/${section}` },
+              { label: pick(data.name) },
             ]}
           />
           {data && (
             <>
               <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="gp-round">
-                DEMO · {data.updated} · {t("roundLabel")} {data.round} · {t("seasonLabel")} 2026
+                {t("roundLabel")} {data.round} · {t("seasonLabel")} {data.year} {data.status === "provisional" && `· ${t("provisionalDate")}`} {data.status === "cancelled" && `· ${t("cancelledEvent")}`}
               </p>
               <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="gp-title">
                 {pick(data.name)}
               </h1>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-testid="gp-meta">
-                {data.circuit} · {data.country} · {fmtEventDates(data, lang)}
+                {[data.circuit, data.country, fmtEventDates(data, lang)].filter(Boolean).join(" · ")}
               </p>
+              {data.note && (
+                <p className="mt-4 text-sm text-zinc-300">
+                  {pick(data.note)} <a className="underline" href={data.noteSource.url}>{data.noteSource.label}</a>
+                </p>
+              )}
+              <SourceLine source={data.source.label} sourceUrl={data.source.url} updated={data.checkedAt} testid="gp-calendar-source" />
             </>
           )}
         </Reveal>
 
         <div className="mt-12 max-w-4xl">
-          {error || (data && sessions.length === 0) ? (
+          {sessions.length === 0 ? (
             <Reveal delay={0.05}>
-              <UpdatingCard label={t("sessionsTitle")} testid="gp-sessions-empty" source={data?.source ?? { label: "Jolpica-F1", url: "https://jolpi.ca" }} />
+              <UpdatingCard label={t("sessionsTitle")} testid="gp-sessions-empty" source={data.source} />
             </Reveal>
           ) : (
             data && (
@@ -121,10 +129,11 @@ export default function GrandPrixPage({ round }) {
                     ))}
                   </div>
                 </Reveal>
+                {data.license && <a className="mt-4 inline-block text-xs text-zinc-300 underline" href={data.license}>CC BY-NC-SA 4.0</a>}
                 {activeSession && (
                   <Reveal delay={0.1}>
                     <div className="mt-6">
-                      <SessionTable session={activeSession} stale={data.stale} updated={data.updated} source={data.source} testid={`gp-session-table-${activeSession.code}`} />
+                      <SessionTable session={activeSession} stale={data.stale} updated={data.updated} source={data.resultsSource} testid={`gp-session-table-${activeSession.code}`} />
                     </div>
                   </Reveal>
                 )}

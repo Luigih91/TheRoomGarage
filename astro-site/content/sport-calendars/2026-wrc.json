@@ -1,0 +1,218 @@
+{
+  "slug": "wrc",
+  "year": 2026,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "FIA · WRC",
+    "url": "https://www.fia.com/events/world-rally-championship/season-2026/fia-world-rally-championship-2026"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Rallye Monte-Carlo",
+        "en": "Rallye Monte-Carlo"
+      },
+      "circuit": "",
+      "start": "2026-01-22",
+      "end": "2026-01-25",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "Rally Sweden",
+        "en": "Rally Sweden"
+      },
+      "circuit": "",
+      "start": "2026-02-12",
+      "end": "2026-02-15",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "Safari Rally Kenya",
+        "en": "Safari Rally Kenya"
+      },
+      "circuit": "",
+      "start": "2026-03-12",
+      "end": "2026-03-15",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "Croatia Rally",
+        "en": "Croatia Rally"
+      },
+      "circuit": "",
+      "start": "2026-04-09",
+      "end": "2026-04-12",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "Rally Islas Canarias",
+        "en": "Rally Islas Canarias"
+      },
+      "circuit": "",
+      "start": "2026-04-22",
+      "end": "2026-04-26",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "Rally Portugal",
+        "en": "Rally Portugal"
+      },
+      "circuit": "",
+      "start": "2026-05-07",
+      "end": "2026-05-10",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "Rally Japan",
+        "en": "Rally Japan"
+      },
+      "circuit": "",
+      "start": "2026-05-28",
+      "end": "2026-05-31",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "Acropolis Rally",
+        "en": "Acropolis Rally"
+      },
+      "circuit": "",
+      "start": "2026-06-25",
+      "end": "2026-06-28",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "Rally Estonia",
+        "en": "Rally Estonia"
+      },
+      "circuit": "",
+      "start": "2026-07-16",
+      "end": "2026-07-19",
+      "status": "published"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "Rally Finland",
+        "en": "Rally Finland"
+      },
+      "circuit": "",
+      "start": "2026-07-30",
+      "end": "2026-08-02",
+      "status": "published"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "Rally del Paraguay",
+        "en": "Rally del Paraguay"
+      },
+      "circuit": "",
+      "start": "2026-08-28",
+      "end": "2026-08-30",
+      "status": "published"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "Rally Chile Biobío",
+        "en": "Rally Chile Biobío"
+      },
+      "circuit": "",
+      "start": "2026-09-10",
+      "end": "2026-09-13",
+      "status": "published"
+    },
+    {
+      "round": 13,
+      "name": {
+        "it": "Rally d’Italia",
+        "en": "Rally d’Italia"
+      },
+      "circuit": "",
+      "start": "2026-10-01",
+      "end": "2026-10-04",
+      "status": "published"
+    },
+    {
+      "round": 14,
+      "name": {
+        "it": "Rally Saudi Arabia",
+        "en": "Rally Saudi Arabia"
+      },
+      "circuit": "",
+      "start": "2026-11-12",
+      "end": "2026-11-15",
+      "status": "cancelled"
+    }
+  ],
+  "standingsSource": {
+    "label": "FIA · WRC",
+    "url": "https://www.fia.com/events/world-rally-championship/season-2026/standings"
+  },
+  "standings": [
+    {
+      "title": {
+        "it": "Primi tre · Piloti WRC",
+        "en": "Top three · WRC drivers"
+      },
+      "rows": [
+        {
+          "pos": 1,
+          "name": "Elfyn Evans",
+          "points": 243
+        },
+        {
+          "pos": 2,
+          "name": "Oliver Solberg",
+          "points": 238
+        },
+        {
+          "pos": 3,
+          "name": "Sami Pajari",
+          "points": 237
+        }
+      ]
+    },
+    {
+      "title": {
+        "it": "Primi tre · Costruttori WRC",
+        "en": "Top three · WRC manufacturers"
+      },
+      "rows": [
+        {
+          "pos": 1,
+          "name": "Toyota Gazoo Racing WRT",
+          "points": 662
+        },
+        {
+          "pos": 2,
+          "name": "Hyundai Shell Mobis World Rally Team",
+          "points": 440
+        },
+        {
+          "pos": 3,
+          "name": "Toyota Gazoo Racing WRT2",
+          "points": 251
+        }
+      ]
+    }
+  ]
+}

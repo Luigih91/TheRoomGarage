@@ -1,0 +1,177 @@
+{
+  "slug": "wrc",
+  "year": 2027,
+  "checkedAt": "2026-12-10",
+  "scope": "published",
+  "source": {
+    "label": "WRC",
+    "url": "https://www.wrc.com/en/calendar"
+  },
+  "events": [
+    {
+      "round": 1,
+      "name": {
+        "it": "Rallye Monte-Carlo",
+        "en": "Rallye Monte-Carlo"
+      },
+      "circuit": "",
+      "start": "2027-01-21",
+      "end": "2027-01-24",
+      "status": "published"
+    },
+    {
+      "round": 2,
+      "name": {
+        "it": "Rally Sweden",
+        "en": "Rally Sweden"
+      },
+      "circuit": "",
+      "start": "2027-02-18",
+      "end": "2027-02-21",
+      "status": "published"
+    },
+    {
+      "round": 3,
+      "name": {
+        "it": "Safari Rally Kenya",
+        "en": "Safari Rally Kenya"
+      },
+      "circuit": "",
+      "start": "2027-03-18",
+      "end": "2027-03-21",
+      "status": "published"
+    },
+    {
+      "round": 4,
+      "name": {
+        "it": "Croatia Rally",
+        "en": "Croatia Rally"
+      },
+      "circuit": "",
+      "start": "2027-04-08",
+      "end": "2027-04-11",
+      "status": "published"
+    },
+    {
+      "round": 5,
+      "name": {
+        "it": "Rally Islas Canarias",
+        "en": "Rally Islas Canarias"
+      },
+      "circuit": "",
+      "start": "2027-05-06",
+      "end": "2027-05-09",
+      "status": "published"
+    },
+    {
+      "round": 6,
+      "name": {
+        "it": "Rally Japan",
+        "en": "Rally Japan"
+      },
+      "circuit": "",
+      "start": "2027-06-03",
+      "end": "2027-06-06",
+      "status": "published"
+    },
+    {
+      "round": 7,
+      "name": {
+        "it": "Acropolis Rally Greece",
+        "en": "Acropolis Rally Greece"
+      },
+      "circuit": "",
+      "start": "2027-06-24",
+      "end": "2027-06-27",
+      "status": "published"
+    },
+    {
+      "round": 8,
+      "name": {
+        "it": "Rally d’Italia",
+        "en": "Rally d’Italia"
+      },
+      "circuit": "",
+      "start": "2027-07-08",
+      "end": "2027-07-11",
+      "status": "published"
+    },
+    {
+      "round": 9,
+      "name": {
+        "it": "Rally Estonia",
+        "en": "Rally Estonia"
+      },
+      "circuit": "",
+      "start": "2027-07-22",
+      "end": "2027-07-25",
+      "status": "published"
+    },
+    {
+      "round": 10,
+      "name": {
+        "it": "Rally Finland",
+        "en": "Rally Finland"
+      },
+      "circuit": "",
+      "start": "2027-07-29",
+      "end": "2027-08-01",
+      "status": "published"
+    },
+    {
+      "round": 11,
+      "name": {
+        "it": "Rally US",
+        "en": "Rally US"
+      },
+      "circuit": "",
+      "start": "2027-08-26",
+      "end": "2027-08-29",
+      "status": "published"
+    },
+    {
+      "round": 12,
+      "name": {
+        "it": "Rally Scotland",
+        "en": "Rally Scotland"
+      },
+      "circuit": "",
+      "start": "2027-09-30",
+      "end": "2027-10-03",
+      "status": "published"
+    },
+    {
+      "round": 13,
+      "name": {
+        "it": "Rally del Paraguay",
+        "en": "Rally del Paraguay"
+      },
+      "circuit": "",
+      "start": "2027-10-21",
+      "end": "2027-10-24",
+      "status": "published"
+    },
+    {
+      "round": 14,
+      "name": {
+        "it": "Rally Chile Biobío",
+        "en": "Rally Chile Biobío"
+      },
+      "circuit": "",
+      "start": "2027-11-04",
+      "end": "2027-11-07",
+      "status": "published"
+    },
+    {
+      "round": 15,
+      "name": {
+        "it": "Rally Saudi Arabia",
+        "en": "Rally Saudi Arabia"
+      },
+      "circuit": "",
+      "start": "2027-11-24",
+      "end": "2027-11-27",
+      "status": "published"
+    }
+  ]
+}
