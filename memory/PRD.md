@@ -95,6 +95,12 @@ Build the first version of TheRoomGarage.it, a premium editorial digital media w
 2. ACTIVATION (blocked, awaits user): register at ocblacktop.com, set BLACKTOP_API_KEY in backend/.env, confirm publication-rights clearance → live MotoGP/Moto2/Moto3/WEC/WRC data activates with no further code changes
 3. Real video player for Garage Cinema
 
+## Implemented (2026-12-10, batch 17 — 2026 SEASON REVIEW PAGE)
+- New page /stagione-2026 ("Riepilogo stagione 2026") built entirely from cached Jolpica-F1 data (no new upstream dependency): stats band (drivers' champion Antonelli 442pt, constructors' champion Mercedes 736pt, 23 races held, 6 different winners), full "Vincitori di ogni Gran Premio" table — all 23 rounds with podium (1°/2°/3° + team) and fastest lap, each round linking to its /gran-premio/:round page — wins & podiums per driver (Antonelli 10 vittorie/18 podi, Verstappen 5/14, Russell 3/9, Norris 3/7, Hamilton 1/7), wins per team (Mercedes 13, Red Bull 5, McLaren 3, Ferrari 2), final full drivers' and constructors' standings with Jolpica attribution
+- Backend: GET /api/f1/season/{year} computes the review from f1_cache (404 other years, 503 if no cache)
+- Entry points: banner link on the F1 category panel (visible when season concluded) + link under the homepage F1 section heading
+- Verified: API stats/rows/FL per round, 23 winner rows, GP row link navigation, both entry links, responsive 375/768/1366, no console errors
+
 ## Implemented (2026-12-10, batch 16 — DISTINCT COVERS + 2027 COUNTDOWN)
 - Cover images: championship article image_url was pointing to a missing local file (/api/files/covers/... 404, likely from another session) — replaced with a design_agent-curated championship trophy image; test article was duplicating the "guerra-di-telemetrie" image — replaced with a curated pit-garage testing image; DB audit confirms zero duplicate image_url across all articles; both URLs return 200; seed_data.py aligned
 - Countdown to the new season: sports_data F1 now carries next_season (officially verified: 2027 opens in Bahrain, 12–14 March 2027, source formula1.com/en/racing/2027); RaceCalendar strip shows "Si riparte · Stagione 2027 — GP del Bahrain" with live countdown (91 days at verification) and ChampionshipPanel's next-event card shows the 2027 opener when the current season is concluded; last event remains Abu Dhabi 4–6 Dec

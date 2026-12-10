@@ -346,3 +346,111 @@ async def get_race_weekend(db, round_num):
     if cached:
         return _weekend_payload(cached["data"], _as_utc(cached["fetched_at"]), True)
     return None
+
+
+def build_season_review(docs):
+    """End-of-season review built entirely from the cached Jolpica data:
+    per-round podium + fastest lap, wins/podiums statistics and final tables."""
+    cal_doc = docs.get(f"calendar:{SEASON}")
+    drv_doc = docs.get(f"drivers:{SEASON}")
+    con_doc = docs.get(f"constructors:{SEASON}")
+    if not cal_doc or not drv_doc:
+        return None
+
+    rounds = []
+    wins_d, podiums_d, wins_t = {}, {}, {}
+    for race in _races(cal_doc["data"]):
+        rnd = int(race["round"])
+        entry = {
+            "round": rnd,
+            "name": {"it": _name_it(rnd, race["raceName"]), "en": race["raceName"]},
+            "circuit": race["Circuit"]["circuitName"],
+            "country": race["Circuit"]["Location"]["country"],
+            "start": (race.get("FirstPractice") or {}).get("date") or race["date"],
+            "end": race["date"],
+        }
+        res_doc = docs.get(f"results:{SEASON}:{rnd}")
+        if res_doc:
+            races = _races(res_doc["data"])
+            if races and races[0].get("Results"):
+                results = races[0]["Results"]
+                podium = [
+                    {"pos": int(r["position"]), "name": _driver_name(r["Driver"]), "team": r["Constructor"]["name"]}
+                    for r in results[:3]
+                ]
+                entry["podium"] = podium
+                fl = next((r for r in results if r.get("FastestLap", {}).get("rank") == "1"), None)
+                if fl:
+                    entry["fastest_lap"] = {"name": _driver_name(fl["Driver"]), "time": fl["FastestLap"]["Time"]["time"]}
+                winner = podium[0]
+                wins_d[winner["name"]] = wins_d.get(winner["name"], 0) + 1
+                wins_t[winner["team"]] = wins_t.get(winner["team"], 0) + 1
+                for p in podium:
+                    podiums_d[p["name"]] = podiums_d.get(p["name"], 0) + 1
+        rounds.append(entry)
+
+    drv_standings = _standings_list(drv_doc["data"]).get("DriverStandings") or []
+    con_standings = _standings_list(con_doc["data"]).get("ConstructorStandings") or [] if con_doc else []
+    stats = {
+        "races": sum(1 for r in rounds if "podium" in r),
+        "different_winners": len(wins_d),
+        "champion": {
+            "name": _driver_name(drv_standings[0]["Driver"]),
+            "team": (drv_standings[0].get("Constructors") or [{}])[-1].get("name", ""),
+            "points": _points(drv_standings[0]["points"]),
+        } if drv_standings else None,
+        "team_champion": {
+            "name": con_standings[0]["Constructor"]["name"],
+            "points": _points(con_standings[0]["points"]),
+        } if con_standings else None,
+    }
+
+    tables = []
+    if drv_standings:
+        tables.append({
+            "title": {"it": "Classifica finale piloti", "en": "Final drivers' standings"},
+            "source": f"{SOURCE_LABEL} · {LICENSE}",
+            "source_url": SOURCE_URL,
+            "updated": _as_utc(drv_doc["fetched_at"]).isoformat(),
+            "rows": [
+                {"pos": int(s["position"]), "name": _driver_name(s["Driver"]),
+                 "detail": (s.get("Constructors") or [{}])[-1].get("name", ""),
+                 "points": _points(s["points"])}
+                for s in drv_standings
+            ],
+        })
+    if con_standings:
+        tables.append({
+            "title": {"it": "Classifica finale costruttori", "en": "Final constructors' standings"},
+            "source": f"{SOURCE_LABEL} · {LICENSE}",
+            "source_url": SOURCE_URL,
+            "updated": _as_utc(con_doc["fetched_at"]).isoformat(),
+            "rows": [
+                {"pos": int(s["position"]), "name": s["Constructor"]["name"],
+                 "detail": s["Constructor"].get("nationality", ""),
+                 "points": _points(s["points"])}
+                for s in con_standings
+            ],
+        })
+
+    core_prefixes = ("calendar:", "drivers:", "constructors:", "results:")
+    fetched = [_as_utc(d["fetched_at"]) for k, d in docs.items() if k.startswith(core_prefixes) and d.get("fetched_at")]
+    oldest = min(fetched) if fetched else None
+    return {
+        "season": SEASON,
+        "rounds": rounds,
+        "stats": stats,
+        "wins_drivers": sorted(
+            ({"name": k, "wins": v, "podiums": podiums_d.get(k, 0)} for k, v in wins_d.items()),
+            key=lambda x: (-x["wins"], -x["podiums"], x["name"]),
+        ),
+        "wins_teams": sorted(({"name": k, "wins": v} for k, v in wins_t.items()), key=lambda x: (-x["wins"], x["name"])),
+        "standings": tables,
+        "live": {
+            "label": SOURCE_LABEL,
+            "url": SOURCE_URL,
+            "license": LICENSE,
+            "updated": oldest.isoformat() if oldest else None,
+            "stale": bool(oldest and _now() - oldest > STALE_AFTER),
+        },
+    }

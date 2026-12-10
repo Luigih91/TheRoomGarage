@@ -190,6 +190,13 @@ export function ChampionshipPanel({ champ }) {
           </span>
         </div>
 
+        {champ.slug === "f1" && champ.season_concluded && (
+          <div className="border-b border-white/10 px-5 lg:px-7 py-4">
+            <Link to="/stagione-2026" data-testid="champ-season-review-f1" className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry hover:text-red-400 transition-colors">
+              <Trophy size={12} className="text-red-500" /> {t("seasonReview")} →
+            </Link>
+          </div>
+        )}
         <div className="grid gap-px bg-white/5 sm:grid-cols-3">
           <InfoCard icon={Flag} label={t("lastEvent")} testid={`champ-last-${champ.slug}`}>
             {champ.last_event ? (

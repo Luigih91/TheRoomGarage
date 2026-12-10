@@ -11,7 +11,7 @@ from pathlib import Path
 
 from seed_data import ARTICLES, AUTHORS, CATEGORIES, TICKER_ITEMS
 from sports_data import CHAMPIONSHIPS, F1_EVENTS
-from f1_data import refresh_f1, build_live_champ, cron_f1_refresh_handler, get_race_weekend
+from f1_data import refresh_f1, build_live_champ, cron_f1_refresh_handler, get_race_weekend, build_season_review, SEASON as F1_SEASON
 from ocb_data import SERIES as OCB_SERIES, build_ocb_champ, refresh_ocb, cron_ocb_refresh_handler
 
 ROOT_DIR = Path(__file__).parent
@@ -165,6 +165,17 @@ async def cron_f1_refresh(request: Request):
 @api_router.post("/cron/ocb-refresh")
 async def cron_ocb_refresh(request: Request):
     return await cron_ocb_refresh_handler(request, db)
+
+
+@api_router.get("/f1/season/{year}")
+async def get_f1_season(year: int):
+    if year != F1_SEASON:
+        raise HTTPException(status_code=404, detail="Season not found")
+    docs = {d["key"]: d async for d in db.f1_cache.find({})}
+    review = build_season_review(docs)
+    if not review:
+        raise HTTPException(status_code=503, detail="Season data not available")
+    return review
 
 
 @api_router.get("/f1/races/{round_num}")

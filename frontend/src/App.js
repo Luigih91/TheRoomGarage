@@ -12,6 +12,7 @@ import NewsroomPage from "@/pages/NewsroomPage";
 import AboutPage from "@/pages/AboutPage";
 import PodcastPage from "@/pages/PodcastPage";
 import GrandPrixPage from "@/pages/GrandPrixPage";
+import Season2026Page from "@/pages/Season2026Page";
 import LegalNotesPage from "@/pages/LegalNotesPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 
@@ -54,6 +55,7 @@ function App() {
           <Route path="/chi-siamo" element={<AboutPage />} />
           <Route path="/podcast" element={<PodcastPage />} />
           <Route path="/gran-premio/:round" element={<GrandPrixPage />} />
+          <Route path="/stagione-2026" element={<Season2026Page />} />
           <Route path="/note-legali" element={<LegalNotesPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="*" element={<HomePage />} />
