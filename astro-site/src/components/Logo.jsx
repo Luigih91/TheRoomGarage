@@ -36,7 +36,7 @@ export function Logo() {
         <span className="block font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-zinc-50">
           The Room Garage
         </span>
-        <span className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-red-500 mt-1">
+        <span className="block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-red-400 mt-1">
           Motorsport Magazine
         </span>
       </span>

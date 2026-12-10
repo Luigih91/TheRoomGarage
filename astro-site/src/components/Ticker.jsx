@@ -13,7 +13,7 @@ export function Ticker({ items }) {
         {row.map((item, i) => (
           <span
             key={i}
-            className="mx-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500"
+            className="mx-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400"
           >
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-red-500" />
             {pick(item)}

@@ -114,10 +114,10 @@ export default function AboutPage() {
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="about-page">
       <Seo title={t("aboutTitle")} description={t("aboutMetaDesc")} path="/chi-siamo" />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: t("aboutTitle") }]} />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="about-ecosystem">
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="about-ecosystem">
             {ECOSYSTEM.publisher} · {ECOSYSTEM.macroArea} · {ECOSYSTEM.brand}
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="about-title">
@@ -128,7 +128,7 @@ export default function AboutPage() {
           {SECTIONS.map((section, i) => (
             <Reveal key={section.id} delay={Math.min(i * 0.05, 0.2)}>
               <section data-testid={`about-section-${section.id}`} className="border-l-2 border-red-500/60 pl-5 sm:pl-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-500 font-semibold">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-400 font-semibold">
                   {String.fromCharCode(65 + i)}
                 </p>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-zinc-50">
@@ -147,19 +147,19 @@ export default function AboutPage() {
           <Reveal delay={0.1}>
             <Link to="/redazione" data-testid="about-redazione-link" className="group flex h-full items-center justify-between border border-white/10 bg-surface p-6 hover:border-red-500/40 transition-colors duration-300">
               <span className="flex items-center gap-3">
-                <Users size={18} className="text-red-500" />
+                <Users size={18} className="text-red-400" />
                 <span className="font-display text-xl font-bold uppercase tracking-tight text-zinc-50 group-hover:text-red-400 transition-colors">{t("aboutCtaRedazione")}</span>
               </span>
-              <ArrowUpRight size={16} className="text-zinc-600 group-hover:text-red-500 transition-colors" />
+              <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-red-400 transition-colors" />
             </Link>
           </Reveal>
           <Reveal delay={0.16}>
             <Link to="/podcast" data-testid="about-podcast-link" className="group flex h-full items-center justify-between border border-white/10 bg-surface p-6 hover:border-red-500/40 transition-colors duration-300">
               <span className="flex items-center gap-3">
-                <Mic size={18} className="text-red-500" />
+                <Mic size={18} className="text-red-400" />
                 <span className="font-display text-xl font-bold uppercase tracking-tight text-zinc-50 group-hover:text-red-400 transition-colors">{t("aboutCtaPodcast")}</span>
               </span>
-              <ArrowUpRight size={16} className="text-zinc-600 group-hover:text-red-500 transition-colors" />
+              <ArrowUpRight size={16} className="text-zinc-400 group-hover:text-red-400 transition-colors" />
             </Link>
           </Reveal>
         </div>

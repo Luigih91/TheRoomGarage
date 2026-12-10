@@ -64,10 +64,10 @@ export default function LegalNotesPage() {
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="legal-notes-page">
       <Seo title="Note legali" description="Note legali di The Room Garage: natura del progetto, marchi di terzi e fonti dei dati sportivi." path="/note-legali" />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Note legali" }]} />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="legal-eyebrow">
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="legal-eyebrow">
             The Room Garage · Informazioni legali
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="legal-title">
@@ -78,7 +78,7 @@ export default function LegalNotesPage() {
           {SECTIONS.map((section, i) => (
             <Reveal key={section.id} delay={Math.min(i * 0.05, 0.2)}>
               <section data-testid={`legal-section-${section.id}`} className="border-l-2 border-red-500/60 pl-5 sm:pl-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-500 font-semibold">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-400 font-semibold">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-zinc-50">{section.title}</h2>
@@ -90,7 +90,7 @@ export default function LegalNotesPage() {
                 {section.links && (
                   <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                     {section.links.map((l) => (
-                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" data-testid={`legal-link-${section.id}`} className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
+                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" data-testid={`legal-link-${section.id}`} className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
                         {l.label}
                       </a>
                     ))}

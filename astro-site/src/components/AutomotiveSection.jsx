@@ -6,7 +6,7 @@ function SpecBar({ label, value, ratio, delay }) {
   return (
     <div>
       <div className="flex items-baseline justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
-        <span className="text-zinc-500">{label}</span>
+        <span className="text-zinc-400">{label}</span>
         <span className="text-sm font-semibold text-zinc-100">{value}</span>
       </div>
       <div className="mt-1.5 h-[3px] bg-white/10">
@@ -27,7 +27,7 @@ export function AutomotiveSection({ articles }) {
   return (
     <section id="automotive" data-testid="automotive-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10 bg-surface">
       <Reveal>
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("autoEyebrow")}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("autoEyebrow")}</p>
         <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("autoTitle")}</h2>
       </Reveal>
       <div className="mt-10 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
@@ -59,7 +59,7 @@ export function AutomotiveSection({ articles }) {
                 </div>
                 <div className="flex flex-col justify-center">
                   <h3 className="font-display text-lg font-bold uppercase tracking-tight leading-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{pick(a.title)}</h3>
-                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{a.author} · {a.read_time}</p>
+                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{a.author} · {a.read_time}</p>
                 </div>
               </Link>
             </Reveal>

@@ -38,7 +38,7 @@ export function Hero({ article }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.7 }}
-            className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold"
+            className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold"
             data-testid="hero-kicker"
           >
             DEMO · {t("heroKicker")} · {pick(categoryLabel(article.category))}
@@ -70,11 +70,11 @@ export function Hero({ article }) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.7 }}
-            className="mt-6 flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500"
+            className="mt-6 flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400"
             data-testid="hero-meta"
           >
-            <span className="flex items-center gap-1.5"><User size={12} className="text-red-500" />{article.author}</span>
-            <span className="flex items-center gap-1.5"><Clock size={12} className="text-red-500" />{article.read_time}</span>
+            <span className="flex items-center gap-1.5"><User size={12} className="text-red-400" />{article.author}</span>
+            <span className="flex items-center gap-1.5"><Clock size={12} className="text-red-400" />{article.read_time}</span>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.7 }}>
             <Link

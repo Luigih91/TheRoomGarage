@@ -22,10 +22,10 @@ export function Newsletter() {
           <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-red-500/10 blur-3xl" aria-hidden="true" />
           <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("newsEyebrow")}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("newsEyebrow")}</p>
               <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("newsTitle")}</h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-zinc-400">{t("newsDesc")}</p>
-              <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500" data-testid="newsletter-social-proof">
+              <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400" data-testid="newsletter-social-proof">
                 <Users size={13} className="text-telemetry" />
                 {t("newsDemo")}
               </p>
@@ -39,19 +39,19 @@ export function Newsletter() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("newsPlaceholder")}
                   data-testid="newsletter-email-input"
-                  className="h-12 flex-1 border border-white/15 bg-carbon px-4 font-mono text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-red-500 focus:outline-none transition-colors"
+                  className="h-12 flex-1 border border-white/15 bg-carbon px-4 font-mono text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-red-500 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
 
                   data-testid="newsletter-submit-button"
-                  className="inline-flex h-12 items-center justify-center gap-2 bg-red-500 px-7 font-display text-sm font-bold uppercase tracking-[0.2em] text-white hover:bg-red-600 disabled:opacity-50 transition-colors duration-300"
+                  className="inline-flex h-12 items-center justify-center gap-2 bg-red-700 px-7 font-display text-sm font-bold uppercase tracking-[0.2em] text-white hover:bg-red-600 disabled:opacity-50 transition-colors duration-300"
                 >
                   {t("newsButton")}
                   <Send size={14} />
                 </button>
               </div>
-              <label className="mt-4 flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-zinc-500" data-testid="newsletter-consent-label">
+              <label className="mt-4 flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-zinc-400" data-testid="newsletter-consent-label">
                 <input
                   type="checkbox"
                   checked={consent}

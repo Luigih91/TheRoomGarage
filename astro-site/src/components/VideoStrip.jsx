@@ -24,7 +24,7 @@ export function VideoStrip({ videos }) {
   return (
     <section id="video" data-testid="multimedia-strip" className="py-16 lg:py-24 border-b border-white/10">
       <Reveal className="px-6 sm:px-10 lg:px-14">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("videoEyebrow")}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("videoEyebrow")}</p>
         <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("videoTitle")}</h2>
       </Reveal>
       <div className="mt-10 flex gap-5 overflow-x-auto no-scrollbar px-6 sm:px-10 lg:px-14 pb-2" data-testid="video-strip-scroll">
@@ -87,7 +87,7 @@ export function VideoStrip({ videos }) {
                   data-testid="video-lightbox-close"
                   aria-label={t("close")}
                   onClick={() => setActive(null)}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 text-zinc-300 hover:border-red-500 hover:text-red-500 transition-colors"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 text-zinc-300 hover:border-red-500 hover:text-red-400 transition-colors"
                 >
                   <X size={16} />
                 </button>

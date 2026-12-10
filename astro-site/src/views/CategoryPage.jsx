@@ -1,4 +1,3 @@
-import { useParams } from "react-router-dom";
 import { Masthead } from "../components/Masthead";
 import { Footer } from "../components/Footer";
 import { Seo } from "../components/Seo";
@@ -21,8 +20,7 @@ const FEED_MAP = {
   automotive: "automotive",
 };
 
-export default function CategoryPage() {
-  const { slug } = useParams();
+export default function CategoryPage({ slug }) {
   const { t, pick } = useLanguage();
   const articles = articlesInCategory(slug);
   const label = pick(categoryLabel(slug));
@@ -37,10 +35,10 @@ export default function CategoryPage() {
         rss={feedSlug ? { href: `/api/rss/${feedSlug}.xml`, title: `The Room Garage — ${label}` } : undefined}
       />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label }]} />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("catEyebrow")}</p>
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("catEyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="category-title">
             {label}
           </h1>
@@ -56,7 +54,7 @@ export default function CategoryPage() {
 
         <div className="mt-14">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500" data-testid="category-count">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-testid="category-count">
               {articles.length} {pick({ it: articles.length === 1 ? "articolo" : "articoli", en: articles.length === 1 ? "story" : "stories" })}
             </p>
           </Reveal>

@@ -61,7 +61,7 @@ export function ShareButtons({ slug, title }) {
 
   return (
     <div className="flex items-center gap-2" data-testid="share-buttons">
-      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 mr-1">{t("shareLabel")}</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 mr-1">{t("shareLabel")}</span>
       {channels.map((c) => (
         <a
           key={c.id}
@@ -70,7 +70,7 @@ export function ShareButtons({ slug, title }) {
           rel="noopener noreferrer"
           aria-label={`${t("shareLabel")} — ${c.label}`}
           data-testid={`share-${c.id}-button`}
-          className="flex h-9 w-9 items-center justify-center border border-white/15 text-zinc-400 hover:border-red-500 hover:text-red-500 transition-colors duration-300"
+          className="flex h-9 w-9 items-center justify-center border border-white/15 text-zinc-400 hover:border-red-500 hover:text-red-400 transition-colors duration-300"
         >
           <c.icon size={14} />
         </a>
@@ -80,9 +80,9 @@ export function ShareButtons({ slug, title }) {
         onClick={copy}
         aria-label={t("linkCopied")}
         data-testid="share-copy-button"
-        className="flex h-9 w-9 items-center justify-center border border-white/15 text-zinc-400 hover:border-red-500 hover:text-red-500 transition-colors duration-300"
+        className="flex h-9 w-9 items-center justify-center border border-white/15 text-zinc-400 hover:border-red-500 hover:text-red-400 transition-colors duration-300"
       >
-        {copied ? <Check size={14} className="text-red-500" /> : <Link2 size={14} />}
+        {copied ? <Check size={14} className="text-red-400" /> : <Link2 size={14} />}
       </button>
     </div>
   );

@@ -28,7 +28,7 @@ export default function HomePage() {
       <div className="trg-grain" aria-hidden="true" />
       <Masthead />
       <Ticker items={ticker} />
-      <main>
+      <main id="content">
         {featured && <Hero article={featured} />}
         <RaceCalendar />
         <F1Section articles={f1} champ={f1Champ} />

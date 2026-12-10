@@ -33,7 +33,7 @@ export function SourceLink({ source, testid }) {
       target="_blank"
       rel="noopener noreferrer"
       data-testid={testid}
-      className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors"
+      className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors"
     >
       {t("officialSource")}: {source.label}
     </a>
@@ -43,7 +43,7 @@ export function SourceLink({ source, testid }) {
 export function SourceLine({ source, updated, testid, sourceUrl, stale }) {
   const { t, lang } = useLanguage();
   return (
-    <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-600" data-testid={testid}>
+    <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-400" data-testid={testid}>
       <span>{t("sourceLabel")}:</span>
       {sourceUrl ? (
         <a href={sourceUrl} target="_blank" rel="noopener noreferrer" data-testid={`${testid}-link`} className="underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">{source}</a>
@@ -65,16 +65,16 @@ export function StandingsTable({ table, compact = false, testid, stale = false }
     <div className="border border-white/10 bg-carbon" data-testid={testid}>
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
         <h3 className="font-display text-base font-bold uppercase tracking-tight text-zinc-50">{pick(table.title)}</h3>
-        <Trophy size={13} className="text-zinc-600" />
+        <Trophy size={13} className="text-zinc-400" />
       </div>
       <ol>
         {rows.map((r) => (
           <li key={r.pos} className="flex items-center justify-between gap-3 px-5 py-2.5 border-b border-white/5 last:border-0">
             <span className="flex min-w-0 items-center gap-3">
-              <span className={`w-5 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-500" : "text-zinc-500"}`}>{r.pos}</span>
+              <span className={`w-5 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.pos}</span>
               <span className="min-w-0">
                 <span className="block truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
-                {r.detail && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{r.detail}</span>}
+                {r.detail && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.detail}</span>}
               </span>
             </span>
             <span className="shrink-0 font-mono text-xs font-semibold text-telemetry tabular-nums">{r.points}</span>
@@ -92,17 +92,17 @@ export function UpdatingCard({ label, testid, source, standingsUrl }) {
   const { t } = useLanguage();
   return (
     <div className="border border-dashed border-white/15 bg-carbon p-5" data-testid={testid}>
-      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-        <Trophy size={12} className="text-red-500" /> {label}
+      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+        <Trophy size={12} className="text-red-400" /> {label}
       </p>
       <p className="mt-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-telemetry">
         <RefreshCw size={11} /> {t("updating")}
       </p>
-      <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-600">{t("updatingNote")}</p>
+      <p className="mt-2 font-mono text-[10px] leading-relaxed text-zinc-400">{t("updatingNote")}</p>
       <div className="mt-3 flex flex-col items-start gap-1.5">
         <SourceLink source={source} testid={`${testid}-source-link`} />
         {standingsUrl && (
-          <a href={standingsUrl} target="_blank" rel="noopener noreferrer" data-testid={`${testid}-standings-link`} className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
+          <a href={standingsUrl} target="_blank" rel="noopener noreferrer" data-testid={`${testid}-standings-link`} className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
             {t("officialStandings")}
           </a>
         )}
@@ -114,8 +114,8 @@ export function UpdatingCard({ label, testid, source, standingsUrl }) {
 function InfoCard({ icon: Icon, label, children, testid }) {
   return (
     <div className="border border-white/10 bg-carbon p-5" data-testid={testid}>
-      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-        <Icon size={12} className="text-red-500" /> {label}
+      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+        <Icon size={12} className="text-red-400" /> {label}
       </p>
       <div className="mt-3">{children}</div>
     </div>
@@ -127,15 +127,15 @@ function LastResult({ result, testid, source, stale = false }) {
   if (!result) return <UpdatingCard label={t("lastResultLabel")} testid={testid} source={source} />;
   return (
     <div className="border border-white/10 bg-carbon p-5" data-testid={testid}>
-      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-        <Medal size={12} className="text-red-500" /> {t("lastResultLabel")}
+      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+        <Medal size={12} className="text-red-400" /> {t("lastResultLabel")}
       </p>
       <ol className="mt-3 space-y-1.5">
         {result.podium.map((r) => (
           <li key={r.pos} className="flex items-baseline gap-3">
-            <span className={`w-4 font-display text-sm font-extrabold ${r.pos === 1 ? "text-red-500" : "text-zinc-500"}`}>{r.pos}</span>
+            <span className={`w-4 font-display text-sm font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.pos}</span>
             <span className="font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
-            {r.detail && <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{r.detail}</span>}
+            {r.detail && <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.detail}</span>}
           </li>
         ))}
       </ol>
@@ -161,7 +161,7 @@ export function ChampionshipPanel({ champ }) {
       <div className="border border-white/10 bg-surface" data-testid={`championship-panel-${champ.slug}`}>
         <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 lg:px-7 py-5">
           <h2 className="font-display text-2xl lg:text-3xl font-extrabold uppercase tracking-tight text-zinc-50">{champ.name}</h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">{pick(champ.full_name)}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">{pick(champ.full_name)}</span>
           <span className="ml-auto flex flex-wrap items-center gap-2">
             {champ.classes.length > 0 && champ.class_data ? (
               <div className="flex gap-1.5" data-testid={`class-tabs-${champ.slug}`}>
@@ -172,7 +172,7 @@ export function ChampionshipPanel({ champ }) {
                     data-testid={`class-tab-${champ.slug}-${c}`}
                     onClick={() => setActiveClass(c)}
                     className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] transition-colors duration-300 ${
-                      activeClass === c ? "border-red-500 bg-red-500 text-white" : "border-white/15 text-zinc-400 hover:text-zinc-100 hover:border-red-500/50"
+                      activeClass === c ? "border-red-500 bg-red-700 text-white" : "border-white/15 text-zinc-400 hover:text-zinc-100 hover:border-red-500/50"
                     }`}
                   >
                     {c}
@@ -193,7 +193,7 @@ export function ChampionshipPanel({ champ }) {
         {champ.slug === "f1" && champ.season_concluded && (
           <div className="border-b border-white/10 px-5 lg:px-7 py-4">
             <Link to="/stagione-2026" data-testid="champ-season-review-f1" className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry hover:text-red-400 transition-colors">
-              <Trophy size={12} className="text-red-500" /> {t("seasonReview")} →
+              <Trophy size={12} className="text-red-400" /> {t("seasonReview")} →
             </Link>
           </div>
         )}
@@ -202,19 +202,19 @@ export function ChampionshipPanel({ champ }) {
             {champ.last_event ? (
               <>
                 <p className="font-display text-lg font-bold uppercase tracking-tight text-zinc-200">{pick(champ.last_event.name)}</p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
                   {champ.last_event.circuit} · {fmtEventDates(champ.last_event, lang)}
                 </p>
               </>
             ) : (
-              <p className="font-mono text-xs text-zinc-500">—</p>
+              <p className="font-mono text-xs text-zinc-400">—</p>
             )}
           </InfoCard>
           <InfoCard icon={CalendarDays} label={t("nextEvent")} testid={`champ-next-${champ.slug}`}>
             {champ.next_event ? (
               <>
                 <p className="font-display text-lg font-bold uppercase tracking-tight text-red-400">{pick(champ.next_event.name)}</p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
                   {champ.next_event.circuit} · {fmtEventDates(champ.next_event, lang)}
                 </p>
               </>
@@ -222,7 +222,7 @@ export function ChampionshipPanel({ champ }) {
               <>
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-telemetry">{t("seasonRestart")} · {t("seasonLabel")} {champ.next_season.season}</p>
                 <p className="mt-1 font-display text-lg font-bold uppercase tracking-tight text-red-400">{pick(champ.next_season.event.name)}</p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
                   {champ.next_season.event.circuit} · {fmtEventDates(champ.next_season.event, lang)}
                 </p>
               </>
@@ -237,15 +237,15 @@ export function ChampionshipPanel({ champ }) {
 
         {champ.next_event?.grid && (
           <div className="border-t border-white/10 p-5 lg:p-7" data-testid={`champ-grid-${champ.slug}`}>
-            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-              <Flag size={12} className="text-red-500" /> {t("gridLabel")} — {pick(champ.next_event.name)}
+            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+              <Flag size={12} className="text-red-400" /> {t("gridLabel")} — {pick(champ.next_event.name)}
             </p>
             <ol className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {champ.next_event.grid.rows.map((r) => (
                 <li key={r.pos} className="flex items-baseline gap-3 border-b border-white/5 py-1.5">
-                  <span className={`w-5 shrink-0 font-display text-sm font-extrabold ${r.pos === 1 ? "text-red-500" : "text-zinc-500"}`}>{r.pos}</span>
+                  <span className={`w-5 shrink-0 font-display text-sm font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.pos}</span>
                   <span className="min-w-0 truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
-                  <span className="ml-auto shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{r.team}</span>
+                  <span className="ml-auto shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.team}</span>
                 </li>
               ))}
             </ol>
@@ -267,7 +267,7 @@ export function ChampionshipPanel({ champ }) {
 
         {hasEvents && (
           <div className="border-t border-white/10" data-testid={`champ-calendar-${champ.slug}`}>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 lg:px-7 pt-4 pb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 lg:px-7 pt-4 pb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
               {t("calendarLabel")} {champ.season} · {t("officialDates")}
               <SourceLink source={champ.source} testid={`champ-calendar-source-${champ.slug}`} />
             </p>
@@ -291,13 +291,13 @@ export function ChampionshipPanel({ champ }) {
                           <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-zinc-200">{pick(e.name)}</span>
                         )}
                         {e.result && (
-                          <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500" data-testid={`champ-event-winner-${champ.slug}-${i}`}>
+                          <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400" data-testid={`champ-event-winner-${champ.slug}-${i}`}>
                             {t("winnerLabel")}: {e.result.winner} · {e.result.team}
                           </span>
                         )}
                       </span>
                     </span>
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
                       {e.circuit} · {fmtEventDates(e, lang)}
                     </span>
                   </li>
@@ -312,7 +312,7 @@ export function ChampionshipPanel({ champ }) {
           </div>
         )}
         {champ.note && (
-          <p className="border-t border-white/5 px-5 lg:px-7 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">{pick(champ.note)}</p>
+          <p className="border-t border-white/5 px-5 lg:px-7 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">{pick(champ.note)}</p>
         )}
       </div>
     </Reveal>

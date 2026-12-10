@@ -19,12 +19,12 @@ export default function NewsroomPage() {
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="newsroom-page">
       <Seo title={t("newsroom")} description={t("newsroomDesc")} path="/redazione" />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>
-          <Link to="/" data-testid="newsroom-back-link" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 hover:text-red-400 transition-colors">
+          <Link to="/" data-testid="newsroom-back-link" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 hover:text-red-400 transition-colors">
             <ArrowLeft size={13} /> {t("backHome")}
           </Link>
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">
             {SITE.name} · {SITE.publisher}
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="newsroom-title">

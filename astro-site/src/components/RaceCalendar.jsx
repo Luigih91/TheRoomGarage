@@ -41,17 +41,17 @@ export function RaceCalendar() {
     <section data-testid="race-calendar-strip" className="border-b border-white/10 bg-surface px-6 sm:px-10 lg:px-14 py-12 lg:py-16">
       <Reveal>
         <div className="flex flex-wrap items-center gap-4">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">
             Formula 1 · {t("seasonLabel")} {champ.season}
           </p>
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-600">{t("officialDates")} · {sport.updated}</span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">{t("officialDates")} · {sport.updated}</span>
           <SourceLink source={champ.source} testid="calendar-source-link" />
         </div>
       </Reveal>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <Reveal delay={0.05}>
           {last && (
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500" data-testid="calendar-last-race">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400" data-testid="calendar-last-race">
               {t("lastEvent")}: {pick(last.name)} · {last.circuit} · {fmtEventDates(last, lang)}
             </p>
           )}
@@ -65,14 +65,14 @@ export function RaceCalendar() {
               <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="calendar-next-race-name">
                 {pick(targetEv.name)}
               </h2>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500" data-testid="calendar-next-race-circuit">
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400" data-testid="calendar-next-race-circuit">
                 {targetEv.circuit} · {targetEv.country} · {fmtEventDates(targetEv, lang)}
               </p>
               <div className="mt-6 grid grid-cols-4 max-w-md border border-white/10 divide-x divide-white/10" data-testid="race-countdown">
                 {cells.map((c) => (
                   <div key={c.id} className="px-3 py-4 text-center" data-testid={`countdown-${c.id}`}>
                     <span className="block font-mono text-2xl sm:text-3xl font-semibold text-zinc-50 tabular-nums">{c.v}</span>
-                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.25em] text-red-500">{c.l}</span>
+                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.25em] text-red-400">{c.l}</span>
                   </div>
                 ))}
               </div>
@@ -92,7 +92,7 @@ export function RaceCalendar() {
                     <span className={`block truncate font-display text-lg font-bold uppercase tracking-tight ${i === 0 ? "text-zinc-50" : "text-zinc-300"}`}>
                       {pick(e.name)}
                     </span>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">{e.circuit}</span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">{e.circuit}</span>
                   </span>
                   <span className="shrink-0 font-mono text-xs uppercase tracking-[0.15em] text-telemetry">{fmtEventDates(e, lang)}</span>
                 </li>

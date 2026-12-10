@@ -1,12 +1,24 @@
 ---
 import "./index.css";
 import "./App.css";
-import App from "./App.jsx";
+import "lenis/dist/lenis.css";
+import Home from "./entries/Home.jsx";
+import Article from "./entries/Article.jsx";
+import Category from "./entries/Category.jsx";
+import Author from "./entries/Author.jsx";
+import Newsroom from "./entries/Newsroom.jsx";
+import About from "./entries/About.jsx";
+import Podcast from "./entries/Podcast.jsx";
+import GrandPrix from "./entries/GrandPrix.jsx";
+import Season2026 from "./entries/Season2026.jsx";
+import LegalNotes from "./entries/LegalNotes.jsx";
+import Privacy from "./entries/Privacy.jsx";
 import { SITE } from "./config/site";
 
 const { path, title, description = "Magazine di Formula 1, motorsport e cultura automotive.",
   type = "website", image = "/media/trofeo.webp",
   imageAlt = "Illustrazione generata con IA", published, feed } = Astro.props;
+const segment = path.split("/")[2];
 const canonical = new URL(path, Astro.site);
 const socialImage = new URL(type === "article" ? image : "/media/social.webp", Astro.site);
 const fullTitle = path === "/" ? `${SITE.name} — ${title}` : `${title} — ${SITE.name}`;
@@ -43,6 +55,17 @@ const fontFolders = ["barlowcondensed", "cinzel", "ibmplexmono", "plusjakartasan
     <noscript><style is:inline>* { opacity: 1 !important; transform: none !important }</style></noscript>
   </head>
   <body>
-    <App path={path} client:load />
+    {path === "/" && <Home client:load />}
+    {path.startsWith("/articolo/") && <Article slug={segment} client:load />}
+    {path.startsWith("/categoria/") && <Category slug={segment} client:load />}
+    {path.startsWith("/autore/") && <Author slug={segment} client:load />}
+    {path === "/redazione" && <Newsroom client:load />}
+    {path === "/chi-siamo" && <About client:load />}
+    {path === "/podcast" && <Podcast client:load />}
+    {path.startsWith("/gran-premio/") && <GrandPrix round={segment} client:load />}
+    {path === "/stagione-2026" && <Season2026 client:load />}
+    {path === "/note-legali" && <LegalNotes client:load />}
+    {path === "/privacy" && <Privacy client:load />}
+    {path === "/404" && <main class="p-12"><h1>Pagina non trovata</h1><a href="/">The Room Garage</a></main>}
   </body>
 </html>

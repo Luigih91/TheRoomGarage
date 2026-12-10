@@ -1,9 +1,10 @@
-# Configurazione predisposta. Il runtime Decap e OAuth sono disattivati.
 {
   "backend": {
     "name": "github",
     "repo": "Luigih91/TheRoomGarage",
-    "branch": "migration-independent-hosting"
+    "branch": "migration-independent-hosting",
+    "auth_endpoint": "oauth/auth",
+    "squash_merges": true
   },
   "publish_mode": "editorial_workflow",
   "media_folder": "astro-site/public/media",
@@ -22,7 +23,12 @@
         {
           "label": "Slug",
           "name": "slug",
-          "widget": "string"
+          "widget": "string",
+          "pattern": [
+            "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "Usa lettere minuscole, numeri e trattini."
+          ],
+          "hint": "Identificatore permanente. Mantienilo invariato dopo la creazione."
         },
         {
           "label": "Title",
@@ -61,7 +67,8 @@
           "label": "Scheduled at",
           "name": "scheduled_at",
           "widget": "datetime",
-          "required": false
+          "required": false,
+          "hint": "Promemoria editoriale. Non avvia pubblicazioni automatiche."
         },
         {
           "label": "Excerpt",
@@ -140,7 +147,10 @@
         {
           "label": "Image url",
           "name": "image_url",
-          "widget": "image"
+          "widget": "image",
+          "allow_multiple": false,
+          "choose_url": false,
+          "hint": "Carica immagini raster autorizzate. Compila testo alternativo e credito in entrambe le lingue."
         },
         {
           "label": "Image alt",
@@ -239,7 +249,8 @@
               "widget": "string",
               "required": false
             }
-          ]
+          ],
+          "required": false
         },
         {
           "label": "Fonti",
@@ -270,8 +281,20 @@
               "widget": "string"
             }
           ]
+        },
+        {
+          "name": "tags",
+          "label": "Tag",
+          "widget": "list",
+          "required": false,
+          "field": {
+            "name": "tag",
+            "label": "Tag",
+            "widget": "string"
+          }
         }
-      ]
+      ],
+      "delete": false
     },
     {
       "name": "taxonomy",
@@ -290,7 +313,11 @@
                 {
                   "label": "Slug",
                   "name": "slug",
-                  "widget": "string"
+                  "widget": "string",
+                  "pattern": [
+                    "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "Usa lettere minuscole, numeri e trattini."
+                  ]
                 },
                 {
                   "label": "Label",
@@ -313,7 +340,8 @@
             }
           ]
         }
-      ]
+      ],
+      "delete": false
     },
     {
       "name": "podcast",
@@ -328,7 +356,12 @@
         {
           "label": "Slug",
           "name": "slug",
-          "widget": "string"
+          "widget": "string",
+          "pattern": [
+            "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "Usa lettere minuscole, numeri e trattini."
+          ],
+          "hint": "Identificatore permanente. Mantienilo invariato dopo la creazione."
         },
         {
           "label": "Title",
@@ -367,7 +400,8 @@
           "label": "Scheduled at",
           "name": "scheduled_at",
           "widget": "datetime",
-          "required": false
+          "required": false,
+          "hint": "Promemoria editoriale. Non avvia pubblicazioni automatiche."
         },
         {
           "label": "Description",
@@ -389,7 +423,9 @@
         {
           "label": "Audio url",
           "name": "audio_url",
-          "widget": "file"
+          "widget": "file",
+          "allow_multiple": false,
+          "choose_url": false
         },
         {
           "label": "Audio length",
@@ -417,7 +453,9 @@
           "value_type": "int",
           "required": false
         }
-      ]
+      ],
+      "delete": false
     }
-  ]
+  ],
+  "locale": "it"
 }

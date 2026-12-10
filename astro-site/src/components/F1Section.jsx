@@ -11,7 +11,7 @@ export function F1Section({ articles, champ }) {
     <section id="formula-1" data-testid="formula-1-section" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10 bg-surface">
       <Reveal>
         <div className="border-l-2 border-red-500 pl-5">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("f1Eyebrow")}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("f1Eyebrow")}</p>
           <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("f1Title")}</h2>
           {champ?.season_concluded && (
             <Link to="/stagione-2026" data-testid="f1-season-review-link" className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
@@ -31,7 +31,7 @@ export function F1Section({ articles, champ }) {
                 </div>
                 <div className="p-5">
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight leading-tight text-zinc-50 group-hover:text-red-400 transition-colors duration-300">{pick(a.title)}</h3>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">{a.author} · {a.read_time}</p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">{a.author} · {a.read_time}</p>
                 </div>
               </Link>
             </Reveal>
@@ -51,9 +51,9 @@ export function F1Section({ articles, champ }) {
           )}
           <Reveal delay={0.2}>
             <figure className="border border-red-500/30 bg-gradient-to-br from-red-500/10 to-transparent p-6" data-testid="pitwall-quote">
-              <Quote size={20} className="text-red-500" />
+              <Quote size={20} className="text-red-400" />
               <blockquote className="mt-3 font-serif text-lg leading-relaxed text-zinc-200">{t("pitWallQuote")}</blockquote>
-              <figcaption className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">{t("pitWallSource")}</figcaption>
+              <figcaption className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">{t("pitWallSource")}</figcaption>
             </figure>
           </Reveal>
         </div>

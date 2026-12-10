@@ -55,10 +55,10 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="privacy-page">
       <Seo title="Privacy & Cookie Policy" description="Informativa privacy e cookie di The Room Garage: newsletter, diritti GDPR e assenza di cookie di tracciamento." path="/privacy" />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Privacy & Cookie Policy" }]} />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="privacy-eyebrow">
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="privacy-eyebrow">
             The Room Garage · GDPR Reg. UE 2016/679
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="privacy-title">
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           {SECTIONS.map((section, i) => (
             <Reveal key={section.id} delay={Math.min(i * 0.05, 0.2)}>
               <section data-testid={`privacy-section-${section.id}`} className="border-l-2 border-red-500/60 pl-5 sm:pl-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-500 font-semibold">
+                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-red-400 font-semibold">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-zinc-50">{section.title}</h2>
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
                 {section.links && (
                   <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                     {section.links.map((l) => (
-                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" data-testid={`privacy-link-${section.id}`} className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
+                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" data-testid={`privacy-link-${section.id}`} className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 underline decoration-white/20 underline-offset-4 hover:text-red-400 transition-colors">
                         {l.label}
                       </a>
                     ))}

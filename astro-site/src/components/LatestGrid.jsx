@@ -15,7 +15,7 @@ export function LatestGrid({ articles }) {
   return (
     <section id="ultimi" data-testid="latest-articles-grid" className="px-6 sm:px-10 lg:px-14 py-16 lg:py-24 border-b border-white/10">
       <Reveal>
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("latestEyebrow")}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("latestEyebrow")}</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-zinc-50">{t("latestTitle")}</h2>
           <div className="flex flex-wrap gap-2" data-testid="latest-filter-pills">
@@ -27,7 +27,7 @@ export function LatestGrid({ articles }) {
                 onClick={() => setFilter(c.slug)}
                 className={`border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
                   filter === c.slug
-                    ? "border-red-500 bg-red-500 text-white"
+                    ? "border-red-500 bg-red-700 text-white"
                     : "border-white/15 text-zinc-400 hover:border-red-500/50 hover:text-zinc-100"
                 }`}
               >

@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 
 export function Breadcrumb({ items }) {
   return (
-    <nav aria-label="Breadcrumb" data-testid="breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+    <nav aria-label="Breadcrumb" data-testid="breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
       {items.map((item, i) => {
         const last = i === items.length - 1;
         return (

@@ -24,17 +24,17 @@ export function Masthead() {
   return (
     <>
     <header data-testid="editorial-masthead" className="sticky top-0 z-50 border-b border-white/10 bg-[#08090B]/90 backdrop-blur-xl">
-      <div className="hidden md:flex items-center justify-between px-6 lg:px-10 py-1.5 border-b border-white/5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+      <div className="hidden md:flex items-center justify-between px-6 lg:px-10 py-1.5 border-b border-white/5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
         <span data-testid="masthead-date">{today}</span>
         <div className="flex items-center gap-6">
           {nextGp && (
             <span className="flex items-center gap-2 text-zinc-400" data-testid="masthead-race-pill">
-              <Radio size={11} className="text-red-500" />
+              <Radio size={11} className="text-red-400" />
               {t("nextGpLabel")}: {pick(nextGp.name)}
             </span>
           )}
           <span data-testid="masthead-edition">{t("edition")}</span>
-          <span className="text-zinc-600">{SITE.publisher}</span>
+          <span className="text-zinc-400">{SITE.publisher}</span>
         </div>
       </div>
 
@@ -47,7 +47,7 @@ export function Masthead() {
               to={s.to}
               data-testid={`nav-${s.slug}`}
               className={`font-display text-xs font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
-                s.primary ? "text-red-500 hover:text-red-400" : "text-zinc-300 hover:text-red-500"
+                s.primary ? "text-red-400 hover:text-red-400" : "text-zinc-300 hover:text-red-400"
               }`}
             >
               {pick(s.label)}
@@ -56,7 +56,7 @@ export function Masthead() {
           <Link
             to="/chi-siamo"
             data-testid="nav-chi-siamo"
-            className="font-display text-xs font-bold uppercase tracking-[0.14em] text-zinc-500 hover:text-red-500 transition-colors duration-300"
+            className="font-display text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 hover:text-red-400 transition-colors duration-300"
           >
             {t("aboutTitle")}
           </Link>
@@ -66,7 +66,7 @@ export function Masthead() {
             type="button"
             data-testid="search-trigger-button"
             title={t("searchSoon")}
-            className="hidden sm:flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-400 hover:text-red-500 hover:border-red-500/40 transition-colors duration-300"
+            className="hidden sm:flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-400 hover:text-red-400 hover:border-red-500/40 transition-colors duration-300"
           >
             <Search size={15} />
           </button>
@@ -76,9 +76,10 @@ export function Masthead() {
                 key={l}
                 type="button"
                 data-testid={`lang-${l}-button`}
+                aria-pressed={lang === l}
                 onClick={() => setLang(l)}
                 className={`px-3 py-2 uppercase tracking-widest transition-colors duration-300 ${
-                  lang === l ? "bg-red-500 text-white" : "text-zinc-500 hover:text-zinc-200"
+                  lang === l ? "bg-red-700 text-white" : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 {l}
@@ -89,6 +90,8 @@ export function Masthead() {
             type="button"
             data-testid="mobile-menu-button"
             aria-label={t("menu")}
+            aria-expanded={open}
+            aria-controls={open ? "mobile-navigation" : undefined}
             onClick={() => setOpen(true)}
             className="xl:hidden flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-300"
           >
@@ -107,6 +110,7 @@ export function Masthead() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] bg-[#08090B]"
             data-testid="mobile-menu"
+            id="mobile-navigation"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
               <Logo />
@@ -131,7 +135,7 @@ export function Masthead() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.06 + i * 0.05 }}
                   className={`font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight py-2 border-b border-white/5 ${
-                    s.primary ? "text-red-500" : "text-zinc-100 hover:text-red-500"
+                    s.primary ? "text-red-400" : "text-zinc-100 hover:text-red-400"
                   }`}
                 >
                   {pick(s.label)}
@@ -144,11 +148,11 @@ export function Masthead() {
                 initial={{ opacity: 0, x: -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.06 + NAV_SECTIONS.length * 0.05 }}
-                className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight py-2 border-b border-white/5 text-zinc-500 hover:text-red-500"
+                className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight py-2 border-b border-white/5 text-zinc-400 hover:text-red-400"
               >
                 {t("aboutTitle")}
               </MotionLink>
-              <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-600">
+              <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
                 {pick(SITE.tagline)}
               </p>
             </nav>

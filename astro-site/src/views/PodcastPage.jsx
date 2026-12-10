@@ -18,10 +18,10 @@ export default function PodcastPage() {
         rss={{ href: "/api/podcast/feed.xml", title: "The Room Garage Podcast" }}
       />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20 max-w-5xl">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Podcast" }]} />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold">{t("podcastEyebrow")}</p>
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold">{t("podcastEyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="podcast-title">
             {t("podcastTitle")}
           </h1>
@@ -40,7 +40,7 @@ export default function PodcastPage() {
         {episodes.length === 0 ? (
           <Reveal delay={0.12}>
             <div className="mt-12 flex flex-col items-start gap-4 border border-dashed border-white/15 bg-surface p-10" data-testid="podcast-empty-state">
-              <span className="flex h-14 w-14 items-center justify-center border border-red-500/50 bg-carbon text-red-500">
+              <span className="flex h-14 w-14 items-center justify-center border border-red-500/50 bg-carbon text-red-400">
                 <Mic size={22} />
               </span>
               <p className="font-display text-2xl font-bold uppercase tracking-tight text-zinc-50">{t("podcastSoon")}</p>
@@ -56,7 +56,7 @@ export default function PodcastPage() {
             {episodes.map((ep, i) => (
               <li key={ep.slug ?? i} className="py-5" data-testid={`podcast-episode-${ep.slug ?? i}`}>
                 <span className="font-display text-xl font-bold uppercase tracking-tight text-zinc-50">{pick(ep.title)}</span>
-                {ep.duration && <span className="ml-3 font-mono text-[11px] text-zinc-500">{ep.duration}</span>}
+                {ep.duration && <span className="ml-3 font-mono text-[11px] text-zinc-400">{ep.duration}</span>}
               </li>
             ))}
           </ol>

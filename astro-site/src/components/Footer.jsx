@@ -17,7 +17,7 @@ export function Footer() {
             <LogoMark size={44} />
             <div className="leading-none">
               <p className="font-display text-2xl font-extrabold uppercase tracking-tight text-zinc-50">{SITE.name}</p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-red-500">{SITE.domain}</p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-red-400">{SITE.domain}</p>
             </div>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">{pick(SITE.tagline)}</p>
@@ -27,11 +27,11 @@ export function Footer() {
           </p>
         </div>
         <nav aria-label="Footer sections">
-          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">{t("footerSections")}</h3>
+          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">{t("footerSections")}</h3>
           <ul className="mt-5 space-y-3">
             {NAV_SECTIONS.map((s) => (
               <li key={s.slug}>
-                <Link to={s.to} data-testid={`footer-nav-${s.slug}`} className="font-display text-lg font-bold uppercase tracking-tight text-zinc-300 hover:text-red-500 transition-colors duration-300">
+                <Link to={s.to} data-testid={`footer-nav-${s.slug}`} className="font-display text-lg font-bold uppercase tracking-tight text-zinc-300 hover:text-red-400 transition-colors duration-300">
                   {pick(s.label)}
                 </Link>
               </li>
@@ -39,7 +39,7 @@ export function Footer() {
           </ul>
         </nav>
         <div>
-          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">{t("footerLegal")}</h3>
+          <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">{t("footerLegal")}</h3>
           <ul className="mt-5 space-y-3 text-sm text-zinc-400">
             <li><Link to="/redazione" data-testid="footer-newsroom-link" className="hover:text-red-400 transition-colors">{t("newsroom")}</Link></li>
             <li><Link to="/chi-siamo" data-testid="footer-about-link" className="hover:text-red-400 transition-colors">{t("aboutTitle")}</Link></li>
@@ -50,7 +50,7 @@ export function Footer() {
                 <Rss size={13} /> RSS
               </a>
             </li>
-            <li className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600" data-testid="footer-section-feeds">
+            <li className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400" data-testid="footer-section-feeds">
               Feed: <a href="/api/rss/f1.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-f1" className="hover:text-red-400 transition-colors">F1</a>
               {" · "}<a href="/api/rss/motorsport.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-motorsport" className="hover:text-red-400 transition-colors">Motorsport</a>
               {" · "}<a href="/api/rss/automotive.xml" target="_blank" rel="noopener noreferrer" data-testid="footer-rss-automotive" className="hover:text-red-400 transition-colors">Automotive</a>
@@ -58,13 +58,13 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p data-testid="footer-legal-note" className="relative mt-12 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-600">
+      <p data-testid="footer-legal-note" className="relative mt-12 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-400">
         Questo sito non rappresenta una testata giornalistica in quanto viene aggiornato senza alcuna periodicità. Non può pertanto considerarsi un prodotto editoriale ai sensi della Legge n. 62 del 7.03.2001.
       </p>
-      <p data-testid="footer-project-note" className="relative mt-3 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-600">
+      <p data-testid="footer-project-note" className="relative mt-3 max-w-3xl font-mono text-[10px] leading-relaxed text-zinc-400">
         The Room Garage è un progetto personale indipendente, a carattere amatoriale e divulgativo, attualmente privo di finalità commerciali. I contenuti sono realizzati per passione e per condividere informazioni e approfondimenti sul motorsport e sul mondo automotive.
       </p>
-      <div className="relative mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
+      <div className="relative mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
         <span data-testid="footer-publisher-credit">{t("footerPublisher")}</span>
         <span>© 2026 {SITE.name} · {SITE.publisher}</span>
       </div>

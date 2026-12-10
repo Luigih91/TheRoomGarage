@@ -1,0 +1,8 @@
+@import url("/fonts/barlowcondensed/fonts.css");
+@import url("/fonts/plusjakartasans/fonts.css");
+body { background: #08090b; color: #eee; font: 1rem/1.65 "Plus Jakarta Sans", sans-serif; }
+.editor-preview { max-width: 46rem; margin: auto; padding: 1.5rem; }
+.editor-preview article { border-top: 1px solid #52525b; margin-top: 1.5rem; }
+.editor-preview h1 { font: 800 2.5rem/1 "Barlow Condensed", sans-serif; }
+.editor-preview figure { margin: 0; }
+.editor-preview img { width: 100%; }

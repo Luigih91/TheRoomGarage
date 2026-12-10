@@ -1,0 +1,19 @@
+---
+const localMode = import.meta.env.PUBLIC_DECAP_MODE === "local";
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Redazione · The Room Garage</title>
+  <script is:inline src="/admin/manual.js"></script>
+  <script is:inline defer src="/admin/decap.js"></script>
+  <script is:inline defer src="/admin/editor.js"></script>
+</head>
+<body data-local-mode={String(localMode)}>
+  <noscript>Per accedere alla redazione abilita JavaScript.</noscript>
+  <div id="cms-status" role="status">Apertura della redazione The Room Garage…</div>
+</body>
+</html>

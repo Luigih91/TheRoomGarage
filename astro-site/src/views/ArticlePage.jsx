@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "../lib/navigation";
+import { Link } from "../lib/navigation";
 import { ArrowLeft, CalendarDays, Clock, User, Play } from "lucide-react";
 import { Masthead } from "../components/Masthead";
 import { Footer } from "../components/Footer";
@@ -18,8 +18,7 @@ function fmtLap(seconds) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export default function ArticlePage() {
-  const { slug } = useParams();
+export default function ArticlePage({ slug }) {
   const { t, pick, lang } = useLanguage();
   const article = articleBySlug(slug);
   const related = article ? articlesInCategory(article.category).filter(item => item.slug !== slug).slice(0, 3) : [];
@@ -44,7 +43,7 @@ export default function ArticlePage() {
     return (
       <div className="min-h-screen bg-carbon text-zinc-100">
         <Masthead />
-        <main className="px-6 py-32 text-center" data-testid="article-not-found">
+        <main id="content" className="px-6 py-32 text-center" data-testid="article-not-found">
           <h1 className="font-display text-4xl font-extrabold uppercase text-zinc-50">{t("notFound")}</h1>
           <p className="mt-4 text-zinc-400">{t("notFoundDesc")}</p>
           <Link to="/" data-testid="article-back-home" className="mt-8 inline-flex items-center gap-2 border border-red-500/60 px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.2em] text-zinc-50 hover:bg-red-500 transition-colors">
@@ -92,12 +91,12 @@ export default function ArticlePage() {
         data-testid="read-meter"
         className="fixed bottom-5 right-5 z-[80] border border-white/15 bg-black/70 backdrop-blur-md px-4 py-2 font-mono text-[11px] tracking-[0.15em] text-zinc-300 tabular-nums"
       >
-        <span className="text-red-500">{t("lapLabel")}</span> {fmtLap(pct * totalSeconds)} / {fmtLap(totalSeconds)}
-        <span className="ml-3 text-zinc-500">{Math.round(pct * 100)}%</span>
+        <span className="text-red-400">{t("lapLabel")}</span> {fmtLap(pct * totalSeconds)} / {fmtLap(totalSeconds)}
+        <span className="ml-3 text-zinc-400">{Math.round(pct * 100)}%</span>
       </div>
 
       <Masthead />
-      <main>
+      <main id="content">
         <article className="mx-auto max-w-4xl px-6 pt-14 lg:pt-20">
           <Reveal>
             <Breadcrumb
@@ -107,7 +106,7 @@ export default function ArticlePage() {
                 { label: pick(article.title) },
               ]}
             />
-            <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="article-category">
+            <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="article-category">
               {pick(categoryLabel(article.category))}
             </p>
             <p className="mt-4 font-mono text-xs text-zinc-400" data-testid="editorial-status">
@@ -120,16 +119,16 @@ export default function ArticlePage() {
               {pick(article.excerpt)}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-5 border-y border-white/10 py-4" data-testid="article-meta">
-              <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 <Link
                   to="/redazione"
                   data-testid="author-link-redazione"
                   className="flex items-center gap-1.5 hover:text-red-400 transition-colors"
                 >
-                  <User size={12} className="text-red-500" />{article.author}
+                  <User size={12} className="text-red-400" />{article.author}
                 </Link>
-                <span className="flex items-center gap-1.5"><CalendarDays size={12} className="text-red-500" />{t("publishedOn")} {dateStr}</span>
-                <span className="flex items-center gap-1.5"><Clock size={12} className="text-red-500" />{t("readMeter")} {article.read_time}</span>
+                <span className="flex items-center gap-1.5"><CalendarDays size={12} className="text-red-400" />{t("publishedOn")} {dateStr}</span>
+                <span className="flex items-center gap-1.5"><Clock size={12} className="text-red-400" />{t("readMeter")} {article.read_time}</span>
               </div>
               <ShareButtons slug={article.slug} title={pick(article.title)} />
             </div>
@@ -153,7 +152,7 @@ export default function ArticlePage() {
         <div className="mx-auto max-w-4xl px-6 mt-12 pb-8" data-testid="article-body">
           {bodyParagraphs.map((p, i) => (
             <Reveal key={i} delay={i * 0.05}>
-              <p className={`text-lg leading-[1.85] text-zinc-300 ${i === 0 ? "first-letter:font-display first-letter:text-6xl first-letter:font-extrabold first-letter:text-red-500 first-letter:float-left first-letter:mr-3 first-letter:leading-[0.85]" : ""} ${i > 0 ? "mt-8" : ""}`}>
+              <p className={`text-lg leading-[1.85] text-zinc-300 ${i === 0 ? "first-letter:font-display first-letter:text-6xl first-letter:font-extrabold first-letter:text-red-400 first-letter:float-left first-letter:mr-3 first-letter:leading-[0.85]" : ""} ${i > 0 ? "mt-8" : ""}`}>
                 {p}
               </p>
             </Reveal>
@@ -163,7 +162,7 @@ export default function ArticlePage() {
               <Link
                 to="/redazione"
                 data-testid="author-footer-link-redazione"
-                className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 hover:text-red-400 transition-colors"
+                className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 hover:text-red-400 transition-colors"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
                 {article.author} · {pick(article.author_role)}

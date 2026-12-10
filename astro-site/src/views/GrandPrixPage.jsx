@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
 import { Flag } from "lucide-react";
 import { Masthead } from "../components/Masthead";
 import { Footer } from "../components/Footer";
@@ -29,16 +28,16 @@ function SessionTable({ session, stale, updated, source, testid }) {
         <h3 className="font-display text-base font-bold uppercase tracking-tight text-zinc-50">
           {SESSION_LABELS[session.code] ? <SessionName code={session.code} /> : session.code}
         </h3>
-        <Flag size={13} className="text-zinc-600" />
+        <Flag size={13} className="text-zinc-400" />
       </div>
       <ol>
         {session.rows.map((r) => (
           <li key={r.pos ?? r.name} className="flex items-center justify-between gap-3 px-5 py-2.5 border-b border-white/5 last:border-0">
             <span className="flex min-w-0 items-center gap-3">
-              <span className={`w-6 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-500" : "text-zinc-500"}`}>{r.pos ?? "—"}</span>
+              <span className={`w-6 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.pos ?? "—"}</span>
               <span className="min-w-0">
                 <span className="block truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
-                {r.team && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{r.team}</span>}
+                {r.team && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.team}</span>}
               </span>
             </span>
             <span className="flex shrink-0 items-baseline gap-4">
@@ -60,8 +59,7 @@ function SessionName({ code }) {
   return <>{pick(SESSION_LABELS[code])}</>;
 }
 
-export default function GrandPrixPage() {
-  const { round } = useParams();
+export default function GrandPrixPage({ round }) {
   const { t, pick, lang } = useLanguage();
   const data = sport.race(round);
   const error = !data;
@@ -74,7 +72,7 @@ export default function GrandPrixPage() {
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="gp-page">
       <Seo title={data ? pick(data.name) : "Gran Premio"} description={t("sessionsTitle")} path={`/gran-premio/${round}`} />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>
           <Breadcrumb
             items={[
@@ -85,13 +83,13 @@ export default function GrandPrixPage() {
           />
           {data && (
             <>
-              <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="gp-round">
+              <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="gp-round">
                 DEMO · {data.updated} · {t("roundLabel")} {data.round} · {t("seasonLabel")} 2026
               </p>
               <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="gp-title">
                 {pick(data.name)}
               </h1>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500" data-testid="gp-meta">
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-testid="gp-meta">
                 {data.circuit} · {data.country} · {fmtEventDates(data, lang)}
               </p>
             </>
@@ -115,7 +113,7 @@ export default function GrandPrixPage() {
                         data-testid={`gp-session-tab-${s.code}`}
                         onClick={() => setActive(s.code)}
                         className={`border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.15em] transition-colors duration-300 ${
-                          active === s.code ? "border-red-500 bg-red-500 text-white" : "border-white/15 text-zinc-400 hover:text-zinc-100 hover:border-red-500/50"
+                          active === s.code ? "border-red-500 bg-red-700 text-white" : "border-white/15 text-zinc-400 hover:text-zinc-100 hover:border-red-500/50"
                         }`}
                       >
                         {SESSION_LABELS[s.code] ? pick(SESSION_LABELS[s.code]) : s.code}

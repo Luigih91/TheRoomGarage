@@ -12,8 +12,8 @@ import { sport } from "../lib/sport";
 function StatCard({ icon: Icon, label, value, sub, testid }) {
   return (
     <div className="border border-white/10 bg-carbon p-5" data-testid={testid}>
-      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-        <Icon size={12} className="text-red-500" /> {label}
+      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+        <Icon size={12} className="text-red-400" /> {label}
       </p>
       <p className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight text-zinc-50">{value}</p>
       {sub && <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-telemetry">{sub}</p>}
@@ -31,10 +31,10 @@ export default function Season2026Page() {
     <div className="min-h-screen bg-carbon text-zinc-100" data-testid="season-page">
       <Seo title={t("seasonReview")} description={t("seasonReview")} path="/stagione-2026" />
       <Masthead />
-      <main className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
+      <main id="content" className="px-6 sm:px-10 lg:px-14 py-14 lg:py-20">
         <Reveal>
           <Breadcrumb items={[{ label: t("breadcrumbHome"), to: "/" }, { label: "Formula 1", to: "/categoria/f1" }, { label: t("seasonReview") }]} />
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-500 font-semibold" data-testid="season-eyebrow">
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold" data-testid="season-eyebrow">
             Formula 1 · DEMO · {sport.updated}
           </p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="season-title">
@@ -62,32 +62,32 @@ export default function Season2026Page() {
                 <div className="border border-white/10 bg-carbon" data-testid="season-winners">
                   <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
                     <h2 className="font-display text-lg font-bold uppercase tracking-tight text-zinc-50">{t("winnersEachGp")}</h2>
-                    <Flag size={13} className="text-zinc-600" />
+                    <Flag size={13} className="text-zinc-400" />
                   </div>
                   <ol>
                     {data.rounds.map((r) => (
                       <li key={r.round} className="flex flex-wrap items-baseline gap-x-5 gap-y-1 px-5 py-3 border-b border-white/5 last:border-0" data-testid={`season-winner-row-${r.round}`}>
-                        <span className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500">
+                        <span className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">
                           R{r.round} · {fmtEventDates(r, lang)}
                         </span>
                         <Link to={`/gran-premio/${r.round}`} data-testid={`season-gp-link-${r.round}`} className="min-w-0 font-display text-base font-bold uppercase tracking-tight text-zinc-100 hover:text-red-400 transition-colors">
                           {pick(r.name)}
-                          <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">{r.circuit}</span>
+                          <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.circuit}</span>
                         </Link>
                         {r.podium ? (
                           <span className="ml-auto flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px]">
                             <span className="text-zinc-50">
-                              <span className="text-red-500 font-semibold">1°</span> {r.podium[0].name}
-                              <span className="text-zinc-500"> · {r.podium[0].team}</span>
+                              <span className="text-red-400 font-semibold">1°</span> {r.podium[0].name}
+                              <span className="text-zinc-400"> · {r.podium[0].team}</span>
                             </span>
-                            <span className="text-zinc-400"><span className="text-zinc-500">2°</span> {r.podium[1].name}</span>
-                            <span className="text-zinc-400"><span className="text-zinc-500">3°</span> {r.podium[2].name}</span>
+                            <span className="text-zinc-400"><span className="text-zinc-400">2°</span> {r.podium[1].name}</span>
+                            <span className="text-zinc-400"><span className="text-zinc-400">3°</span> {r.podium[2].name}</span>
                             {r.fastest_lap && (
                               <span className="text-telemetry" title={t("flLabel")}>FL {r.fastest_lap.name} {r.fastest_lap.time}</span>
                             )}
                           </span>
                         ) : (
-                          <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600">—</span>
+                          <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-400">—</span>
                         )}
                       </li>
                     ))}

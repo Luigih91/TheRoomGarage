@@ -28,7 +28,7 @@ export function ArticleCard({ a, big = false }) {
           {pick(a.title)}
         </h3>
         {big && <p className="mt-3 text-sm leading-relaxed text-zinc-400 line-clamp-3">{pick(a.excerpt)}</p>}
-        <div className="mt-auto pt-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+        <div className="mt-auto pt-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
           <span>{a.author}</span>
           <span className="h-1 w-1 rounded-full bg-zinc-700" />
           <span className="flex items-center gap-1"><Clock size={10} />{a.read_time}</span>
