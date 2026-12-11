@@ -1,5 +1,7 @@
 # OAuth GitHub e sicurezza Decap
 
+La [fase 09](oauth-workers-phase09.md) identifica la causa di `GH_NETWORK` in workerd e aggiorna la relativa diagnostica.
+
 ## Cosa determina il messaggio osservato
 
 Nel codice distribuito con la fase 07, la frase «Autorizzazione GitHub non riuscita. Riprova dal pannello.» è costruita dal callback del Worker e ricevuta da Decap con `authorization:github:error:…`. Nel flusso descritto il callback ha quindi restituito un errore e Decap l'ha ricevuto. Un popup senza `window.opener`, un blocco CSP dello script o un'interruzione del canale da COOP impedirebbero la consegna di quella risposta. La frase precedente era identica per tutte le diramazioni. Dal solo messaggio non si può dedurre se il rifiuto fosse dovuto a cookie, state, identità, risposta GitHub o scope. Il tentativo autenticato richiede l'intervento del proprietario.

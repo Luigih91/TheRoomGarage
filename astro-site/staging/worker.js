@@ -172,13 +172,14 @@ async function finishOAuth(request, env, subject, getToken) {
   if (callbackError) return failure(githubErrors.get(callbackError) ?? "GH_CALLBACK");
   if (!code || !/^[a-zA-Z0-9_-]{1,256}$/.test(code)) return failure("CALLBACK_CODE");
 
-  let response;
+  let signal, pending;
   try {
-    response = await getToken("https://github.com/login/oauth/access_token", {
+    signal = AbortSignal.timeout(10000);
+    pending = getToken("https://github.com/login/oauth/access_token", {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
-      redirect: "error",
-      signal: AbortSignal.timeout(10000),
+      redirect: "manual",
+      signal,
       body: new URLSearchParams({
         client_id: env.GITHUB_CLIENT_ID,
         client_secret: env.GITHUB_CLIENT_SECRET,
@@ -188,10 +189,25 @@ async function finishOAuth(request, env, subject, getToken) {
       }),
     });
   } catch {
-    return failure("GH_NETWORK");
+    return failure("GH_FETCH_CALL");
   }
 
-  const data = await response.json().catch(() => null);
+  let response, body;
+  try {
+    response = await pending;
+    // Inspect only the status. The OAuth credentials must never be resent to a redirect target.
+    if (response.status >= 300 && response.status < 400) return failure("GH_REDIRECT_BLOCKED");
+    body = await response.text();
+  } catch {
+    return failure(signal.aborted ? "GH_TIMEOUT" : "GH_TRANSPORT");
+  }
+
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return failure(response.ok ? "GH_TOKEN" : "GH_HTTP");
+  }
   if (typeof data?.error === "string") return failure(githubErrors.get(data.error) ?? "GH_EXCHANGE");
   if (!response.ok) return failure("GH_HTTP");
   if (typeof data?.access_token !== "string" || !data.access_token ||

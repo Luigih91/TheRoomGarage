@@ -109,6 +109,26 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
   assert.equal((await fake.fetch(request(path, { headers }), env)).status, 200);
 });
 
+test("OAuth distingue invocazione e trasporto senza esporre eccezioni", async () => {
+  for (const [getToken, diagnostic] of [
+    [() => { throw new TypeError("fixture-private-details"); }, "GH_FETCH_CALL"],
+    [async () => { throw new Error("fixture-private-details"); }, "GH_TRANSPORT"],
+    [() => new Response(new ReadableStream({
+      start(controller) { controller.error(new Error("fixture-private-details")); },
+    })), "GH_TRANSPORT"],
+  ]) {
+    const fake = createWorker({ authenticate: async () => ({ sub: "editor" }), getToken });
+    const auth = await fake.fetch(request("/oauth/auth"), env);
+    const state = new URL(auth.headers.get("Location")).searchParams.get("state");
+    const headers = { Cookie: auth.headers.get("Set-Cookie").split(";")[0] };
+    const response = await fake.fetch(request(`/oauth/callback?code=example-code&state=${state}`, { headers }), env);
+    assert.equal(response.status, 400);
+    const html = await response.text();
+    assert.ok(html.includes(diagnostic));
+    assert.doesNotMatch(html, /fixture-private-details|example-code|fixture-only/);
+  }
+});
+
 
 test("CSP editoriale e pubblica senza script inline non verificati", async () => {
   const local = createWorker({ authenticate: async () => ({ sub: "editor" }) });
