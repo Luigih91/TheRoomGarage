@@ -43,6 +43,8 @@ try {
   await page.getByTestId("mobile-menu-close").click();
   await page.getByTestId("lang-en-button").click();
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  const logo = page.getByTestId("editorial-masthead").getByRole("img", { name: "The Room Garage" });
+  await logo.evaluate(image => image.decode());
   const cover = await page.request.get(url + "/media/trofeo.webp");
   assert.equal(cover.status(), 200);
   assert.match(cover.headers()["content-type"], /^image\/webp/);

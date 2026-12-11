@@ -4,26 +4,46 @@ Questa guida usa il Worker esistente **trg-private-staging** e l'URL [trg-privat
 
 ## 1. Preparare il PC e scaricare il ramo
 
-Installare [Git per Windows](https://git-scm.com/download/win) e [Node.js LTS](https://nodejs.org/en/download), versione 22.23.4 o superiore. Aprire una nuova finestra PowerShell. I comandi `npm.cmd` usano l'eseguibile Windows senza modificare la policy di esecuzione PowerShell. La build del progetto imposta la variabile Astro tramite Node, con la stessa procedura su Windows e Linux.
+Usare [Git per Windows](https://git-scm.com/download/win), [Node.js](https://nodejs.org/en/download) **22.24.0** e **npm 10.9.9**, le versioni usate per build, test e dry-run della fase 07. Aprire PowerShell. `npm.cmd` evita di richiedere modifiche alla policy di esecuzione PowerShell.
+
+Per una copia già presente, aprire PowerShell nella radice di `TheRoomGarage` ed eseguire:
 
 ```powershell
-git --version
+if (git status --porcelain) { throw 'La copia locale ha modifiche. Salvale prima di aggiornare.' }
+git switch migration-independent-hosting
+if ($LASTEXITCODE -ne 0) { throw 'Cambio ramo fallito.' }
+git pull --ff-only origin migration-independent-hosting
+if ($LASTEXITCODE -ne 0) { throw 'Aggiornamento fast-forward fallito.' }
+git log -1 --oneline
+```
+
+Per una nuova copia:
+
+```powershell
+git clone --branch migration-independent-hosting --single-branch https://github.com/Luigih91/TheRoomGarage.git
+Set-Location TheRoomGarage
+```
+
+In entrambi i casi, dalla radice del repository:
+
+```powershell
+if ((git branch --show-current) -ne 'migration-independent-hosting') { throw 'Ramo errato.' }
+Set-Location astro-site
 node --version
 npm.cmd --version
-git clone --branch migration-independent-hosting --single-branch https://github.com/Luigih91/TheRoomGarage.git
-Set-Location TheRoomGarage\astro-site
-git branch --show-current
-git status --short
-git log -1 --oneline
 npm.cmd ci
+if ($LASTEXITCODE -ne 0) { throw 'Installazione fallita.' }
 npm.cmd run build
+if ($LASTEXITCODE -ne 0) { throw 'Build fallita.' }
 npm.cmd test
+if ($LASTEXITCODE -ne 0) { throw 'Test falliti.' }
 npm.cmd audit --omit=dev
 $env:WRANGLER_SEND_METRICS = 'false'
 npm.cmd exec -- wrangler deploy --dry-run --name trg-private-staging --keep-vars
+if ($LASTEXITCODE -ne 0) { throw 'Dry-run fallito.' }
 ```
 
-La riga del ramo deve dire `migration-independent-hosting` e quella dello stato deve essere vuota. L'audit npm restituisce un codice diverso da zero finché rimangono segnalazioni e mostra il residuo Decap documentato. Non lanciare aggiornamenti forzati. Il dry-run deve terminare con `--dry-run: exiting now` e mostrare il binding `ASSETS`. Se build, test o dry-run falliscono, fermarsi prima del deploy.
+L'audit npm segnala il residuo Decap documentato e al momento restituisce un codice diverso da zero. Confrontare il risultato con il [residuo documentato](security-audit.md) e fermarsi se emergono nuove segnalazioni prima del deploy. Il dry-run deve terminare con `--dry-run: exiting now` e mostrare il binding `ASSETS`.
 
 ## 2. Collegarsi a Cloudflare e registrare la versione precedente
 
@@ -50,7 +70,7 @@ Il file `wrangler.jsonc` punta allo stesso nome, contiene `keep_vars: true`, `pr
 
 ## 4. Controllare prima l'accesso, poi il CMS
 
-1. In una finestra anonima aprire l'URL staging e, separatamente, `/admin`, `/articolo/dentro-la-notte-di-suzuka`, `/media/trofeo.webp`, `/api/rss.xml` e `/sitemap.xml`. Ognuno deve mostrare Access oppure rifiutare l'accesso senza restituire il contenuto. Ripetere con un account non ammesso, se disponibile. Se una risorsa è visibile anonimamente, fermarsi e fare rollback.
+1. In una finestra anonima aprire l'URL staging e, separatamente, `/admin`, `/articolo/dentro-la-notte-di-suzuka`, `/media/trofeo.webp`, `/brand/lockup.webp`, `/api/rss.xml` e `/sitemap.xml`. Ognuno deve mostrare Access oppure rifiutare l'accesso senza restituire il contenuto. Ripetere con un account non ammesso, se disponibile. Se una risorsa è visibile anonimamente, fermarsi e fare rollback.
 2. Accedere con il proprio account ammesso e verificare home, articolo, immagini e feed. Controllare che la risposta abbia `Cache-Control: private, no-store`, `X-Robots-Tag: noindex, nofollow` e la CSP. Per ispezionare gli header in Edge o Chrome usare F12 → Rete → ricarica → seleziona il documento → Intestazioni di risposta.
 3. Aprire `/admin` e accedere con GitHub. Nel consenso deve apparire l'app dedicata. Se GitHub rifiuta l'autorizzazione, controllare tipo di app, callback esatta, scope e appartenenza dell'account al repository. Se l'app aveva consensi più ampi, revocarli dalle impostazioni GitHub prima di riprovare. Non leggere o condividere token, cookie o il codice della callback.
 4. Creare una bozza di prova e controllare l'anteprima IT/EN. Salvare e verificare su GitHub che la pull request punti a `migration-independent-hosting` e che il diff contenga i campi previsti. Lasciare la prova in bozza o chiuderla, senza modificarne la base verso `main`. Solo una revisione sul ramo di migrazione e un nuovo deploy aggiornano il sito privato. Provare logout Decap, logout Access con `/cdn-cgi/access/logout` e nuovo accesso.

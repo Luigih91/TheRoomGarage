@@ -110,12 +110,12 @@ export function Masthead({ activeSection }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-[#08090B]"
+            className="fixed inset-0 z-[60] flex flex-col bg-[#08090B]"
             data-testid="mobile-menu"
             id="mobile-navigation"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-              <Logo />
+            <div className="flex shrink-0 items-center justify-between px-4 py-3 border-b border-white/10">
+              <Logo className="w-[136px]" />
               <button
                 type="button"
                 data-testid="mobile-menu-close"
@@ -126,7 +126,7 @@ export function Masthead({ activeSection }) {
                 <X size={16} />
               </button>
             </div>
-            <nav className="flex flex-col gap-2 px-6 pt-8 overflow-y-auto max-h-[80vh]" aria-label={t("mobileNav")}>
+            <nav className="flex min-h-0 flex-col gap-2 overflow-y-auto px-6 pb-6 pt-8" aria-label={t("mobileNav")}>
               {NAV_SECTIONS.map((s, i) => (
                 <MotionLink
                   key={s.slug}

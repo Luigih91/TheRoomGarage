@@ -51,3 +51,22 @@ test("cinque feed RSS, sitemap e robots", async () => {
   assert.ok(sitemap.includes("/stagione-2027"));
   assert.match(await read("robots.txt"), /Disallow: \//);
 });
+
+test("marchio ufficiale, favicon e metadati social della build", async () => {
+  const master = await readFile("public/logo-official.webp");
+  assert.deepEqual(await readFile("dist/brand/logo-official.webp"), master);
+  for (const size of [32, 64, 180]) {
+    const png = await readFile(`dist/brand/icon-${size}.png`);
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+  }
+  const home = await read("index.html");
+  assert.match(home, /property="og:image" content="https:\/\/theroomgarage.it\/brand\/social.webp"/);
+  assert.match(home, /name="twitter:image" content="https:\/\/theroomgarage.it\/brand\/social.webp"/);
+  assert.match(home, /href="\/brand\/icon-32.png"/);
+  assert.ok(home.includes('/brand/lockup.webp'));
+  assert.ok(!home.includes('/favicon.svg'));
+  const article = JSON.parse(await readFile("content/articles/dentro-la-notte-di-suzuka.json", "utf8"));
+  const html = await read(`articolo/${article.slug}/index.html`);
+  assert.ok(html.includes(`property="og:image" content="https://theroomgarage.it${article.image_url}"`));
+});

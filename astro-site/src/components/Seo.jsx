@@ -22,10 +22,10 @@ export function Seo({ title, description, path = "/", image, type = "website", r
     set('meta[property="og:description"]', "content", desc);
     set('meta[property="og:url"]', "content", url);
     set('meta[property="og:type"]', "content", type);
-    if (image) set('meta[property="og:image"]', "content", image);
+    if (type === "article" && image) set('meta[property="og:image"]', "content", image);
     set('meta[name="twitter:title"]', "content", fullTitle);
     set('meta[name="twitter:description"]', "content", desc);
-    if (image) set('meta[name="twitter:image"]', "content", image);
+    if (type === "article" && image) set('meta[name="twitter:image"]', "content", image);
 
     let feedEl = document.head.querySelector("link[data-section-feed]");
     if (rss) {

@@ -20,7 +20,9 @@ const { path, title, description = "Magazine di Formula 1, motorsport e cultura 
   imageAlt = "Illustrazione generata con IA", published, feed, race, year } = Astro.props;
 const segment = path.split("/")[2];
 const canonical = new URL(path, Astro.site);
-const socialImage = new URL(type === "article" ? image : "/media/social.webp", Astro.site);
+const isArticle = type === "article";
+const socialImage = new URL(isArticle ? image : "/brand/social.webp", Astro.site);
+const socialAlt = isArticle ? imageAlt : "Marchio ufficiale The Room Garage";
 const fullTitle = path === "/" ? `${SITE.name} — ${title}` : `${title} — ${SITE.name}`;
 const fontFolders = ["barlowcondensed", "cinzel", "ibmplexmono", "plusjakartasans"];
 ---
@@ -34,7 +36,9 @@ const fontFolders = ["barlowcondensed", "cinzel", "ibmplexmono", "plusjakartasan
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/icon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png" />
     {fontFolders.map(name => <link rel="stylesheet" href={`/fonts/${name}/fonts.css`} />)}
     <link rel="alternate" type="application/rss+xml" href="/api/rss.xml" title="The Room Garage" />
     {feed && <link rel="alternate" type="application/rss+xml" href={feed} title={title} />}
@@ -45,13 +49,15 @@ const fontFolders = ["barlowcondensed", "cinzel", "ibmplexmono", "plusjakartasan
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:alt" content={socialAlt} />
+    {!isArticle && <meta property="og:image:width" content="1200" />}
+    {!isArticle && <meta property="og:image:height" content="630" />}
     {published && <meta property="article:published_time" content={published} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:image:alt" content={socialAlt} />
     <noscript><style is:inline>* { opacity: 1 !important; transform: none !important }</style></noscript>
   </head>
   <body>

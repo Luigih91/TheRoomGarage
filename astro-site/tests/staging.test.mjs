@@ -12,7 +12,7 @@ const env = {
 const request = (path, init) => new Request(origin + path, init);
 
 test("staging chiuso prima di interrogare asset, feed, admin e OAuth", async () => {
-  for (const path of ["/", "/admin/", "/admin/decap.js", "/media/trofeo.webp", "/oauth/auth", "/api/rss.xml", "/sitemap.xml", "/articolo/dentro-la-notte-di-suzuka"]) {
+  for (const path of ["/", "/admin/", "/admin/decap.js", "/media/trofeo.webp", "/brand/lockup.webp", "/brand/logo-official.webp", "/oauth/auth", "/api/rss.xml", "/sitemap.xml", "/articolo/dentro-la-notte-di-suzuka"]) {
     const response = await worker.fetch(request(path, { headers: { "Cf-Access-Authenticated-User-Email": "editor@example.invalid" } }), env);
     assert.equal(response.status, 403, path);
     assert.match(response.headers.get("cache-control"), /no-store/);

@@ -35,17 +35,17 @@ function SessionTable({ session, stale, updated, source, testid }) {
       </div>
       <ol>
         {session.rows.map((r) => (
-          <li key={r.pos ?? r.name} className="flex items-center justify-between gap-3 px-5 py-2.5 border-b border-white/5 last:border-0">
-            <span className="flex min-w-0 items-center gap-3">
+          <li key={r.pos ?? r.name} className="flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 border-b border-white/5 last:border-0">
+            <span className="flex min-w-0 items-center gap-2 sm:gap-3">
               <span className={`w-6 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.classification || r.pos || "—"}</span>
               <span className="min-w-0">
-                <span className="block truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
-                {r.team && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.team}</span>}
+                <span className="block break-words font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
+                {r.team && <span className="block break-words font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.team}</span>}
               </span>
             </span>
-            <span className="flex shrink-0 items-baseline gap-4">
+            <span className="flex shrink-0 items-baseline gap-2 sm:gap-4">
               <span className="font-mono text-xs text-zinc-300 tabular-nums">{r.value || "—"}</span>
-              {hasPoints && <span className="w-10 text-right font-mono text-xs font-semibold text-telemetry tabular-nums">{r.points ?? ""}</span>}
+              {hasPoints && <span className="min-w-5 text-right sm:w-10 font-mono text-xs font-semibold text-telemetry tabular-nums">{r.points ?? ""}</span>}
             </span>
           </li>
         ))}

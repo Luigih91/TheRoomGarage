@@ -69,12 +69,12 @@ export function StandingsTable({ table, compact = false, testid, stale = false }
       </div>
       <ol>
         {rows.map((r) => (
-          <li key={r.pos} className="flex items-center justify-between gap-3 px-5 py-2.5 border-b border-white/5 last:border-0">
-            <span className="flex min-w-0 items-center gap-3">
+          <li key={r.pos} className="flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 border-b border-white/5 last:border-0">
+            <span className="flex min-w-0 items-center gap-2 sm:gap-3">
               <span className={`w-5 shrink-0 font-display text-base font-extrabold ${r.pos === 1 ? "text-red-400" : "text-zinc-400"}`}>{r.pos}</span>
               <span className="min-w-0">
-                <span className="block truncate font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
-                {r.detail && <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.detail}</span>}
+                <span className="block break-words font-display text-sm font-bold uppercase tracking-tight text-zinc-100">{r.name}</span>
+                {r.detail && <span className="block break-words font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">{r.detail}</span>}
               </span>
             </span>
             <span className="shrink-0 font-mono text-xs font-semibold text-telemetry tabular-nums">{r.points}</span>

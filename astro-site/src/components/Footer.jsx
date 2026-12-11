@@ -1,6 +1,6 @@
 import { Link } from "../lib/navigation";
 import { Rss, Flag } from "lucide-react";
-import { LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { NAV_SECTIONS, SITE } from "../config/site";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -13,13 +13,8 @@ export function Footer() {
       </div>
       <div className="relative grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <LogoMark size={44} />
-            <div className="leading-none">
-              <p className="font-display text-2xl font-extrabold uppercase tracking-tight text-zinc-50">{SITE.name}</p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-red-400">{SITE.domain}</p>
-            </div>
-          </div>
+          <Logo className="w-[200px] max-w-full" />
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.3em] text-red-400">{SITE.domain}</p>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">{pick(SITE.tagline)}</p>
           <p className="mt-6 flex items-center gap-2 border border-white/10 bg-surface px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-telemetry w-fit" data-testid="footer-coming-soon">
             <Flag size={12} />
