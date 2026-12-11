@@ -44,6 +44,7 @@ jobs:
       github.ref == 'refs/heads/migration-independent-hosting' &&
       vars.TRG_PRIVATE_DEPLOY_ENABLED == 'true' &&
       !contains(github.event.head_commit.message, '[validate-only]')
+    environment: trg-private-staging
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
