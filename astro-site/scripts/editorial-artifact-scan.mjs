@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { parse } from "@babel/parser";
 import { decodeHTML } from "entities";
+import { registryKind } from "./deleted-articles.mjs";
 
 const js = new Set([".js", ".mjs", ".cjs"]);
 const json = new Set([".json", ".map", ".webmanifest"]);
@@ -101,6 +102,7 @@ function checkArtifact(source, extension, all, visible, file) {
   };
   const inspect = input => {
     const value = decoded(input);
+    if (value.includes(registryKind)) throw new Error(`Registro eliminazioni presente nella build: ${file}`);
     for (const match of value.matchAll(/(?<![\p{L}\p{N}/_-])(?:(?:https?:)?\/\/([a-z0-9.:-]+))?\/articolo\/([a-z0-9]+(?:-[a-z0-9]+)*)(?![\p{L}\p{N}_-])/gu)) {
       if (!match[1] || siteHosts.has(match[1])) record(match[2]);
     }
@@ -141,6 +143,9 @@ export async function scanEditorialArtifacts(directory, all, visible) {
         continue;
       }
       if (!entry.isFile()) continue;
+      if (/^deleted-articles\.json(?:\.(?:gz|br))?$/i.test(entry.name)) {
+        throw new Error(`Registro eliminazioni presente nella build: ${relative(root, filename)}`);
+      }
       const suffix = extname(entry.name).toLowerCase();
       const decode = compressed.get(suffix);
       const extension = decode ? extname(entry.name.slice(0, -suffix.length)).toLowerCase() : suffix;
