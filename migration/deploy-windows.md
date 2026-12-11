@@ -1,6 +1,6 @@
 # Distribuire lo staging privato da Windows
 
-Questa guida usa il Worker esistente **trg-private-staging** e l'URL [trg-private-staging.luigih91.workers.dev](https://trg-private-staging.luigih91.workers.dev/). Il deploy sostituisce Hello World solo su quell'host di staging. Il sito resta DEMO e noindex. Prima di procedere, leggere il [residuo di sicurezza Decap](security-audit.md) e confermare il tipo di applicazione GitHub sotto *Settings → Developer settings → OAuth Apps*. La scadenza a otto ore è un'impostazione di GitHub Apps. Il backend attuale richiede un'OAuth App con scope `public_repo`. Se l'app già creata compare invece sotto *GitHub Apps*, fermare il collaudo del CMS finché il proprietario non ha configurato un'OAuth App compatibile. Il dominio, il tenant Access e la callback esatta sono coerenti con il codice del Worker.
+Questa guida usa il Worker esistente **trg-private-staging** e l'URL [trg-private-staging.luigih91.workers.dev](https://trg-private-staging.luigih91.workers.dev/). Il deploy sostituisce Hello World solo su quell'host di staging. Il sito resta DEMO e noindex. Prima di procedere, leggere il [collaudo OAuth e audit Decap](oauth-security-phase08.md) e confermare il tipo di applicazione GitHub sotto *Settings → Developer settings → OAuth Apps*. La scadenza a otto ore è un'impostazione di GitHub Apps. Il backend attuale richiede un'OAuth App con scope `public_repo`. Se l'app già creata compare invece sotto *GitHub Apps*, fermare il collaudo del CMS finché il proprietario non ha configurato un'OAuth App compatibile. Il dominio, il tenant Access e la callback esatta sono coerenti con il codice del Worker.
 
 ## 1. Preparare il PC e scaricare il ramo
 
@@ -43,7 +43,7 @@ npm.cmd exec -- wrangler deploy --dry-run --name trg-private-staging --keep-vars
 if ($LASTEXITCODE -ne 0) { throw 'Dry-run fallito.' }
 ```
 
-L'audit npm segnala il residuo Decap documentato e al momento restituisce un codice diverso da zero. Confrontare il risultato con il [residuo documentato](security-audit.md) e fermarsi se emergono nuove segnalazioni prima del deploy. Il dry-run deve terminare con `--dry-run: exiting now` e mostrare il binding `ASSETS`.
+Nella fase 08 l’audit npm ha restituito zero segnalazioni. Confrontare il risultato con il [rapporto aggiornato](oauth-security-phase08.md) e fermarsi se emergono nuove segnalazioni prima del deploy. Il dry-run deve terminare con `--dry-run: exiting now` e mostrare il binding `ASSETS`.
 
 ## 2. Collegarsi a Cloudflare e registrare la versione precedente
 

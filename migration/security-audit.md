@@ -1,5 +1,7 @@
 # Audit di sicurezza dello staging
 
+Per lo stato aggiornato vedere [OAuth e sicurezza Decap, fase 08](oauth-security-phase08.md). I conteggi sotto sono storici. La verifica della fase 08 ha accertato che il bundle ufficiale 3.19.0 conteneva già `trim@0.0.3`, mentre la dipendenza npm installata era ancora alla 0.0.1.
+
 Base Git `6a4875f`. Controlli del 10 dicembre 2026. `npm audit --omit=dev` conta pacchetti di produzione e toolchain installati nel progetto. Il browser riceve solo i chunk compilati da Astro e, su `/admin`, il bundle Decap precompilato. Il Worker distribuisce l'output statico e il proprio codice con `jose`. Il proxy locale Decap e Wrangler sono dipendenze di sviluppo.
 
 | Audit npm | Prima | Dopo |

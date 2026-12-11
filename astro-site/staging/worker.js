@@ -83,20 +83,43 @@ function encodedJSON(value) {
   return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
-function popup(origin, result, data, status = 200) {
+const githubErrors = new Map([
+  ["access_denied", "GH_DENIED"],
+  ["incorrect_client_credentials", "GH_CLIENT"],
+  ["redirect_uri_mismatch", "GH_REDIRECT"],
+  ["bad_verification_code", "GH_CODE"],
+  ["incorrect_code_verifier", "GH_PKCE"],
+  ["unverified_user_email", "GH_EMAIL"],
+]);
+
+function oauthFailure(origin, diagnostic) {
+  return popup(origin, "error", {
+    message: `Autorizzazione GitHub non riuscita. Riprova dal pannello. Rif. ${diagnostic}`,
+  }, 400, diagnostic);
+}
+
+function popup(origin, result, data, status = 200, diagnostic = "OK") {
   const nonce = random();
   const message = `authorization:github:${result}:${JSON.stringify(data)}`;
-  return privateResponse(`<!doctype html><html lang="it"><meta charset="utf-8"><title>GitHub · The Room Garage</title><p>Puoi chiudere questa finestra.</p>
+  return privateResponse(`<!doctype html><html lang="it"><meta charset="utf-8"><title>GitHub · The Room Garage</title><p id="oauth-status">Esito OAuth: ${diagnostic}. Puoi chiudere questa finestra dopo il ritorno al pannello.</p>
 <script nonce="${nonce}">
+history.replaceState(null, "", "/oauth/callback");
 const origin = ${encodedJSON(origin)};
 const parentWindow = window.opener;
 if (parentWindow) {
   window.addEventListener("message", function finish(event) {
     if (event.source !== parentWindow || event.origin !== origin || event.data !== "authorizing:github") return;
     window.removeEventListener("message", finish);
+    clearTimeout(acknowledgement);
     parentWindow.postMessage(${encodedJSON(message)}, origin);
   });
   parentWindow.postMessage("authorizing:github", origin);
+  const acknowledgement = setTimeout(() => {
+    const status = document.getElementById("oauth-status");
+    status.append(" Se il pannello non ha ricevuto l’esito, riferimento POPUP_ACK.");
+  }, 3000);
+} else {
+  document.getElementById("oauth-status").append(" Finestra principale non disponibile. Riferimento POPUP_OPENER.");
 }
 </script></html>`, { status, headers: {
     "Content-Type": "text/html; charset=utf-8",
@@ -132,21 +155,30 @@ async function finishOAuth(request, env, subject, getToken) {
   const parts = (stored?.slice(cookieName.length + 1) ?? "").split(".");
   const [state, verifier, binding, expiry, signature] = parts;
   const code = url.searchParams.get("code");
-  const failure = () => popup(env.STAGING_ORIGIN, "error", { message: "Autorizzazione GitHub non riuscita. Riprova dal pannello." }, 400);
-  if (!noncePattern.test(state) || !noncePattern.test(verifier) ||
-      url.searchParams.get("state") !== state || !code || !/^[a-zA-Z0-9_-]{1,256}$/.test(code) ||
-      parts.length !== 5 || !noncePattern.test(signature) || !/^\d{10}$/.test(expiry) ||
-      Number(expiry) <= Math.floor(Date.now() / 1000) || binding !== await digest(subject)) return failure();
+  const failure = diagnostic => oauthFailure(env.STAGING_ORIGIN, diagnostic);
+  if (!stored) return failure("STATE_COOKIE");
+  if (parts.length !== 5 || !noncePattern.test(state) || !noncePattern.test(verifier) ||
+      !noncePattern.test(signature) || !/^\d{10}$/.test(expiry)) return failure("STATE_FORMAT");
+  if (Number(expiry) <= Math.floor(Date.now() / 1000)) return failure("STATE_EXPIRED");
+  if (binding !== await digest(subject)) return failure("STATE_SUBJECT");
+  if (url.searchParams.get("state") !== state) return failure("STATE_MISMATCH");
   const rawSignature = Uint8Array.from(atob(signature.replaceAll("-", "+").replaceAll("_", "/")), c => c.charCodeAt(0));
   const signedValue = new TextEncoder().encode(parts.slice(0, 4).join("."));
   if (!await crypto.subtle.verify("HMAC", await cookieKey(env.GITHUB_CLIENT_SECRET), rawSignature, signedValue)) {
-    return failure();
+    return failure("STATE_SIGNATURE");
   }
+
+  const callbackError = url.searchParams.get("error");
+  if (callbackError) return failure(githubErrors.get(callbackError) ?? "GH_CALLBACK");
+  if (!code || !/^[a-zA-Z0-9_-]{1,256}$/.test(code)) return failure("CALLBACK_CODE");
+
+  let response;
   try {
-    const response = await getToken("https://github.com/login/oauth/access_token", {
+    response = await getToken("https://github.com/login/oauth/access_token", {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
       redirect: "error",
+      signal: AbortSignal.timeout(10000),
       body: new URLSearchParams({
         client_id: env.GITHUB_CLIENT_ID,
         client_secret: env.GITHUB_CLIENT_SECRET,
@@ -155,15 +187,24 @@ async function finishOAuth(request, env, subject, getToken) {
         redirect_uri: `${env.STAGING_ORIGIN}/oauth/callback`,
       }),
     });
-    if (!response.ok) return failure();
-    const data = await response.json();
-    if (typeof data.access_token !== "string" || !data.access_token ||
-        typeof data.scope !== "string" || data.scope.trim() !== "public_repo" ||
-        (data.expires_in !== undefined && (!Number.isFinite(data.expires_in) || data.expires_in <= 0))) return failure();
-    return popup(env.STAGING_ORIGIN, "success", { token: data.access_token, provider: "github" });
   } catch {
-    return failure();
+    return failure("GH_NETWORK");
   }
+
+  const data = await response.json().catch(() => null);
+  if (typeof data?.error === "string") return failure(githubErrors.get(data.error) ?? "GH_EXCHANGE");
+  if (!response.ok) return failure("GH_HTTP");
+  if (typeof data?.access_token !== "string" || !data.access_token ||
+      (data.token_type !== undefined && String(data.token_type).toLowerCase() !== "bearer")) {
+    return failure("GH_TOKEN");
+  }
+  if (typeof data.scope !== "string" || !data.scope.trim()) return failure("GH_SCOPE_EMPTY");
+  // Retain the least scope permitted by the OAuth App integration. Reject accumulated broader grants.
+  if (data.scope.trim() !== "public_repo") return failure("GH_SCOPE");
+  if (data.expires_in !== undefined && (!Number.isSafeInteger(data.expires_in) || data.expires_in <= 0)) {
+    return failure("GH_EXPIRY");
+  }
+  return popup(env.STAGING_ORIGIN, "success", { token: data.access_token, provider: "github" });
 }
 
 export function createWorker({ authenticate = verifyAccess, getToken = fetch } = {}) {

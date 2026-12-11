@@ -65,13 +65,26 @@ try {
   await page.locator("input[id^=category-field]").click();
   await page.getByText("Formula 1", { exact: true }).click();
   await page.getByText("Scegli un'immagine", { exact: true }).click();
-  await page.getByText("duello.webp", { exact: true }).click();
+  const image = await readFile(resolve(sandbox, "astro-site/public/brand/icon-64.png"));
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "fixture-copertina-collaudo.png", mimeType: "image/png", buffer: image,
+  });
+  const uploaded = page.getByText("fixture-copertina-collaudo.png", { exact: true });
+  await uploaded.waitFor();
   await page.getByText("Prendi selezionato", { exact: true }).click();
   await page.getByRole("button", { name: "Pubblica", exact: true }).click();
   await page.getByText("Pubblica ora", { exact: true }).click();
-  await waitForFile(draft, a => a.editorial_status === "draft");
+  const created = await waitForFile(draft, a => a.editorial_status === "draft");
+  assert.equal(created.image_url, "/media/fixture-copertina-collaudo.png");
+  assert.deepEqual(await readFile(resolve(sandbox, "astro-site/public" + created.image_url)), image);
+  await page.goto(adminURL);
+  await page.getByRole("button", { name: /account/i }).click();
+  await page.getByText("Esci", { exact: true }).click();
+  await page.getByRole("button", { name: "Accedi", exact: true }).waitFor();
+  await page.reload();
+  await page.getByRole("button", { name: "Accedi", exact: true }).waitFor();
   assert.deepEqual(external, [], "Il collaudo CMS non deve contattare servizi esterni");
-  console.log("CMS proxy locale: anteprima bilingue, salvataggio integrale e nuova bozza OK");
+  console.log("CMS proxy locale: anteprima bilingue, salvataggio integrale, nuova bozza, caricamento immagine e logout OK");
 } finally {
   await browser.close();
 }

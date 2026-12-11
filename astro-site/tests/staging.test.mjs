@@ -39,7 +39,7 @@ test("Access richiede firma, issuer, audience, e-mail, scadenza e host corretti"
 test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo server-side", async () => {
   let exchange = 0;
   let subject = "editor";
-  let scope = "public_repo";
+  let tokenReply = { access_token: "mock-token", scope: "public_repo" };
   const fake = createWorker({
     authenticate: async () => ({ sub: subject }),
     getToken: async (target, options) => {
@@ -48,7 +48,7 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
       assert.equal(options.body.get("code"), "example-code");
       assert.match(options.body.get("code_verifier"), /^[A-Za-z0-9_-]{43}$/);
       assert.equal(options.body.get("redirect_uri"), origin + "/oauth/callback");
-      return Response.json({ access_token: "mock-token", scope });
+      return Response.json(tokenReply);
     },
   });
   assert.equal((await fake.fetch(request("/oauth/auth"), { ...env, GITHUB_CLIENT_SECRET: undefined })).status, 503);
@@ -69,7 +69,11 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
   assert.match(setCookie, /Secure; HttpOnly; SameSite=Lax/);
   const headers = { Cookie: setCookie.split(";")[0] };
   const path = `/oauth/callback?code=example-code&state=${url.searchParams.get("state")}`;
-  assert.equal((await fake.fetch(request(path + "wrong", { headers }), env)).status, 400);
+  const missing = await fake.fetch(request(path), env);
+  assert.match(await missing.text(), /STATE_COOKIE/);
+  const mismatch = await fake.fetch(request(path + "wrong", { headers }), env);
+  assert.equal(mismatch.status, 400);
+  assert.match(await mismatch.text(), /STATE_MISMATCH/);
   subject = "another";
   assert.equal((await fake.fetch(request(path, { headers }), env)).status, 400);
   const parts = headers.Cookie.split(".");
@@ -85,10 +89,24 @@ test("OAuth usa PKCE, verifica stato e identità, e scambia il codice solo serve
   assert.doesNotMatch(body, /fixture-only/);
   assert.match(result.headers.get("content-security-policy"), /nonce-/);
   assert.match(result.headers.get("set-cookie"), /Max-Age=0/);
-  scope = "public_repo,repo";
-  const excessive = await fake.fetch(request(path, { headers }), env);
-  assert.equal(excessive.status, 400);
-  assert.doesNotMatch(await excessive.text(), /mock-token/);
+  for (const [reply, expected] of [
+    [{ access_token: "mock-token", scope: "public_repo,repo" }, "GH_SCOPE"],
+    [{ access_token: "mock-token", scope: "", expires_in: 28800 }, "GH_SCOPE_EMPTY"],
+    [{ access_token: "mock-token", scope: "public_repo", expires_in: 0 }, "GH_EXPIRY"],
+    [{ error: "incorrect_code_verifier", error_description: "fixture-private-details" }, "GH_PKCE"],
+    [{ error: "incorrect_client_credentials" }, "GH_CLIENT"],
+    [{ error: "unknown", error_description: "fixture-private-details" }, "GH_EXCHANGE"],
+  ]) {
+    tokenReply = reply;
+    const failure = await fake.fetch(request(path, { headers }), env);
+    assert.equal(failure.status, 400);
+    const html = await failure.text();
+    assert.ok(html.includes(expected));
+    assert.doesNotMatch(html, /mock-token|fixture-private-details|example-code|fixture-only/);
+    assert.match(failure.headers.get("set-cookie"), /Max-Age=0/);
+  }
+  tokenReply = { access_token: "mock-token", scope: "public_repo", expires_in: 28800, token_type: "bearer" };
+  assert.equal((await fake.fetch(request(path, { headers }), env)).status, 200);
 });
 
 
