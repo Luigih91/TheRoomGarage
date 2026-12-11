@@ -1,0 +1,84 @@
+name: Private staging
+on:
+  push:
+    branches: [migration-independent-hosting]
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  validate:
+    if: github.repository == 'Luigih91/TheRoomGarage' && github.ref == 'refs/heads/migration-independent-hosting'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - run: npm install --global npm@10.9.9
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: node tests/publishing-lifecycle.mjs
+      - run: npm audit
+      - run: npm audit --omit=dev
+      - run: node scripts/check-publishing-output.mjs
+      - run: npm exec -- wrangler deploy --dry-run --name trg-private-staging --keep-vars
+
+  deploy:
+    needs: validate
+    if: >-
+      github.repository == 'Luigih91/TheRoomGarage' &&
+      github.ref == 'refs/heads/migration-independent-hosting' &&
+      vars.TRG_PRIVATE_DEPLOY_ENABLED == 'true' &&
+      !contains(github.event.head_commit.message, '[validate-only]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: trg-private-staging
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - run: npm install --global npm@10.9.9
+      - run: npm ci
+      # Rebuild on the runner instead of attaching the private site to the public repository.
+      - run: npm run build
+      - run: node scripts/check-publishing-output.mjs
+      - name: Check that the validated commit is still the branch tip
+        id: freshness
+        shell: bash
+        run: |
+          latest="$(git ls-remote --exit-code origin refs/heads/migration-independent-hosting | cut -f1)"
+          if [[ "$latest" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping deployment of a superseded revision."
+          fi
+      - name: Deploy private Worker
+        if: steps.freshness.outputs.current == 'true'
+        run: npm exec -- wrangler deploy --name trg-private-staging --keep-vars
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
