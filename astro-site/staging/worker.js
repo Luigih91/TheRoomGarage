@@ -13,7 +13,8 @@ const mediaTypes = {
 
 function contentPolicy(admin = false) {
   const scriptSrc = ["'self'", ...(admin ? [] : inlineScripts)].join(" ");
-  const connectSrc = admin ? "'self' https://api.github.com" : "'self'";
+  // Decap fetches its own blob URLs when backing up and saving draft uploads.
+  const connectSrc = admin ? "'self' blob: https://api.github.com" : "'self'";
   const imageSrc = admin ? "'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com" : "'self' data:";
   return [
     "default-src 'none'", `script-src ${scriptSrc}`, "style-src 'self' 'unsafe-inline'",

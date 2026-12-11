@@ -262,23 +262,27 @@
               "label": "Etichetta",
               "name": "label",
               "widget": "object",
+              "required": true,
               "fields": [
                 {
                   "label": "IT",
                   "name": "it",
-                  "widget": "string"
+                  "widget": "string",
+                  "required": true
                 },
                 {
                   "label": "EN",
                   "name": "en",
-                  "widget": "string"
+                  "widget": "string",
+                  "required": true
                 }
               ]
             },
             {
               "label": "URL",
               "name": "url",
-              "widget": "string"
+              "widget": "string",
+              "required": true
             }
           ]
         },

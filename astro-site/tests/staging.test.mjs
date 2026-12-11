@@ -135,9 +135,10 @@ test("CSP editoriale e pubblica senza script inline non verificati", async () =>
   const cms = await local.fetch(request("/admin/"), env);
   const csp = cms.headers.get("content-security-policy");
   assert.match(csp, /script-src 'self';/);
-  assert.match(csp, /connect-src 'self' https:\/\/api.github.com/);
+  assert.match(csp, /connect-src 'self' blob: https:\/\/api\.github\.com;/);
   const site = await local.fetch(request("/"), env);
   assert.match(site.headers.get("content-security-policy"), /script-src 'self' 'sha256-/);
+  assert.match(site.headers.get("content-security-policy"), /connect-src 'self';/);
   assert.equal(site.headers.get("cross-origin-resource-policy"), "same-origin");
   assert.match(site.headers.get("cache-control"), /private, no-store/);
 });
