@@ -81,6 +81,10 @@ try {
   await save("withdrawn", updated);
   await build();
   await verify({ visible: false });
+  const staleChunk = join(site, "dist/_astro/fixture-stale.mjs");
+  await writeFile(staleChunk, "export default `" + slug + "`;");
+  await assert.rejects(checkPublishingOutput(directory), /fixture-stale\.mjs.*fixture-fase11-editoriale/);
+  await rm(staleChunk);
   await rm(join(site, path));
   await build();
   await verify({ visible: false });
