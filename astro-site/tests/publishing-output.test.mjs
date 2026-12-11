@@ -6,6 +6,7 @@ import { resolve, join, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { test } from "node:test";
+import { registryKind } from "../scripts/deleted-articles.mjs";
 import { checkPublishingOutput } from "../scripts/check-publishing-output.mjs";
 
 const hidden = "fixture-hidden-entry";
@@ -24,6 +25,7 @@ async function fixture(t) {
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, value);
   };
+  await write("editorial/deleted-articles.json", JSON.stringify({ kind: registryKind, version: 1, events: [] }));
   for (const [slug, status] of [[live, "published"], [demo, "demo"], [hidden, "withdrawn"]]) {
     await write(`content/articles/${slug}.json`, JSON.stringify({ slug, editorial_status: status }));
   }
@@ -85,7 +87,7 @@ test("rifiuta contaminazioni negli artefatti testuali e riferimenti a record can
 test("lo stesso comando di Actions termina con codice 1 su una build contaminata", async t => {
   const { root, write } = await fixture(t);
   await mkdir(join(root, "scripts"));
-  for (const file of ["check-publishing-output.mjs", "editorial-artifact-scan.mjs"]) {
+  for (const file of ["check-publishing-output.mjs", "editorial-artifact-scan.mjs", "deleted-articles.mjs"]) {
     await cp(resolve("scripts", file), join(root, "scripts", file));
   }
   await symlink(resolve("node_modules"), join(root, "node_modules"), "junction");
@@ -95,4 +97,28 @@ test("lo stesso comando di Actions termina con codice 1 su una build contaminata
   const blocked = run();
   assert.equal(blocked.status, 1, blocked.stderr);
   assert.match(blocked.stderr, /Artefatto editoriale non autorizzato/);
+});
+
+test("riconosce lo slug storico in un chunk e ammette l’articolo ripristinato", async t => {
+  const { root, directory, write } = await fixture(t);
+  const event = { id: `article:${deleted}`, slug: deleted, operation: "delete",
+    at: "2026-09-11T12:00:00.000Z", sourceCommit: "a".repeat(40), blob: "b".repeat(40) };
+  const ledger = (...events) => write("editorial/deleted-articles.json", JSON.stringify({ kind: registryKind, version: 1, events }));
+  await ledger(event);
+  const chunk = "dist/_astro/old.js";
+  await write(chunk, "export default `" + deleted + "`;");
+  await assert.rejects(checkPublishingOutput(directory), /old\.js.*fixture-deleted-entry/);
+  await rm(join(root, chunk));
+  await write("dist/copied/deleted-articles.json", JSON.stringify({ kind: registryKind, version: 1, events: [event] }));
+  await assert.rejects(checkPublishingOutput(directory), /Registro eliminazioni presente nella build/);
+  await rm(join(root, "dist/copied/deleted-articles.json"));
+  await write("dist/copied/registry.js", `export default {kind: "${registryKind}"};`);
+  await assert.rejects(checkPublishingOutput(directory), /Registro eliminazioni presente nella build/);
+  await rm(join(root, "dist/copied/registry.js"));
+  await ledger(event, { ...event, operation: "restore" });
+  await write(`content/articles/${deleted}.json`, JSON.stringify({ slug: deleted, editorial_status: "published" }));
+  await write(`dist/articolo/${deleted}/index.html`, `<link href="${url(deleted)}">`);
+  await write("dist/sitemap.xml", `<urlset><loc>${url(live)}</loc><loc>${url(deleted)}</loc></urlset>`);
+  await write(chunk, "export default `" + deleted + "`;");
+  await checkPublishingOutput(directory);
 });

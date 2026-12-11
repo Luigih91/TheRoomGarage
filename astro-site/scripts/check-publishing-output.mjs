@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { checkRegistryInventory, readDeletedArticles } from "./deleted-articles.mjs";
 import { scanEditorialArtifacts } from "./editorial-artifact-scan.mjs";
 
 export async function checkPublishingOutput(directory = new URL("../", import.meta.url)) {
@@ -14,7 +15,11 @@ export async function checkPublishingOutput(directory = new URL("../", import.me
   const sectionFeeds = await Promise.all(["f1", "motorsport", "automotive"].map(name => read(`dist/api/rss/${name}.xml`)));
   const visible = articles.filter(article => ["demo", "published"].includes(article.editorial_status)).map(article => article.slug);
   assert.deepEqual(paths.sort(), visible.sort(), "I percorsi articolo della build devono coincidere con l’inventario visibile");
-  await scanEditorialArtifacts(new URL("dist/", directory), new Set(articles.map(article => article.slug)), new Set(visible));
+  const slugs = new Set(articles.map(article => article.slug));
+  const history = await readDeletedArticles(directory);
+  checkRegistryInventory(history, slugs);
+  const known = new Set([...slugs, ...history.keys()]);
+  await scanEditorialArtifacts(new URL("dist/", directory), known, new Set(visible));
   for (const article of articles) {
     const published = article.editorial_status === "published";
     const permalink = `/articolo/${article.slug}<`;

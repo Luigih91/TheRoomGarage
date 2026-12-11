@@ -1,0 +1,15 @@
+{
+  "kind": "editorial-deletion-registry",
+  "version": 1,
+  "events": [
+    {
+      "id": "article:test-redazione-trg",
+      "slug": "test-redazione-trg",
+      "operation": "delete",
+      "at": "2026-12-11T18:04:03.000Z",
+      "sourceCommit": "54c99b298548340ad6f79a261887b9fa1977ab1c",
+      "blob": "cf244d69cdf51c942599fef21f42385f14205fae",
+      "deletionCommit": "07a4f495a6efdcd68075d02dfa055c19136be301"
+    }
+  ]
+}

@@ -23,12 +23,18 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.24.0'
           package-manager-cache: false
       - run: npm install --global npm@10.9.9
       - run: npm ci
+      - name: Validate deletion history
+        run: node scripts/check-deletion-transitions.mjs "$REGISTRY_BASE" "$GITHUB_SHA"
+        env:
+          # Last protected-branch commit before the registry was introduced.
+          REGISTRY_BASE: fa5f0ff89fb28e48ab80046f11494cf28859be3e
       - run: npm run build
       - run: npm test
       - run: node tests/publishing-lifecycle.mjs
