@@ -41,7 +41,7 @@ export function Hero({ article }) {
             className="font-mono text-xs uppercase tracking-[0.3em] text-red-400 font-semibold"
             data-testid="hero-kicker"
           >
-            DEMO · {t("heroKicker")} · {pick(categoryLabel(article.category))}
+            {article.editorial_status === "demo" && "DEMO · "}{t("heroKicker")} · {pick(categoryLabel(article.category))}
           </motion.p>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-zinc-50" data-testid="hero-title">
             {words.map((w, i) => (

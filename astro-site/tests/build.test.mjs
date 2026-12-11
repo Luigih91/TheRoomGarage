@@ -20,7 +20,7 @@ test("53 permalink generati in HTML, ciascuno con canonical e noindex", async ()
 
 test("14 articoli bilingui con archivio, copertina locale e avviso DEMO", async () => {
   const files = await readdir("content/articles");
-  assert.equal(files.length, archive.seed.articles.length);
+  assert.ok(files.length >= archive.seed.articles.length);
   assert.equal(archive.fallback.articles.length, 12);
   for (const source of archive.seed.articles) {
     const article = JSON.parse(await readFile(`content/articles/${source.slug}.json`, "utf8"));
@@ -44,11 +44,12 @@ test("cinque feed RSS, sitemap e robots", async () => {
     const xml = await read(path.slice(1));
     assert.match(xml, /<rss version="2\.0"/);
     assert.match(xml, /<\/rss>$/);
-    if (!path.includes("podcast")) assert.match(xml, /<guid isPermaLink="true">/);
+    for (const { slug } of archive.seed.articles) assert.ok(!xml.includes(`/articolo/${slug}<`));
   }
   const sitemap = await read("sitemap.xml");
   assert.ok((sitemap.match(/<loc>/g) ?? []).length > archive.routes.length);
   assert.ok(sitemap.includes("/stagione-2027"));
+  for (const { slug } of archive.seed.articles) assert.ok(!sitemap.includes(`/articolo/${slug}<`));
   assert.match(await read("robots.txt"), /Disallow: \//);
 });
 

@@ -36,3 +36,32 @@ test("fonti facoltative, ma entrambe le etichette e l’URL sono richiesti per o
     assert.throws(() => checkFields({ sources: [source] }, [field], "articolo"), path);
   }
 });
+
+test("prePublish richiede Pronto e protegge le demo", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const config = JSON.parse(await readFile("public/admin/config.yml", "utf8"));
+  const archived = JSON.parse(await readFile("public/admin/protected-demo.json", "utf8"));
+  const source = await readFile("public/admin/editor.js", "utf8");
+  const callbacks = new Map();
+  const cms = {
+    registerPreviewStyle() {}, registerPreviewTemplate() {},
+    registerEventListener({ name, handler }) { callbacks.set(name, handler); },
+    init() {},
+  };
+  await runInNewContext(source.replace(/loadEditor\(\)\.catch\([\s\S]+$/, "loadEditor()"), {
+    window: { CMS: cms, createClass: value => value },
+    document: { body: { dataset: {} }, getElementById: () => ({ remove() {} }) },
+    location: { hostname: "private.example.invalid", origin: "https://private.example.invalid" },
+    fetch: async path => ({ ok: true, json: () => path.endsWith("config.yml") ? config : archived }),
+  });
+  const entry = (slug, status, editorialStatus) => ({
+    entry: { get: key => ({ collection: "articles", slug, status })[key], getIn: () => editorialStatus },
+  });
+  for (const status of ["draft", "pending_review"]) {
+    assert.throws(() => callbacks.get("prePublish")(entry("fixture", status, "published")), /Pronto/);
+  }
+  assert.throws(() => callbacks.get("prePublish")(entry(archived[0], "pending_publish", "published")), /DEMO/);
+  assert.throws(() => callbacks.get("prePublish")(entry("fixture", "pending_publish", "draft")), /visibilità/);
+  assert.doesNotThrow(() => callbacks.get("prePublish")(entry("fixture", "pending_publish", "published")));
+  assert.doesNotThrow(() => callbacks.get("prePublish")(entry("fixture", "pending_publish", "withdrawn")));
+});

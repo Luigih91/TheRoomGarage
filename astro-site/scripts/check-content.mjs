@@ -32,7 +32,7 @@ function checkValue(value, field, path) {
     return;
   }
   const format = formats[field.widget];
-  const valid = field.widget === "select" ? field.options.includes(value) :
+  const valid = field.widget === "select" ? field.options.some(option => (typeof option === "string" ? option : option.value) === value) :
     field.widget === "boolean" ? typeof value === "boolean" :
     field.widget === "number" ? Number.isInteger(value) && value >= (field.min ?? 0) :
     typeof value === "string" && value.trim().length > 0 &&
@@ -44,6 +44,12 @@ function checkValue(value, field, path) {
 
 export async function validateContent(directory = new URL("../", import.meta.url)) {
   const config = await readJSON(directory, "public/admin/config.yml");
+  const demo = new Set(await readJSON(directory, "public/admin/protected-demo.json"));
+  const inventory = await readJSON(directory, "../migration/inventory.json");
+  const originalDemo = new Set(inventory.seed.articles.map(article => article.slug));
+  if (originalDemo.size !== demo.size || [...originalDemo].some(slug => !demo.has(slug))) {
+    throw new Error("Archivio DEMO incoerente con l’inventario");
+  }
   const taxonomy = config.collections.find(collection => collection.name === "taxonomy").files[0];
   const categories = await readJSON(directory, "content/categories.json");
   checkFields(categories, taxonomy.fields, "categories");
@@ -52,11 +58,20 @@ export async function validateContent(directory = new URL("../", import.meta.url
   for (const name of ["articles", "podcast"]) {
     const collection = config.collections.find(item => item.name === name);
     const entries = (await readdir(new URL(`content/${name}/`, directory))).filter(file => file.endsWith(".json"));
+    if (name === "articles") {
+      const filenames = new Set(entries);
+      for (const slug of demo) {
+        if (!filenames.has(`${slug}.json`)) throw new Error(`Articolo DEMO mancante: ${slug}`);
+      }
+    }
     for (const file of entries) {
       const record = await readJSON(directory, `content/${name}/${file}`);
       checkFields(record, collection.fields, file);
       if (file !== `${record.slug}.json`) throw new Error(`${file}: lo slug deve coincidere con il nome del file`);
       if (name === "articles") {
+        if (demo.has(record.slug) !== (record.editorial_status === "demo")) {
+          throw new Error(`${file}: stato DEMO protetto o non autorizzato`);
+        }
         if (!slugs.includes(record.category)) throw new Error(`${file}: categoria sconosciuta`);
         if (record.kind === "video" && !/^\d{1,3}:[0-5]\d$/.test(record.duration ?? "")) throw new Error(`${file}: durata video non valida`);
         for (const source of record.sources ?? []) {

@@ -74,7 +74,7 @@ try {
   await page.getByText("Prendi selezionato", { exact: true }).click();
   await page.getByRole("button", { name: "Pubblica", exact: true }).click();
   await page.getByText("Pubblica ora", { exact: true }).click();
-  const created = await waitForFile(draft, a => a.editorial_status === "draft");
+  const created = await waitForFile(draft, a => a.editorial_status === "published");
   assert.equal(created.image_url, "/media/fixture-copertina-collaudo.png");
   assert.deepEqual(await readFile(resolve(sandbox, "astro-site/public" + created.image_url)), image);
   await page.goto(adminURL);

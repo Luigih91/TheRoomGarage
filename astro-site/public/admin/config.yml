@@ -53,18 +53,22 @@
           "widget": "datetime"
         },
         {
-          "label": "Editorial status",
+          "label": "Visibilità dopo la pubblicazione",
           "name": "editorial_status",
           "widget": "select",
+          "hint": "Usa il flusso Decap per Bozza, Revisione e Pronto. Questa scelta si applica al sito privato solo dopo il merge.",
           "options": [
-            "demo",
-            "draft",
-            "review"
+            { "label": "Visibile dopo il merge", "value": "published" },
+            { "label": "Ritirato", "value": "withdrawn" },
+            { "label": "DEMO protetto", "value": "demo" },
+            { "label": "Bozza legacy · esclusa", "value": "draft" },
+            { "label": "Revisione legacy · esclusa", "value": "review" }
           ],
-          "default": "draft"
+          "default": "published"
         },
         {
-          "label": "Scheduled at",
+          "label": "Data programmata (informativa)",
+          "hint": "La pubblicazione programmata non è attiva.",
           "name": "scheduled_at",
           "widget": "datetime",
           "required": false,

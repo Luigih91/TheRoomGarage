@@ -110,7 +110,9 @@ export default function ArticlePage({ slug }) {
               {pick(categoryLabel(article.category))}
             </p>
             <p className="mt-4 font-mono text-xs text-zinc-400" data-testid="editorial-status">
-              {lang === "it" ? "DEMO · In revisione editoriale" : "DEMO · Under editorial review"}
+              {article.editorial_status === "demo"
+                ? (lang === "it" ? "DEMO · In revisione editoriale" : "DEMO · Under editorial review")
+                : (lang === "it" ? "Pubblicato in anteprima privata" : "Published in private preview")}
             </p>
             <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[0.95] text-zinc-50" data-testid="article-title">
               {pick(article.title)}

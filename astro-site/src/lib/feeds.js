@@ -18,11 +18,12 @@ export const rssResponse = data => new Response(data, {
 
 export function editorialFeed(section) {
   const title = section ? `${SITE.name} · ${section}` : SITE.name;
-  const records = section ? articles.filter(article => sectionFeeds[section].includes(article.category)) : articles;
+  const records = articles.filter(article =>
+    article.editorial_status === "published" && (!section || sectionFeeds[section].includes(article.category)));
   return channel(title, "/", records.slice(0, 20).map(article => {
     const link = xml(`${SITE.url}/articolo/${article.slug}`);
     return `<item><title>${xml(article.title.it)}</title><link>${link}</link>
-<guid isPermaLink="true">${link}</guid><description>${xml("DEMO · " + article.excerpt.it)}</description>
+<guid isPermaLink="true">${link}</guid><description>${xml(article.excerpt.it)}</description>
 <category>${xml(article.category)}</category><pubDate>${new Date(article.published_at).toUTCString()}</pubDate></item>`;
   }));
 }

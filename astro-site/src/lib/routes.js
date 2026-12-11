@@ -16,7 +16,7 @@ export const routes = [
     path: `/articolo/${article.slug}`, title: article.seo?.title_it || article.title.it,
     description: article.seo?.description_it || article.excerpt.it,
     image: article.image_url, imageAlt: article.image_alt.it, type: "article",
-    published: article.published_at,
+    published: article.published_at, editorialStatus: article.editorial_status,
   })),
   ...sport.years.flatMap(year => sport.championships.flatMap(({ slug }) =>
     sport.championship(slug, year).events.map(event => ({

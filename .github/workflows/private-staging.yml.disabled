@@ -1,0 +1,49 @@
+# Inactive template. Enable only after the owner has approved the staging rollout.
+name: Private staging
+on:
+  push:
+    branches: [migration-independent-hosting]
+permissions:
+  contents: read
+concurrency:
+  group: trg-private-staging
+  cancel-in-progress: false
+jobs:
+  verify-and-stage:
+    if: github.repository == 'Luigih91/TheRoomGarage' && github.ref == 'refs/heads/migration-independent-hosting'
+    runs-on: ubuntu-latest
+    environment: trg-private-staging
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.24.0'
+      - run: npm install --global npm@10.9.9
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: node tests/publishing-lifecycle.mjs
+      - run: npm audit
+      - run: npm audit --omit=dev
+      - run: node scripts/check-publishing-output.mjs
+      - run: npm exec -- wrangler deploy --dry-run --name trg-private-staging --keep-vars
+      - if: vars.TRG_PRIVATE_DEPLOY_ENABLED == 'true'
+        run: |
+          latest="$(git ls-remote origin refs/heads/migration-independent-hosting | cut -f1)"
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "Skipping deployment of a superseded revision."
+            exit 0
+          fi
+          npm exec -- wrangler deploy --name trg-private-staging --keep-vars
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
