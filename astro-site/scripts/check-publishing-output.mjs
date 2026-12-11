@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { scanEditorialArtifacts } from "./editorial-artifact-scan.mjs";
 
 export async function checkPublishingOutput(directory = new URL("../", import.meta.url)) {
   const read = path => readFile(new URL(path, directory), "utf8");
@@ -12,18 +13,13 @@ export async function checkPublishingOutput(directory = new URL("../", import.me
   const feed = await read("dist/api/rss.xml");
   const sectionFeeds = await Promise.all(["f1", "motorsport", "automotive"].map(name => read(`dist/api/rss/${name}.xml`)));
   const visible = articles.filter(article => ["demo", "published"].includes(article.editorial_status)).map(article => article.slug);
-  const chunks = await readdir(new URL("dist/_astro/", directory));
-  const clientCode = (await Promise.all(chunks.filter(name => name.endsWith(".js"))
-    .map(name => read(`dist/_astro/${name}`)))).join("\n");
   assert.deepEqual(paths.sort(), visible.sort(), "I percorsi articolo della build devono coincidere con l’inventario visibile");
+  await scanEditorialArtifacts(new URL("dist/", directory), new Set(articles.map(article => article.slug)), new Set(visible));
   for (const article of articles) {
     const published = article.editorial_status === "published";
     const permalink = `/articolo/${article.slug}<`;
     assert.equal(sitemap.includes(permalink), published, `Sitemap: ${article.slug}`);
     if (!published) assert.ok(![feed, ...sectionFeeds].some(xml => xml.includes(permalink)), `RSS: ${article.slug}`);
-    if (!visible.includes(article.slug)) {
-      assert.ok(!clientCode.includes(JSON.stringify(article.slug)), `Bundle client: ${article.slug}`);
-    }
   }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
